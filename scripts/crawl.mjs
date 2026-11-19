@@ -21,7 +21,8 @@ let frontier = seeds.map(s => seedRes[s]).filter(Boolean);
 frontier.forEach(t => { st.depth[t] = 0; st.artists[t].seed = true; });
 // optional extra entry points (not seeds): data/cache/extra-seeds.json, e.g. Wikidata artists the graph hasn't reached
 const xf = path.join(ROOT, "data/cache/extra-seeds.json");
-if (process.argv.includes("--extra") && fs.existsSync(xf)) { const xs = JSON.parse(fs.readFileSync(xf, "utf8")); const xr = await resolve(xs); const add = xs.map(t => xr[t]).filter(t => t && !frontier.includes(t)); add.forEach(t => { if (st.depth[t] === undefined) st.depth[t] = 0; }); frontier.push(...add); console.log("extra entry points:", add.length); }
+const xwd = path.join(ROOT, "data/cache/extra-seeds-wd.json"); // Wikidata entry points (wdseeds.mjs), most-linked first
+if (process.argv.includes("--extra") && (fs.existsSync(xf) || fs.existsSync(xwd))) { const xs = [...new Set([...(fs.existsSync(xwd) ? JSON.parse(fs.readFileSync(xwd, "utf8")) : []), ...(fs.existsSync(xf) ? JSON.parse(fs.readFileSync(xf, "utf8")) : [])])]; const inF = new Set(frontier); const add = xs.filter(t => !st.done[t] && !inF.has(t)); /* checked as musician pages in the loop: no up-front fetch, 100k+ pages would not fit in memory */ add.forEach(t => { if (st.depth[t] === undefined) st.depth[t] = 0; }); frontier.push(...add); console.log("extra entry points:", add.length); }
 console.log("seeds resolved:", frontier.length, "/", seeds.length, seeds.filter(s => !seedRes[s]));
 let processed = Object.keys(st.done).length;
 for (let d = 0; d <= MAXD && frontier.length; d++) {
@@ -34,7 +35,7 @@ for (let d = 0; d <= MAXD && frontier.length; d++) {
   for (let i = 0; i < todo.length && processed < MAXP; i += 40) {
     const batch = todo.slice(i, i + 40), pages = await getPages(batch);
     const cands = [];
-    for (const t of batch) { const p = pages[t]; st.done[t] = true; processed++; if (!p) continue; for (const c of influenceCandidates(p)) cands.push({ ...c, page: p.title }); }
+    for (const t of batch) { const p = pages[t]; st.done[t] = true; processed++; if (!p) continue; if (!st.artists[p.title]) { const m = artistMeta(p); if (!m.isArtist) continue; st.artists[p.title] = { ...m, wikidata: p.wikidata }; } for (const c of influenceCandidates(p)) cands.push({ ...c, page: p.title }); }
     const res = await resolve(cands.map(c => c.target));
     for (const c of cands) {
       const other = res[c.target]; if (!other || other === c.page) continue;
@@ -43,9 +44,10 @@ for (let d = 0; d <= MAXD && frontier.length; d++) {
       if (c.dir === "fwd" && st.depth[other] === undefined) { st.depth[other] = d + 1; if (d + 1 <= MAXD) next.add(other); }
       if (c.dir === "rev" && st.depth[other] === undefined) { st.depth[other] = d + 1; if (EXPAND_REV && d + 1 <= MAXD) next.add(other); }
     }
-    fs.writeFileSync(OUT, JSON.stringify(st));
+    if ((i / 40) % 10 === 9) { fs.writeFileSync(OUT + ".tmp", JSON.stringify(st)); fs.renameSync(OUT + ".tmp", OUT); } // every 10 batches; atomic so build.mjs never reads a half-written file
     process.stdout.write(`  ${Math.min(i + 20, todo.length)}/${todo.length} pages · ${Object.keys(st.artists).length} artists · ${st.claims.length} claims\r`);
   }
+  fs.writeFileSync(OUT + ".tmp", JSON.stringify(st)); fs.renameSync(OUT + ".tmp", OUT);
   console.log();
   frontier = [...next];
 }

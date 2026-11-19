@@ -1,0 +1,32 @@
+// Crawl entry points from Wikidata: bands and musicians that have an English Wikipedia article, most-linked first
+// (well-known artists are likelier to have a cited influences passage). Writes data/cache/extra-seeds-wd.json,
+// which crawl.mjs --extra reads before extra-seeds.json. Uses query.wikidata.org, not the Wikipedia API budget.
+// usage: node scripts/wdseeds.mjs [minSitelinks=4]
+import fs from "node:fs";
+import path from "node:path";
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const MIN = +(process.argv[2] || 4);
+const UA = "RootnoteResearch/0.1 (music influence research; non-commercial)";
+const GROUPS = ["Q215380", "Q5741069", "Q2088357", "Q9212979", "Q641066", "Q216337", "Q56816954", "Q281643"]; // musical group, rock band, ensemble, duo, girl group, boy band, heavy metal band, trio
+const OCC = ["Q639669", "Q177220", "Q36834", "Q753110", "Q2252262", "Q130857", "Q183945", "Q855091", "Q488205", "Q386854", "Q584301", "Q486748", "Q1259917", "Q806349", "Q1075651", "Q12800682"]; // musician, singer, composer, songwriter, rapper, DJ, producer, guitarist, singer-songwriter, drummer, bassist, pianist, jazz musician, bandleader, keyboardist, saxophonist
+async function sparql(q) {
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch("https://query.wikidata.org/sparql", { method: "POST", headers: { "User-Agent": UA, Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent(q) });
+      if (r.ok) return (await r.json()).results.bindings;
+      console.log("sparql", r.status); await new Promise(s => setTimeout(s, 20000 * (i + 1)));
+    } catch (e) { console.log("sparql error", e.message); await new Promise(s => setTimeout(s, 20000)); }
+  }
+  return [];
+}
+const out = new Map();
+const add = rows => { for (const b of rows) { const t = decodeURIComponent(b.article.value.replace("https://en.wikipedia.org/wiki/", "")).replace(/_/g, " "); const n = +b.n.value; if (!out.has(t) || out.get(t) < n) out.set(t, n); } };
+for (const cls of [...GROUPS.map(c => ["P31", c]), ...OCC.map(c => ["P106", c])]) {
+  const q = `SELECT ?article ?n WHERE { ?item wdt:${cls[0]} wd:${cls[1]} ; wikibase:sitelinks ?n . FILTER(?n >= ${MIN}) ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }`;
+  const rows = await sparql(q); add(rows); console.log(cls.join(":"), rows.length, "· total", out.size);
+  await new Promise(s => setTimeout(s, 3000));
+}
+let done = {}; for (let i = 0; i < 10; i++) { try { done = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache/crawl.json"), "utf8")).done; break; } catch { await new Promise(s => setTimeout(s, 3000)); } }
+const fresh = [...out].filter(([t]) => !done[t]).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+fs.writeFileSync(path.join(ROOT, "data/cache/extra-seeds-wd.json"), JSON.stringify(fresh));
+console.log("new entry points (not yet crawled):", fresh.length, "of", out.size);
