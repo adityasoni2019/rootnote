@@ -8,6 +8,7 @@ import { execFile } from "node:child_process";
 import { getPages } from "./wiki.mjs";
 import { artistMeta } from "./extract.mjs";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+try { process.loadEnvFile(path.join(ROOT, ".env")); } catch {} // TAVILY_API_KEY lives in the git-ignored .env
 const D = f => JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8"));
 const LANE = (process.argv.find(a => a.startsWith("--lane=")) || "--lane=yt").slice(7);
 const OUT = path.join(ROOT, `data/cache/research-${LANE}.json`), PAGES = path.join(ROOT, "data/cache/pages"), YT = path.join(ROOT, "data/cache/yt");
@@ -114,8 +115,25 @@ function extractReverse(txt, target) {
 // ---------- search (Brave HTML), fetch, transcripts
 const SKIP = /wikipedia\.org|wikidata|facebook\.|instagram\.|twitter\.|x\.com|tiktok\.|spotify\.|music\.apple|apple\.com|amazon\.|ebay\.|discogs\.|ticketmaster|songkick|setlist\.fm|last\.fm|reddit\.|quora\.|pinterest|brave\.com|google\.|bing\.|imdb\.|rateyourmusic|soundcloud\.|bandcamp\.com\/(?:album|track)|shazam|deezer|tidal\.|azlyrics|lyrics\.|musixmatch|linkedin|threads\.net|bsky|stubhub|seatgeek|etsy|merch|shop\./i;
 let lastQ = 0;
+const TAVILY = process.env.TAVILY_API_KEY;
+async function tavily(q) {
+  for (let i = 0; i < 5; i++) {
+    const wait = Math.max(0, lastQ + 1500 - Date.now()); if (wait) await sleep(wait); lastQ = Date.now();
+    try {
+      const r = await fetch("https://api.tavily.com/search", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + TAVILY }, body: JSON.stringify({ query: q, max_results: 10, search_depth: "basic" }) });
+      if (r.status === 432 || r.status === 433) { log("tavily: plan/usage limit reached (" + r.status + "), stopping"); save(); process.exit(0); }
+      if (r.status === 429) { log("tavily 429, waiting 60s"); await sleep(60000); continue; }
+      if (r.status === 401) { log("tavily: key rejected (401), stopping"); process.exit(1); }
+      if (!r.ok) { await sleep(5000); continue; }
+      const j = await r.json(); st.searches = (st.searches || 0) + 1;
+      return [...new Set((j.results || []).map(x => x.url))].filter(u => !SKIP.test(u) && !/\.(jpg|png|gif|webp|svg|css|js|pdf)(\?|$)/i.test(u)).slice(0, 8);
+    } catch { await sleep(5000); }
+  }
+  return null; // transient failure: don't cache
+}
 async function search(q) {
   if (st.queries[q]) return st.queries[q];
+  if (TAVILY) { const u = await tavily(q); if (u) st.queries[q] = u; if (process.env.DBG) log("search", q, "->", u?.length); return u || []; }
   for (let i = 0; i < 5; i++) {
     const wait = Math.max(0, lastQ + 25000 - Date.now()); if (wait) await sleep(wait); lastQ = Date.now();
     try {
@@ -218,8 +236,8 @@ for (const a of queue) {
       for (const c of extract(tr.segs, a.id, { transcript: true, about: true })) found.push({ ...c, url: `https://www.youtube.com/watch?v=${v.id}${c.ts != null ? "&t=" + c.ts + "s" : ""}`, outlet: tr.channel || v.channel || "YouTube", title: tr.title || v.title, type: /podcast|episode/i.test(v.title) ? "podcast" : "video" });
     }
   }
-  const forward = LANE === "web" ? [`${qn} influences interview`, `${qn} "grew up listening to" OR "influenced by"`] : [];
-  const reverse = LANE === "web" ? [`"influenced by ${name}" OR "inspired by ${name}"`] : [];
+  const forward = LANE === "web" ? (TAVILY ? [`${name} interview influences favorite artists grew up listening to`, `${name} musician inspired by influenced by`] : [`${qn} influences interview`, `${qn} "grew up listening to" OR "influenced by"`]) : [];
+  const reverse = LANE === "web" ? (TAVILY ? [`bands and musicians influenced by ${name}`] : [`"influenced by ${name}" OR "inspired by ${name}"`]) : [];
   for (const [dir, qs] of [["fwd", forward], ["rev", reverse]]) for (const q of qs) for (const url of await search(q)) {
     if (seen.has(url)) continue; seen.add(url);
     const yt = url.match(/youtube\.com\/watch\?v=([\w-]{11})|youtu\.be\/([\w-]{11})/);
