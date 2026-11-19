@@ -18,7 +18,7 @@ export const aliases = fs.existsSync(aliasFile) ? JSON.parse(fs.readFileSync(ali
 const saveAliases = () => fs.writeFileSync(aliasFile, JSON.stringify(aliases));
 
 let last = 0;
-async function call(params, tries = 10) {
+async function call(params, tries = 40) {
   const u = API + "?" + new URLSearchParams({ format: "json", formatversion: "2", maxlag: "5", ...params });
   for (let i = 0; i < tries; i++) {
     const wait = Math.max(0, last + 1100 - Date.now()); if (wait) await new Promise(s => setTimeout(s, wait)); last = Date.now();
@@ -26,7 +26,7 @@ async function call(params, tries = 10) {
       const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Encoding": "gzip" } });
       if (r.ok) { const j = await r.json(); if (j.error?.code === "maxlag") { await new Promise(s => setTimeout(s, 5000)); continue; } return j; }
       const ra = +(r.headers.get("retry-after") || 0);
-      await new Promise(s => setTimeout(s, Math.max(ra * 1000, 3000 * (i + 1))));
+      await new Promise(s => setTimeout(s, Math.max(ra * 1000, r.status === 429 ? 60000 : Math.min(3000 * (i + 1), 60000)))); // rate limits: wait them out rather than crash a long crawl
     } catch { await new Promise(s => setTimeout(s, 3000 * (i + 1))); }
   }
   throw new Error("Wikipedia API failed: " + u.slice(0, 200));

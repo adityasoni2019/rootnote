@@ -15731,6 +15731,29 @@
   }
  },
  {
+  "id": "bark-psychosis",
+  "name": "Bark Psychosis",
+  "wikiTitle": "Bark Psychosis",
+  "kind": "group",
+  "description": "English post-rock band",
+  "origin": "London, England",
+  "activeFrom": 1986,
+  "genres": [
+   "Post-rock",
+   "indie rock",
+   "psychedelia",
+   "experimental rock"
+  ],
+  "ids": {
+   "wikidata": "Q808235"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "barkin-bill-smith",
   "name": "Barkin' Bill Smith",
   "wikiTitle": "Barkin' Bill Smith",
@@ -30664,6 +30687,29 @@
   }
  },
  {
+  "id": "caravan",
+  "name": "Caravan",
+  "wikiTitle": "Caravan (band)",
+  "kind": "group",
+  "description": "English band from the Canterbury area",
+  "origin": "Canterbury, Kent, England",
+  "activeFrom": 1968,
+  "genres": [
+   "Progressive rock",
+   "Canterbury scene",
+   "psychedelic rock",
+   "jazz rock"
+  ],
+  "ids": {
+   "wikidata": "Q767871"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "caravan-palace",
   "name": "Caravan Palace",
   "wikiTitle": "Caravan Palace",
@@ -32207,6 +32253,27 @@
   ],
   "ids": {
    "wikidata": "Q1050878"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "catherine-wheel",
+  "name": "Catherine Wheel",
+  "wikiTitle": "Catherine Wheel (band)",
+  "kind": "group",
+  "description": "English alternative rock band, 1990–2000",
+  "origin": "Great Yarmouth, England, United Kingdom",
+  "activeFrom": 1990,
+  "genres": [
+   "Alternative rock",
+   "shoegaze"
+  ],
+  "ids": {
+   "wikidata": "Q502291"
   },
   "isSeed": false,
   "research": {
@@ -64534,6 +64601,29 @@
   ],
   "ids": {
    "wikidata": "Q48700588"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "faye-webster",
+  "name": "Faye Webster",
+  "wikiTitle": "Faye Webster",
+  "kind": "person",
+  "description": "American musician (born 1997)",
+  "origin": "Atlanta, Georgia, US",
+  "activeFrom": 2013,
+  "genres": [
+   "Indie pop",
+   "alt-country",
+   "R&B",
+   "soft rock"
+  ],
+  "ids": {
+   "wikidata": "Q64010780"
   },
   "isSeed": false,
   "research": {
@@ -120277,6 +120367,28 @@
   ],
   "ids": {
    "wikidata": "Q60687448"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "lucy-dacus",
+  "name": "Lucy Dacus",
+  "wikiTitle": "Lucy Dacus",
+  "kind": "person",
+  "description": "American singer-songwriter (born 1995)",
+  "origin": null,
+  "activeFrom": 2015,
+  "genres": [
+   "Indie rock",
+   "indie folk",
+   "folk rock"
+  ],
+  "ids": {
+   "wikidata": "Q27967785"
   },
   "isSeed": false,
   "research": {

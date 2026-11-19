@@ -18,8 +18,8 @@ let last = 0;
 async function api(params) {
   const u = "https://en.wikipedia.org/w/api.php?" + new URLSearchParams({ format: "json", formatversion: "2", maxlag: "5", ...params });
   for (let i = 0; i < 10; i++) {
-    const wait = Math.max(0, last + 1100 - Date.now()); if (wait) await sleep(wait); last = Date.now();
-    try { const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Encoding": "gzip" } }); if (r.ok) { const j = await r.json(); if (j.error?.code === "maxlag") { await sleep(5000); continue; } return j; } await sleep(Math.max(+(r.headers.get("retry-after") || 0) * 1000, 3000 * (i + 1))); }
+    const wait = Math.max(0, last + 2000 - Date.now()); if (wait) await sleep(wait); last = Date.now(); // slower than crawl.mjs: they share the API budget
+    try { const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Encoding": "gzip" } }); if (r.ok) { const j = await r.json(); if (j.error?.code === "maxlag") { await sleep(5000); continue; } return j; } await sleep(Math.max(+(r.headers.get("retry-after") || 0) * 1000, r.status === 429 ? 60000 : 3000 * (i + 1))); }
     catch { await sleep(3000 * (i + 1)); }
   }
   return null;
@@ -95,15 +95,15 @@ if (cmd === "collect") {
   // genre album categories, two levels down from "Albums by genre" ("Shoegaze albums" -> "Shoegaze albums by American artists")
   async function members(cat, type) {
     const out = []; let cont = null;
-    do { const j = await api({ action: "query", list: "categorymembers", cmtitle: "Category:" + cat, cmtype: type, cmlimit: "500", ...(cont ? { cmcontinue: cont } : {}) }); if (!j) break;
+    do { const j = await api({ action: "query", list: "categorymembers", cmtitle: "Category:" + cat, cmtype: type, cmlimit: "500", ...(cont ? { cmcontinue: cont } : {}) }); if (!j) return null; // rate-limited: report failure, don't mark the category done
       out.push(...(j.query?.categorymembers || []).map(m => m.title)); cont = j.continue?.cmcontinue; } while (cont);
     return out;
   }
-  const genres = (await members("Albums by genre", "subcat")).map(t => t.replace(/^Category:/, ""));
+  const genres = ((await members("Albums by genre", "subcat")) || []).map(t => t.replace(/^Category:/, ""));
   const all = new Set(st.titles);
   for (const g of genres) {
-    const subs = [g, ...(await members(g, "subcat")).map(t => t.replace(/^Category:/, "")).filter(t => /albums/i.test(t) && !/songs|singles|compilation|live albums|soundtrack|video albums|remix/i.test(t))];
-    for (const c of subs) { if (st.cats[c]) continue; for (const t of await members(c, "page")) if (!/^(List|Lists|Template|Category)/.test(t)) all.add(t); st.cats[c] = 1; }
+    const subs = [g, ...((await members(g, "subcat")) || []).map(t => t.replace(/^Category:/, "")).filter(t => /albums/i.test(t) && !/songs|singles|compilation|live albums|soundtrack|video albums|remix/i.test(t))];
+    for (const c of subs) { if (st.cats[c]) continue; const ms = await members(c, "page"); if (!ms) continue; for (const t of ms) if (!/^(List|Lists|Template|Category)/.test(t)) all.add(t); st.cats[c] = 1; }
     st.titles = [...all]; save(); console.log(g.padEnd(50), "albums so far", all.size);
     await processTodo(); // process each genre's albums as soon as they are collected
   }

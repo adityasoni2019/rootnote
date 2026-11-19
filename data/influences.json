@@ -372701,5 +372701,605 @@
    }
   ],
   "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-talk-talk--catherine-wheel",
+  "from": "talk-talk",
+  "to": "catherine-wheel",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sl"
+  ],
+  "verified": [
+   {
+    "excerpt": "Around this time, Rob Dickinson began openly citing Talk Talk’s Spirit of Eden and Laughing Stock as the band’s most significant influences.",
+    "url": "https://aawan12.substack.com/p/britpop-casualty-catherine-wheel",
+    "outlet": "Hi-Fi Amateur",
+    "tier": "B",
+    "citedUrl": "https://aawan12.substack.com/p/britpop-casualty-catherine-wheel"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-pink-floyd--catherine-wheel",
+  "from": "pink-floyd",
+  "to": "catherine-wheel",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sm"
+  ],
+  "verified": [
+   {
+    "excerpt": "They leaned into their rock influences like Pink Floyd and Rush, and the songwriting and lyrics have evolved into abstract concepts and surrealism.",
+    "url": "https://aawan12.substack.com/p/britpop-casualty-catherine-wheel",
+    "outlet": "Hi-Fi Amateur",
+    "tier": "B",
+    "citedUrl": "https://aawan12.substack.com/p/britpop-casualty-catherine-wheel"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-rush--catherine-wheel",
+  "from": "rush",
+  "to": "catherine-wheel",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sn"
+  ],
+  "verified": [
+   {
+    "excerpt": "They leaned into their rock influences like Pink Floyd and Rush, and the songwriting and lyrics have evolved into abstract concepts and surrealism.",
+    "url": "https://aawan12.substack.com/p/britpop-casualty-catherine-wheel",
+    "outlet": "Hi-Fi Amateur",
+    "tier": "B",
+    "citedUrl": "https://aawan12.substack.com/p/britpop-casualty-catherine-wheel"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-joy-division--catherine-wheel",
+  "from": "joy-division",
+  "to": "catherine-wheel",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6so"
+  ],
+  "verified": [
+   {
+    "excerpt": "What artists have most influenced your work? … Personally, I grew up with the UK punk groups and then got heavily into the likes of Joy Division , the Velvet Underground , the Sisters Of Mercy , the Cure , etc.",
+    "url": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html",
+    "outlet": "When The Sun Hits",
+    "tier": "A",
+    "citedUrl": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-velvet-underground--catherine-wheel",
+  "from": "the-velvet-underground",
+  "to": "catherine-wheel",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sp"
+  ],
+  "verified": [
+   {
+    "excerpt": "What artists have most influenced your work? … Personally, I grew up with the UK punk groups and then got heavily into the likes of Joy Division , the Velvet Underground , the Sisters Of Mercy , the Cure , etc.",
+    "url": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html",
+    "outlet": "When The Sun Hits",
+    "tier": "A",
+    "citedUrl": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-sisters-of-mercy--catherine-wheel",
+  "from": "the-sisters-of-mercy",
+  "to": "catherine-wheel",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sq"
+  ],
+  "verified": [
+   {
+    "excerpt": "What artists have most influenced your work? … Personally, I grew up with the UK punk groups and then got heavily into the likes of Joy Division , the Velvet Underground , the Sisters Of Mercy , the Cure , etc.",
+    "url": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html",
+    "outlet": "When The Sun Hits",
+    "tier": "A",
+    "citedUrl": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-cure--catherine-wheel",
+  "from": "the-cure",
+  "to": "catherine-wheel",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sr"
+  ],
+  "verified": [
+   {
+    "excerpt": "What artists have most influenced your work? … Personally, I grew up with the UK punk groups and then got heavily into the likes of Joy Division , the Velvet Underground , the Sisters Of Mercy , the Cure , etc.",
+    "url": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html",
+    "outlet": "When The Sun Hits",
+    "tier": "A",
+    "citedUrl": "http://whenthesunhitsblog.blogspot.com/2010/10/interview-dave-hawes-of-catherine-wheel.html"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-miles-davis--bark-psychosis",
+  "from": "miles-davis",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6ss"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-nick-drake--bark-psychosis",
+  "from": "nick-drake",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6st"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-john-martyn--bark-psychosis",
+  "from": "john-martyn",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6su"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-blue-nile--bark-psychosis",
+  "from": "the-blue-nile",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sv"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-brian-eno--bark-psychosis",
+  "from": "brian-eno",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sw"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-can--bark-psychosis",
+  "from": "can",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sx"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-talk-talk--bark-psychosis",
+  "from": "talk-talk",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sy"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-lee-scratch-perry--bark-psychosis",
+  "from": "lee-scratch-perry",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sz"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-augustus-pablo--bark-psychosis",
+  "from": "augustus-pablo",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t0"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-kraftwerk--bark-psychosis",
+  "from": "kraftwerk",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t1"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-steve-reich--bark-psychosis",
+  "from": "steve-reich",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t2"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-david-sylvian--bark-psychosis",
+  "from": "david-sylvian",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t3"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-public-enemy--bark-psychosis",
+  "from": "public-enemy",
+  "to": "bark-psychosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t4"
+  ],
+  "verified": [
+   {
+    "excerpt": "To The Quietous, Sutton added more context about his listening habits: “We were also listening to stuff like Miles Davis, Nick Drake, John Martyn, The The, The Blue Nile, Eno and Budd’s The Pearl, Public Enemy, NWA, Can, Prefab Sprout’s Swoon, Happy Mondays, Talk Talk, James Brown, Parliament and Funkadelic, Lee Perry, Upsetters, Augustus Pablo, dub and sound systems, Psychic TV – obviously accompanied by long sessions of staring at inter-channel TV interference – Kraftwerk, The Sabri Brothers, Steve Reich, David Sylvian, and on and on.”",
+    "url": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang",
+    "outlet": "In Sheep's Clothing",
+    "tier": "A",
+    "citedUrl": "https://insheepsclothinghifi.com/bark-psychosis-to-boymerang"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-blake-mills--faye-webster",
+  "from": "blake-mills",
+  "to": "faye-webster",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t5"
+  ],
+  "verified": [
+   {
+    "excerpt": "I was listening to Hannah Cohen a lot when I was making this record. … When it comes to guitar players, my biggest influence has always been Blake Mills.",
+    "url": "https://orangewoodguitars.com/blogs/news/orangewood-interviews-faye-webster",
+    "outlet": "Orangewood Guitars",
+    "tier": "A",
+    "citedUrl": "https://orangewoodguitars.com/blogs/news/orangewood-interviews-faye-webster"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-cure--lucy-dacus",
+  "from": "the-cure",
+  "to": "lucy-dacus",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6t6"
+  ],
+  "verified": [
+   {
+    "excerpt": "Singer-songwriter Lucy Dacus opens up about the records that have influenced her most, from The Cure to Big Thief and LCD Soundsystem",
+    "url": "https://www.loudersound.com/features/lucy-dacus-the-10-albums-that-changed-my-life",
+    "outlet": "Louder",
+    "tier": "B",
+    "citedUrl": "https://www.loudersound.com/features/lucy-dacus-the-10-albums-that-changed-my-life"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-big-thief--lucy-dacus",
+  "from": "big-thief",
+  "to": "lucy-dacus",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6t7"
+  ],
+  "verified": [
+   {
+    "excerpt": "Singer-songwriter Lucy Dacus opens up about the records that have influenced her most, from The Cure to Big Thief and LCD Soundsystem",
+    "url": "https://www.loudersound.com/features/lucy-dacus-the-10-albums-that-changed-my-life",
+    "outlet": "Louder",
+    "tier": "B",
+    "citedUrl": "https://www.loudersound.com/features/lucy-dacus-the-10-albums-that-changed-my-life"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-lcd-soundsystem--lucy-dacus",
+  "from": "lcd-soundsystem",
+  "to": "lucy-dacus",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6t8"
+  ],
+  "verified": [
+   {
+    "excerpt": "Singer-songwriter Lucy Dacus opens up about the records that have influenced her most, from The Cure to Big Thief and LCD Soundsystem",
+    "url": "https://www.loudersound.com/features/lucy-dacus-the-10-albums-that-changed-my-life",
+    "outlet": "Louder",
+    "tier": "B",
+    "citedUrl": "https://www.loudersound.com/features/lucy-dacus-the-10-albums-that-changed-my-life"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-duke-ellington--caravan",
+  "from": "duke-ellington",
+  "to": "caravan",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t9"
+  ],
+  "verified": [
+   {
+    "excerpt": "Who influenced Caravan the most in the early days? Pye: Well, my brother Jimmy has to be the main culprit as far as my influences go. He would endlessly be playing his records of the fantastic big bands like Duke Ellington, Count Basie, Charlie Mingus, John Coltrane, and Miles Davis, not to mention, one of my all-time favorites, Bill Evans.",
+    "url": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan",
+    "outlet": "Vinyl Writer Music",
+    "tier": "A",
+    "citedUrl": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-count-basie--caravan",
+  "from": "count-basie",
+  "to": "caravan",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6ta"
+  ],
+  "verified": [
+   {
+    "excerpt": "Who influenced Caravan the most in the early days? Pye: Well, my brother Jimmy has to be the main culprit as far as my influences go. He would endlessly be playing his records of the fantastic big bands like Duke Ellington, Count Basie, Charlie Mingus, John Coltrane, and Miles Davis, not to mention, one of my all-time favorites, Bill Evans.",
+    "url": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan",
+    "outlet": "Vinyl Writer Music",
+    "tier": "A",
+    "citedUrl": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-charles-mingus--caravan",
+  "from": "charles-mingus",
+  "to": "caravan",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6tb"
+  ],
+  "verified": [
+   {
+    "excerpt": "Who influenced Caravan the most in the early days? Pye: Well, my brother Jimmy has to be the main culprit as far as my influences go. He would endlessly be playing his records of the fantastic big bands like Duke Ellington, Count Basie, Charlie Mingus, John Coltrane, and Miles Davis, not to mention, one of my all-time favorites, Bill Evans.",
+    "url": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan",
+    "outlet": "Vinyl Writer Music",
+    "tier": "A",
+    "citedUrl": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-john-coltrane--caravan",
+  "from": "john-coltrane",
+  "to": "caravan",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6tc"
+  ],
+  "verified": [
+   {
+    "excerpt": "Who influenced Caravan the most in the early days? Pye: Well, my brother Jimmy has to be the main culprit as far as my influences go. He would endlessly be playing his records of the fantastic big bands like Duke Ellington, Count Basie, Charlie Mingus, John Coltrane, and Miles Davis, not to mention, one of my all-time favorites, Bill Evans.",
+    "url": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan",
+    "outlet": "Vinyl Writer Music",
+    "tier": "A",
+    "citedUrl": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-miles-davis--caravan",
+  "from": "miles-davis",
+  "to": "caravan",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6td"
+  ],
+  "verified": [
+   {
+    "excerpt": "Who influenced Caravan the most in the early days? Pye: Well, my brother Jimmy has to be the main culprit as far as my influences go. He would endlessly be playing his records of the fantastic big bands like Duke Ellington, Count Basie, Charlie Mingus, John Coltrane, and Miles Davis, not to mention, one of my all-time favorites, Bill Evans.",
+    "url": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan",
+    "outlet": "Vinyl Writer Music",
+    "tier": "A",
+    "citedUrl": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-bill-evans--caravan",
+  "from": "bill-evans",
+  "to": "caravan",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6te"
+  ],
+  "verified": [
+   {
+    "excerpt": "Who influenced Caravan the most in the early days? Pye: Well, my brother Jimmy has to be the main culprit as far as my influences go. He would endlessly be playing his records of the fantastic big bands like Duke Ellington, Count Basie, Charlie Mingus, John Coltrane, and Miles Davis, not to mention, one of my all-time favorites, Bill Evans.",
+    "url": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan",
+    "outlet": "Vinyl Writer Music",
+    "tier": "A",
+    "citedUrl": "https://vinylwritermusic.wordpress.com/2022/01/30/an-interview-with-pye-hastings-of-caravan"
+   }
+  ],
+  "addedOn": "2026-11-19"
  }
 ]
