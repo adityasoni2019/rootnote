@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 Groove · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* A record seen from above. The focus is the centre label and each generation is a track band, with real track gaps between them. The tonearm swings to the band of whoever you select, which is the one orchestrated motion. */
+:root{--room:#15110E;--room2:#1C1713;--cream:#EDE3D0;--dim:#8F806D;--gold:#DDAE62;--ox:#8B2E22;--line:#2B241E;
+  --s:"Familjen Grotesk",system-ui,sans-serif;--m:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 35% 45%,#2A221B,var(--room) 60%);color:var(--cream);font:13px/1.5 var(--s);display:grid;grid-template-columns:1fr 400px;overflow:hidden}
+.deck{position:relative;min-height:0}
+.deck canvas,.deck svg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:absolute;left:32px;top:26px;right:32px;display:flex;justify-content:space-between;font:400 10.5px var(--m);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;z-index:2}
+.top b{color:var(--cream);font:700 14px var(--s);letter-spacing:.02em;text-transform:none}
+.rpm{position:absolute;left:32px;bottom:26px;display:flex;gap:6px;z-index:2}
+.rpm span{font:500 11px var(--m);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--dim)}
+.rpm span.on{border-color:var(--gold);color:var(--gold)}
+.spin{transform-origin:var(--cx) var(--cy);animation:spin 2.6s cubic-bezier(.12,.7,.2,1) both}
+@keyframes spin{from{transform:rotate(-200deg)}}
+.ed{fill:none;stroke:rgba(237,227,208,.14);stroke-width:1;transition:stroke .5s,stroke-width .5s}
+.ed.on{stroke:var(--gold);stroke-width:1.8}
+.nd{cursor:pointer}
+.nd circle{fill:var(--room);stroke:var(--dim);stroke-width:1.3;transition:all .4s}
+.nd text{fill:var(--cream);font:500 12.5px var(--s);paint-order:stroke;stroke:#0B0908;stroke-width:4px;transition:fill .4s}
+.nd .y{font:400 10px var(--m);fill:var(--dim)}
+.nd:hover circle,.nd.on circle{fill:var(--gold);stroke:var(--gold)}
+.nd.on text{fill:var(--gold)}
+.nd:focus-visible{outline:none}.nd:focus-visible circle{stroke-width:3}
+.arm{transition:transform 1.3s cubic-bezier(.35,.1,.2,1)}
+.sleeve{background:linear-gradient(180deg,#EDE3D0,#E3D7C0);color:#1B1612;padding:30px 30px 24px;display:flex;flex-direction:column;gap:16px;box-shadow:-30px 0 60px -20px rgba(0,0,0,.6);overflow:auto;position:relative}
+.sleeve::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.3px);background-size:4px 4px;pointer-events:none}
+.np{font:500 10px var(--m);letter-spacing:.24em;text-transform:uppercase;color:#8A7A63;display:flex;justify-content:space-between}
+.sleeve h1{margin:0;font:700 38px/.98 var(--s);letter-spacing:-.03em}
+.sleeve .meta{font:italic 400 15px var(--s);color:#5D5142}
+.wave{display:flex;align-items:center;gap:2px;height:44px}
+.wave i{flex:1;background:#1B1612;border-radius:1px;opacity:.85}
+.wave i.p{background:var(--ox)}
+.trk{display:grid;grid-template-columns:32px 1fr auto;gap:10px;padding:12px 0;border-top:1px solid rgba(27,22,18,.15);position:relative}
+.trk .n{font:500 12px var(--m);color:var(--ox)}
+.trk q{display:block;font:400 14px/1.45 var(--s);quotes:none}
+.trk small{display:block;font:400 10.5px var(--m);color:#7A6B57;margin-top:6px}
+.trk .t{font:500 11px var(--m);color:#7A6B57}
+.trk a{color:var(--ox)}
+.cred{margin-top:auto;font:400 10px var(--m);color:#8A7A63;letter-spacing:.06em;position:relative}
+@media (max-width:980px){body{grid-template-columns:1fr;overflow:auto;height:auto}.deck{height:100vw;max-height:80vh}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.arm{transition:none}}
+</style></head><body>
+<div class="deck" id="deck"><canvas id="cv"></canvas><svg id="s"></svg>
+  <div class="top"><b>Rootnote</b><span>Lineage pressing · RN-001 · Concept, illustrative edges</span></div>
+  <div class="rpm"><span class="on">33⅓</span><span>45</span><span>Gen 1–3</span></div></div>
+<aside class="sleeve" id="sl"></aside>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,deck=document.getElementById('deck'),cv=document.getElementById('cv'),s=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let W,H,cx,cy,R,band,P,arm,pv,AL,sel='vu';
+function vinyl(){const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
+  x.save();x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=60;x.shadowOffsetY=30;x.fillStyle='#0A0908';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.restore();
+  for(let r=R*.36;r<R*.985;r+=1.15){const gap=band.some(b=>Math.abs(r-b.gap)<4);x.strokeStyle=gap?'rgba(255,255,255,.012)':`rgba(255,255,255,${.025+((r*7.3)%1)*.03})`;x.lineWidth=.6;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke()}
+  const cg=x.createConicGradient(-.6,cx,cy);[[0,0],[.06,.16],[.12,0],[.5,0],[.56,.12],[.62,0],[1,0]].forEach(([o,a])=>cg.addColorStop(o,`rgba(255,240,220,${a})`));
+  x.globalCompositeOperation='screen';x.fillStyle=cg;x.beginPath();x.arc(cx,cy,R*.985,0,7);x.arc(cx,cy,R*.36,0,7,true);x.fill();x.globalCompositeOperation='source-over';
+  x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,R-1,0,7);x.stroke();
+  // label
+  const lg=x.createRadialGradient(cx-R*.1,cy-R*.1,0,cx,cy,R*.33);lg.addColorStop(0,'#A23A2B');lg.addColorStop(1,'#6E2219');x.fillStyle=lg;x.beginPath();x.arc(cx,cy,R*.33,0,7);x.fill();
+  x.fillStyle='#120E0C';x.beginPath();x.arc(cx,cy,5,0,7);x.fill()}
+function draw(){W=deck.clientWidth;H=deck.clientHeight;cx=W*.48;cy=H*.53;R=Math.min(W*.42,H*.44);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML='';
+  band=[1,2,3].map(g=>({g,r:R*(.36+(g-.5)*.205),gap:R*(.36+g*.205)}));vinyl();
+  const spin=el('g',{class:'spin',style:`--cx:${cx}px;--cy:${cy}px`});
+  const defs=el('defs',{},spin);defs.innerHTML=`<path id="lp" d="M${cx-R*.255},${cy} a${R*.255},${R*.255} 0 1,1 ${R*.51},0 a${R*.255},${R*.255} 0 1,1 -${R*.51},0"/><path id="lp2" d="M${cx-R*.2},${cy} a${R*.2},${R*.2} 0 1,0 ${R*.4},0"/>`;
+  const t1=el('text',{fill:'#EDE3D0','font-family':'var(--s)','font-weight':700,'font-size':R*.052,'letter-spacing':'.06em'},spin);t1.innerHTML=`<textPath href="#lp" startOffset="2%">CIGARETTES AFTER SEX · LINEAGE · SIDE A</textPath>`;
+  const t2=el('text',{fill:'#E7C9A8','font-family':'var(--m)','font-size':R*.026,'letter-spacing':'.2em'},spin);t2.innerHTML=`<textPath href="#lp2" startOffset="18%">14 ANCESTORS · 20 SOURCES · 2008</textPath>`;
+  el('text',{x:cx,y:cy-R*.06,'text-anchor':'middle',fill:'#EDE3D0','font-family':'var(--s)','font-weight':700,'font-size':R*.07},spin).textContent='RN';
+  el('text',{x:cx,y:cy+R*.1,'text-anchor':'middle',fill:'#E7C9A8','font-family':'var(--m)','font-size':R*.026,'letter-spacing':'.2em'},spin).textContent='STEREO · 33⅓';
+  P={[D.seed]:{x:cx,y:cy,a:0}};
+  D.byGen.forEach((ids,g)=>{if(!g)return;ids.forEach((id,i)=>{const a=((i+.5)/ids.length*360+g*24-80)*Math.PI/180,r=band[g-1].r;P[id]={x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,a,r}})});
+  const EG=el('g',{},spin);
+  D.edges.forEach(e=>{const a=P[e.from],b=P[e.to];if(!a||!b)return;const ex=e.to===D.seed?cx+Math.cos(a.a)*R*.34:b.x,ey=e.to===D.seed?cy+Math.sin(a.a)*R*.34:b.y,m=.72;
+    const p=el('path',{d:`M${a.x},${a.y} Q${cx+(a.x-cx+ex-cx)/2*m},${cy+(a.y-cy+ey-cy)/2*m} ${ex},${ey}`,class:'ed'},EG);p.dataset.f=e.from;p.dataset.t=e.to});
+  for(const id in P){if(id===D.seed)continue;const p=P[id],g=el('g',{class:'nd',transform:`translate(${p.x},${p.y})`,tabindex:0},spin);g.dataset.id=id;
+    el('circle',{r:5.5},g);const left=Math.cos(p.a)<-.15,anc=left?'end':'start',dx=left?-11:11;const t=el('text',{x:dx,y:-1,'text-anchor':anc},g);t.textContent=D.nodes[id].name;el('text',{x:dx,y:12,'text-anchor':anc,class:'y'},g).textContent=`${D.nodes[id].from} · G${D.gen[id]}`;
+    g.addEventListener('click',()=>pick(id));g.addEventListener('focus',()=>pick(id))}
+  // tonearm
+  pv={x:cx+R*1.02,y:cy-R*.92};AL=R*1.25;
+  el('circle',{cx:pv.x,cy:pv.y,r:R*.11,fill:'#2A231D',stroke:'#3A3129'});el('circle',{cx:pv.x,cy:pv.y,r:R*.05,fill:'#8F806D'});
+  arm=el('g',{class:'arm',style:`transform-origin:${pv.x}px ${pv.y}px`});
+  el('line',{x1:pv.x,y1:pv.y,x2:pv.x,y2:pv.y+AL,stroke:'#C9BBA5','stroke-width':5,'stroke-linecap':'round'},arm);
+  el('line',{x1:pv.x,y1:pv.y,x2:pv.x,y2:pv.y-R*.18,stroke:'#8F806D','stroke-width':9,'stroke-linecap':'round'},arm);
+  el('rect',{x:pv.x-9,y:pv.y+AL-6,width:18,height:30,rx:3,fill:'#DDAE62',transform:`rotate(-22 ${pv.x} ${pv.y+AL})`},arm);
+  arm.style.transform='rotate(14deg)';pick(sel)}
+function armTo(r){let best=0,bd=1e9;for(let t=-10;t<=60;t+=.25){const th=(90+t)*Math.PI/180,tx=pv.x+Math.cos(th)*AL,ty=pv.y+Math.sin(th)*AL,d=Math.abs(Math.hypot(tx-cx,ty-cy)-r);if(d<bd){bd=d;best=t}}arm.style.transform=`rotate(${best}deg)`}
+function pick(id){sel=id;const on=D.path(id);s.querySelectorAll('.ed').forEach(p=>p.classList.toggle('on',on.has(p.dataset.f)&&on.has(p.dataset.t)));s.querySelectorAll('.nd').forEach(n=>n.classList.toggle('on',on.has(n.dataset.id)));
+  requestAnimationFrame(()=>armTo(P[id].r||R*.34));
+  const n=D.nodes[id],es=D.down(id),Rn=D.rng(id+'w');let k=0;
+  document.getElementById('sl').innerHTML=`<div class="np"><span>Now playing · groove ${D.gen[id]}</span><span>${D.genName(D.gen[id])}</span></div><h1>${n.name}</h1><div class="meta">${n.kind} from ${n.origin}. First pressed ${n.from}. Key record: ${n.record} (${n.ry}).</div>
+  <div class="wave">${Array.from({length:64},(_,i)=>`<i class="${i<26?'p':''}" style="height:${12+Rn()*88}%"></i>`).join('')}</div>
+  <div class="np"><span>Liner evidence</span><span>${D.srcCount(id)} sources</span></div>
+  ${es.flatMap(e=>e.src.map(x=>`<div class="trk"><span class="n">A${++k}</span><div><q>${x.excerpt}</q><small>${n.name} → ${D.nodes[e.to].name} · ${x.type} · Tier ${x.tier} · <a href="#">play source ↗</a></small></div><span class="t">${x.ts||x.year}</span></div>`)).join('')}
+  <div class="cred">℗ Rootnote. Concept pressing: the edges are illustrative and unverified.</div>`}
+draw();addEventListener('resize',draw);
+</script></body></html>

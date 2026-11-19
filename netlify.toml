@@ -1,0 +1,8 @@
+[build]
+  command = "node scripts/dist.mjs"
+  publish = "dist"
+
+[[headers]]
+  for = "/data.js"
+  [headers.values]
+    Cache-Control = "public, max-age=300"

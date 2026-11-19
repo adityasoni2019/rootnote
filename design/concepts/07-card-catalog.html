@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 Card Catalog · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* A library card catalog, rendered physically. Look down into the drawer, pull a card, and its source cards fan out beneath. Typewriter ink, punched holes, rubber stamps: the archive is the proof. */
+:root{--felt:#1F2B27;--felt2:#26352F;--oak:#6B4A2F;--oak2:#4A321F;--card:#F3E9D2;--card2:#E9DCBE;--tab:#D9C59A;--type:#24232B;--rule:#C8A49A;--blue:#9DB8D6;--stamp:#B4352A;--brass:#C9A45C;
+  --m:"Courier Prime","Courier New",monospace;--s:"Libre Franklin",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 30% 20%,var(--felt2),var(--felt) 70%);color:var(--type);font:14px/1.5 var(--m);overflow:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.75' numOctaves='3'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 36px;color:#D9CDB2;font:800 12px var(--s);letter-spacing:.24em;text-transform:uppercase;z-index:3}
+header span{font:400 12px var(--m);letter-spacing:0;text-transform:none;opacity:.6}
+.room{height:100%;display:grid;grid-template-columns:500px 1fr;gap:56px;padding:80px 48px 40px;align-items:center}
+.cab{position:relative;height:min(720px,86vh);background:linear-gradient(180deg,var(--oak),var(--oak2));border-radius:6px;padding:26px 26px 0;box-shadow:0 50px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column}
+.cab::before{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(92deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(255,255,255,.03) 0 1px,transparent 1px 23px);pointer-events:none}
+.plate{align-self:center;background:linear-gradient(180deg,#E2C27A,#A8853F);padding:4px;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.4);margin-bottom:16px;position:relative}
+.plate div{background:var(--card);padding:6px 22px;font:700 11px var(--s);letter-spacing:.2em;text-align:center}
+.plate small{display:block;font:400 10px var(--m);letter-spacing:0}
+.well{flex:1;position:relative;background:linear-gradient(180deg,#100C08,#2A1E14);border-radius:3px 3px 0 0;overflow:hidden;perspective:900px}
+.stack{position:absolute;inset:0;transform:rotateX(38deg);transform-origin:50% 100%;transform-style:preserve-3d}
+.cd{all:unset;position:absolute;left:4%;right:4%;height:120px;background:linear-gradient(180deg,var(--card),var(--card2));border-radius:3px 3px 0 0;cursor:pointer;box-shadow:0 -6px 12px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s;padding:9px 14px;box-sizing:border-box}
+.cd span{font:400 13px var(--m)}.cd small{float:right;font:400 11px var(--m);opacity:.6}
+.cd:hover{transform:translateY(-14px)}
+.cd.on{transform:translateY(-44px);background:#FFF7E4}
+.cd:focus-visible{outline:2px solid var(--brass)}
+.dv{position:absolute;left:4%;right:4%;height:120px;pointer-events:none}
+.dv b{position:absolute;top:-18px;height:24px;padding:3px 14px;background:linear-gradient(180deg,#E5D3A6,var(--tab));border-radius:6px 6px 0 0;font:800 10.5px var(--s);letter-spacing:.18em;box-shadow:0 -3px 6px rgba(0,0,0,.25)}
+.dv::before{content:"";position:absolute;inset:0;background:var(--tab);border-radius:2px 2px 0 0;box-shadow:0 -6px 12px rgba(0,0,0,.35)}
+.pull{height:58px;display:grid;place-items:center}
+.pull i{width:120px;height:18px;border-radius:0 0 40px 40px;background:linear-gradient(180deg,#E5C67F,#8E6E33);box-shadow:0 4px 6px rgba(0,0,0,.4)}
+.desk{position:relative;height:min(720px,86vh)}
+.big{position:absolute;left:0;top:0;width:min(720px,100%);aspect-ratio:5/3;background:var(--card);border-radius:4px;box-shadow:0 40px 60px -30px rgba(0,0,0,.75),0 2px 0 rgba(255,255,255,.4) inset;padding:30px 38px;transform:rotate(-1.2deg);animation:pull .7s cubic-bezier(.2,.8,.2,1) both;
+  background-image:linear-gradient(transparent 0 86px,var(--rule) 86px 88px,transparent 88px),repeating-linear-gradient(transparent 0 29px,var(--blue) 29px 30px);background-position:0 0,0 92px;background-repeat:no-repeat,repeat-y;background-size:100% 100%,100% calc(100% - 120px);z-index:2}
+@keyframes pull{from{transform:translateY(60px) rotate(2deg);opacity:0}}
+.big .hole{position:absolute;left:50%;bottom:16px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--felt);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.call{position:absolute;left:38px;top:28px;font:700 13px/1.35 var(--m);color:#3B4C7A}
+.big h2{margin:0 0 0 150px;font:700 24px/1.15 var(--m);letter-spacing:-.01em}
+.big .sub{margin-left:150px;font-size:13px}
+.lines{margin-top:30px;line-height:30px;font-size:14.5px}
+.lines b{display:inline-block;width:140px;font-weight:400;opacity:.55}
+.stamp{position:absolute;right:46px;bottom:54px;font:900 18px var(--s);letter-spacing:.24em;color:var(--stamp);border:3px solid var(--stamp);padding:6px 14px 5px;border-radius:4px;transform:rotate(-9deg);opacity:.82;mix-blend-mode:multiply;filter:url(#ink)}
+.stamp small{display:block;font:700 9px var(--m);letter-spacing:.1em;text-align:center}
+.srcs{position:absolute;left:30px;top:calc(min(720px,100%)*.6 + 30px);width:min(660px,95%);z-index:1}
+.sc{position:absolute;left:0;top:0;width:100%;background:#FBF5E6;border-radius:3px;box-shadow:0 20px 30px -18px rgba(0,0,0,.7);padding:22px 30px 22px;transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer;background-image:linear-gradient(transparent 0 46px,#E5B9AE 46px 47px,transparent 47px)}
+.sc .h{display:flex;justify-content:space-between;font:700 12.5px var(--m);color:#3B4C7A}
+.sc q{display:block;margin-top:22px;font:italic 400 15px/1.55 var(--m);quotes:none}
+.sc .f{margin-top:12px;font-size:12px;display:flex;justify-content:space-between}
+.sc a{color:#3B4C7A}
+.ch{display:inline-block;transition:none}
+.note{position:fixed;left:48px;bottom:14px;color:#9FB0A7;font-size:12px;opacity:.7}
+@media (max-width:1100px){body{overflow:auto}.room{grid-template-columns:1fr;height:auto}.cab{height:520px}.desk{height:900px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<header>Rootnote · Lineage Catalog <span>Reading room · drawer CAS–CIG</span></header>
+<div class="room">
+  <div class="cab"><div class="plate"><div>CIGARETTES AFTER SEX<small>Lineage · gen I–III</small></div></div><div class="well"><div class="stack" id="stack"></div></div><div class="pull"><i></i></div></div>
+  <div class="desk" id="desk"></div>
+</div>
+<div class="note">Concept. Illustrative edges and sources, not verified.</div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,ids=Object.keys(D.nodes),st=document.getElementById('stack');
+const call=id=>`ML${String(D.nodes[id].from).slice(2)}<br>.R${String(ids.indexOf(id)+1).padStart(2,'0')}<br>G${D.gen[id]}`;
+// typewriter: each character gets its own tiny offset and ink weight
+function tw(str,seed){const R=D.rng(seed||str);return [...str].map(c=>c===' '?' ':`<span class="ch" style="transform:translateY(${((R()-.5)*1.3).toFixed(2)}px) rotate(${((R()-.5)*1.8).toFixed(1)}deg);opacity:${(.72+R()*.28).toFixed(2)}">${c==='<'?'&lt;':c}</span>`).join('')}
+// build the drawer back (top) to front (bottom)
+const seq=[];D.byGen.slice(1).forEach((g,i)=>{seq.push({div:i+1});[...g].sort((a,b)=>D.nodes[a].name.localeCompare(D.nodes[b].name)).forEach(id=>seq.push({id}))});
+const N=seq.length;st.innerHTML=seq.map((it,i)=>{const top=12+i*(100/(N+1))*4.6;const y=`top:${top}px`;
+  if(it.div)return `<div class="dv" style="${y};z-index:${i}"><b style="left:${8+(it.div-1)*30}%">GEN ${D.roman(it.div)}</b></div>`;
+  const n=D.nodes[it.id];return `<button class="cd" data-id="${it.id}" style="${y};z-index:${i}"><span>${n.name}</span><small>${n.from}</small></button>`}).join('');
+function pick(id){st.querySelectorAll('.cd').forEach(b=>b.classList.toggle('on',b.dataset.id===id));const n=D.nodes[id],es=D.down(id),srcs=es.flatMap(e=>e.src.map(x=>({e,x})));
+  document.getElementById('desk').innerHTML=`<article class="big"><div class="call">${call(id)}</div><h2>${tw(n.name.toUpperCase(),id)}</h2><div class="sub">${tw(`${n.kind}. ${n.origin}. ${n.from}-`,id+'s')}</div>
+   <div class="lines"><div><b>Genre</b>${tw(n.genre,id+'g')}</div><div><b>Key record</b>${tw(`${n.record} (${n.ry})`,id+'r')}</div><div><b>Influenced</b>${tw(es.map(e=>D.nodes[e.to].name).join('; '),id+'i')}</div><div><b>Inherited</b>${tw(es.map(e=>e.aspect).join('; '),id+'a')}</div><div><b>See also</b>${tw(D.parents(id).map(e=>D.nodes[e.from].name).join('; ')||'(no earlier cards in this drawer)',id+'p')}</div></div>
+   <div class="stamp">SOURCED<small>${srcs.length} REF${srcs.length>1?'S':''} · TIER ${srcs.map(s=>s.x.tier).sort()[0]}</small></div><div class="hole"></div></article>
+   <div class="srcs">${srcs.map(({e,x},i)=>`<div class="sc" style="transform:translate(${i*26}px,${i*34}px) rotate(${(i%2?1.6:-1)*(1+i*.4)}deg);z-index:${10-i}"><div class="h"><span>SRC ${x.year}/${i+1} · ${x.type.toUpperCase()}</span><span>TIER ${x.tier}</span></div><q>${tw(x.excerpt,id+i)}</q><div class="f"><span>Re: ${n.name} → ${D.nodes[e.to].name}</span><span><a href="#">${x.outlet}</a> · <a href="#">archived copy</a></span></div></div>`).join('')}</div>`;
+  document.querySelectorAll('.sc').forEach((c,i,all)=>c.addEventListener('click',()=>{all.forEach((o,j)=>{const k=(j-i+all.length)%all.length;o.style.zIndex=10-k;o.style.transform=`translate(${k*26}px,${k*34}px) rotate(${(k%2?1.6:-1)*(1+k*.4)}deg)`})}))}
+st.addEventListener('click',e=>{const b=e.target.closest('.cd');if(b)pick(b.dataset.id)});
+pick('rhp');
+</script></body></html>

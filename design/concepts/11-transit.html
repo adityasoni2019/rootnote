@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 Transit · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* A transit diagram for influence. Every parent lineage is a line running back from the terminus, which is the focus artist. Stations are artists, shared ancestors are interchanges, and zones are eras. Evidence arrives on a split-flap departure board. */
+:root{--p:#FBFBF8;--k:#161616;--mu:#8B8B86;--z1:#F3F2EC;--z2:#ECEBE3;--L1:#8B4FB3;--L2:#E2402A;--L3:#2360C7;--L4:#1C8A5E;--L5:#EBA51E;--fl:#141414;--amb:#F6C445;
+  --s:"Overpass",system-ui,sans-serif;--m:"Overpass Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--p);color:var(--k);font:14px/1.4 var(--s);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.top{display:flex;align-items:center;gap:18px;padding:14px 28px;border-bottom:7px solid var(--k)}
+.rd{width:34px;height:34px;border-radius:50%;border:7px solid var(--L2);position:relative}.rd::after{content:"";position:absolute;left:-12px;right:-12px;top:50%;height:8px;margin-top:-4px;background:var(--k)}
+.top b{font:900 22px var(--s);letter-spacing:-.02em}
+.top span{font:600 12px var(--m);color:var(--mu)}
+.top .r{margin-left:auto}
+.mapw{position:relative;min-height:0}
+svg{width:100%;height:100%;display:block}
+.zone{font:700 11px var(--m);letter-spacing:.14em;fill:#A7A69F}
+.ln{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;transition:opacity .35s}
+.spur{fill:none;stroke:#9A9A94;stroke-width:5;stroke-dasharray:1 11;stroke-linecap:round}
+.dim .ln:not(.on){opacity:.12}
+.tick{stroke-width:5;stroke-linecap:butt}
+.st{cursor:pointer}
+.st text{font:800 14.5px var(--s);fill:var(--k);letter-spacing:-.01em;paint-order:stroke;stroke:var(--p);stroke-width:5px}
+.st .y{font:600 11px var(--m);fill:var(--mu);stroke-width:4px}
+.ix rect{fill:#fff;stroke:var(--k);stroke-width:4.5}
+.st:hover text:first-of-type,.st.on text:first-of-type{text-decoration:underline;text-decoration-thickness:2px}
+.st:focus-visible{outline:none}.st:focus-visible text:first-of-type{fill:var(--L3)}
+.term rect{fill:var(--k)}.term text{fill:#fff;font:900 15px var(--s)}
+.bul circle{stroke:#fff;stroke-width:3}.bul text{fill:#fff;font:900 14px var(--s)}
+.legend{position:absolute;left:28px;bottom:18px;background:#fff;border:2px solid var(--k);padding:12px 14px;display:grid;gap:7px;font:700 12.5px var(--s)}
+.legend div{display:flex;align-items:center;gap:9px;cursor:pointer}
+.legend i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 11px var(--s);font-style:normal}
+.legend span{font:600 11px var(--m);color:var(--mu);margin-left:auto;padding-left:14px}
+.legend .t{font:700 10px var(--m);letter-spacing:.14em;color:var(--mu)}
+.board{background:var(--fl);color:var(--amb);padding:14px 28px 18px;font:700 13px var(--m)}
+.bh{display:flex;justify-content:space-between;color:#fff;font:800 13px var(--s);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.bh span{color:#8d8d8d;font:600 11px var(--m)}
+.row{display:grid;grid-template-columns:70px 300px 1fr 70px 110px;gap:14px;align-items:center;padding:4px 0;border-top:1px solid #262626}
+.row.hd{color:#7d7d7d;font:600 10px var(--m);letter-spacing:.14em;border:0}
+.fl{display:inline-flex;gap:2px}
+.fl b{display:inline-grid;place-items:center;width:15px;height:22px;background:#202020;border-radius:2px;position:relative;font:700 13px var(--m);color:var(--amb);overflow:hidden}
+.fl b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0a0a0a}
+.fl b.go{animation:flip .5s cubic-bezier(.4,0,.2,1) both}
+@keyframes flip{0%{transform:rotateX(90deg);color:#555}60%{transform:rotateX(-12deg)}100%{transform:none}}
+.ex{color:#cfcfcf;font:400 13px var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ok{color:#7CE3A6}
+@media (max-width:1000px){body{overflow:auto;height:auto}.mapw{height:640px;overflow-x:auto}svg{min-width:1200px}.row{grid-template-columns:60px 1fr;}.row>*:nth-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){.fl b.go{animation:none}}
+</style></head><body>
+<div class="top"><span class="rd"></span><b>Rootnote Lines</b><span>Network map · terminus: Cigarettes After Sex</span><span class="r">Concept · illustrative edges, not verified</span></div>
+<div class="mapw"><svg id="s" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid meet"></svg><div class="legend" id="lg"></div></div>
+<div class="board" id="b"></div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const P={cas:{x:1270,y:300},cruise:{x:1060,y:150},mazzy:{x:1080,y:240},cocteau:{x:1020,y:330},rhp:{x:1060,y:430},hardy:{x:980,y:520},bada:{x:780,y:150},vu:{x:690,y:240},siouxsie:{x:850,y:330},doors:{x:880,y:190},drake:{x:740,y:430},gains:{x:660,y:520},satie:{x:250,y:150},shang:{x:420,y:240},dylan:{x:450,y:350}};
+const L=[{k:'T',n:'Twin Peaks Line',c:'var(--L1)',y:270,st:['cas','cruise','bada','satie']},{k:'M',n:'Mazzy Line',c:'var(--L2)',y:285,st:['cas','mazzy','vu','shang']},{k:'C',n:'Twins Line',c:'var(--L3)',y:300,st:['cas','cocteau','siouxsie','vu','dylan']},{k:'P',n:'Painters Line',c:'var(--L4)',y:315,st:['cas','rhp','drake','dylan']},{k:'Y',n:'Yé-yé Line',c:'var(--L5)',y:330,st:['cas','hardy','gains']}];
+// zones = eras
+[[130,520,'BEFORE 1960'],[520,920,'1960s–70s'],[920,1170,'1980s'],[1170,1340,'2000s']].forEach(([a,b,t],i)=>{el('rect',{x:a,y:40,width:b-a,height:540,fill:i%2?'var(--z2)':'var(--z1)'});el('text',{x:a+14,y:64,class:'zone'}).textContent='ZONE '+(4-i)+' · '+t});
+const oct=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,ad=Math.abs(dy),sx=Math.sign(dx)||1;if(!dy)return ` L${b.x},${b.y}`;const h=(Math.abs(dx)-ad)/2;return ` L${a.x+sx*Math.max(h,0)},${a.y} L${a.x+sx*(Math.max(h,0)+ad)},${b.y} L${b.x},${b.y}`};
+const LG=el('g',{});
+[['doors','mazzy'],['vu','rhp']].forEach(([f,t])=>el('path',{d:`M${P[f].x},${P[f].y}`+oct(P[f],P[t]),class:'spur'},LG));
+L.forEach((l,k)=>{const pts=l.st.map(id=>id==='cas'?{x:P.cas.x-60,y:l.y}:P[id]);let d=`M${P.cas.x},${l.y} L${pts[0].x},${l.y}`;for(let i=1;i<pts.length;i++)d+=oct(pts[i-1],pts[i]);const p=el('path',{d,stroke:l.c,class:'ln'},LG);p.dataset.k=k;
+  const end=pts[pts.length-1],b=el('g',{class:'bul',transform:`translate(${end.x-34},${end.y})`});el('circle',{r:14,fill:l.c},b);el('text',{y:5,'text-anchor':'middle'},b).textContent=l.k});
+const cnt={};L.forEach(l=>l.st.forEach(x=>cnt[x]=(cnt[x]||0)+1));cnt.doors=1;
+const lineOf=id=>L.find(l=>l.st.includes(id));
+const above={cruise:1,bada:1,satie:1,mazzy:1,vu:1,shang:1,doors:1};
+for(const id in P){if(id==='cas')continue;const p=P[id],ix=cnt[id]>1,g=el('g',{class:'st'+(ix?' ix':''),transform:`translate(${p.x},${p.y})`,tabindex:0});g.dataset.id=id;
+  if(ix)el('rect',{x:-13,y:-13,width:26,height:26+ (id==='vu'?0:0),rx:13},g);else{const l=id==='doors'?{c:'#9A9A94'}:lineOf(id);el('line',{x1:0,y1:0,x2:0,y2:above[id]?-16:16,stroke:l.c,class:'tick'},g)}
+  const up=above[id],t=el('text',{x:0,y:up?-26:34,'text-anchor':'middle'},g);t.textContent=D.nodes[id].name;el('text',{x:0,y:up?-42:49,'text-anchor':'middle',class:'y'},g).textContent=D.nodes[id].from+(ix?' · INTERCHANGE':'');
+  g.addEventListener('mouseenter',()=>hi(id));g.addEventListener('mouseleave',()=>s.classList.remove('dim'));g.addEventListener('click',()=>board(id));g.addEventListener('focus',()=>{hi(id);board(id)})}
+const T=el('g',{class:'term',transform:`translate(${P.cas.x},${P.cas.y})`});el('rect',{x:-10,y:-56,width:150,height:112,rx:14},T);
+['Cigarettes','After Sex'].forEach((w,i)=>el('text',{x:65,y:-10+i*20,'text-anchor':'middle'},T).textContent=w);el('text',{x:65,y:36,'text-anchor':'middle',style:'font:700 10px var(--m);fill:#F6C445;letter-spacing:.14em'},T).textContent='TERMINUS · 2008';
+document.getElementById('lg').innerHTML=`<div class="t">LINES</div>`+L.map((l,k)=>`<div data-k="${k}"><i style="background:${l.c}">${l.k}</i>${l.n}<span>${l.st.length-1} stops</span></div>`).join('');
+document.getElementById('lg').addEventListener('mouseover',e=>{const d=e.target.closest('[data-k]');if(!d)return;s.classList.add('dim');s.querySelectorAll('.ln').forEach(p=>p.classList.toggle('on',p.dataset.k===d.dataset.k))});
+document.getElementById('lg').addEventListener('mouseleave',()=>s.classList.remove('dim'));
+function hi(id){s.classList.add('dim');s.querySelectorAll('.ln').forEach(p=>p.classList.toggle('on',L[p.dataset.k].st.includes(id)))}
+const flap=(t,n)=>{t=t.toUpperCase().padEnd(n).slice(0,n);return `<span class="fl">${[...t].map((c,i)=>`<b class="go" style="animation-delay:${i*.025}s">${c===' '?'&nbsp;':c}</b>`).join('')}</span>`};
+function board(id){const n=D.nodes[id],es=D.down(id),rows=es.flatMap(e=>e.src.map(x=>({e,x})));
+  document.getElementById('b').innerHTML=`<div class="bh">Departures · ${n.name}<span>${L.filter(l=>l.st.includes(id)).map(l=>l.n).join(' · ')||'Branch line'}</span></div>
+  <div class="row hd"><span>YEAR</span><span>DESTINATION</span><span>EVIDENCE</span><span>TIER</span><span>STATUS</span></div>
+  ${rows.slice(0,3).map(({e,x})=>`<div class="row">${flap(String(x.year),4)}${flap(D.nodes[e.to].name,18)}<span class="ex">${x.type} · ${x.outlet} · ${x.excerpt}</span>${flap(x.tier,1)}<span class="ok">● SOURCED ↗</span></div>`).join('')}`}
+board('vu');
+</script></body></html>

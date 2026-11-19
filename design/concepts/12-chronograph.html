@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 Chronograph · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* A time axis, not a tree. Every artist is a lifespan bar and every influence is an arc that lands where the younger artist begins. A playhead replays 140 years. Product-grade data viz. */
+:root{--bg:#0F1012;--p1:#151619;--p2:#1B1D21;--line:#25272C;--grid:#1D1F23;--tx:#ECE9E3;--mu:#80838B;--fa:#555961;--amb:#F2A649;--g1:#E9C07A;--g2:#86A9D1;--g3:#A98DD8;--a:#7DD3A8;
+  --s:"Geist",system-ui,sans-serif;--m:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 var(--s);display:grid;grid-template-columns:1fr 360px;grid-template-rows:auto 1fr;overflow:hidden}
+header{grid-column:1/-1;display:flex;align-items:flex-end;gap:40px;padding:22px 28px 16px;border-bottom:1px solid var(--line)}
+.brand{font:600 13px var(--s);display:flex;gap:8px;align-items:center;color:var(--mu)}.brand i{width:10px;height:10px;border-radius:3px;background:var(--amb)}
+h1{margin:6px 0 0;font:300 34px/1 var(--s);letter-spacing:-.035em}h1 b{font-weight:500;color:var(--amb)}
+.kpi{display:flex;gap:28px;margin-left:auto}
+.kpi div{font:11px var(--m);color:var(--mu)}.kpi b{display:block;font:400 26px var(--s);letter-spacing:-.03em;color:var(--tx)}
+.main{display:grid;grid-template-rows:auto 1fr;min-height:0;min-width:0}
+.ctrl{display:flex;align-items:center;gap:12px;padding:12px 28px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 12px var(--s);padding:7px 14px;border-radius:999px;background:var(--tx);color:var(--bg)}
+.btn:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.ghost{all:unset;cursor:pointer;font:12px var(--m);color:var(--mu);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.ghost.on{color:var(--tx);border-color:#3a3d44}
+.yr{margin-left:auto;font:400 30px var(--m);letter-spacing:-.04em;color:var(--amb);font-variant-numeric:tabular-nums}
+.chart{position:relative;min-height:0}
+svg{width:100%;height:100%;display:block}
+.gl{stroke:var(--grid)}.gt{fill:var(--fa);font:10.5px var(--m)}
+.glab{fill:var(--mu);font:500 10px var(--m);letter-spacing:.14em}
+.row{cursor:pointer}
+.row text{fill:var(--tx);font:500 12px var(--s)}.row .y{fill:var(--fa);font:10.5px var(--m)}
+.row:hover text:first-of-type,.row.sel text:first-of-type{fill:var(--amb)}
+.row.off{opacity:.3}
+.row:focus-visible{outline:none}.row:focus-visible text:first-of-type{text-decoration:underline}
+.arc{fill:none;stroke:#3A3E46;stroke-width:1.2;transition:stroke .3s,opacity .3s}
+.arc.on{stroke:var(--amb);stroke-width:1.8}
+.hist rect{transition:opacity .3s}
+.ph{stroke:var(--amb);stroke-width:1}
+.brk{stroke:var(--mu);stroke-width:1.2}
+.tip{position:absolute;pointer-events:none;background:var(--p2);border:1px solid #33363c;border-radius:8px;padding:8px 10px;font:12px var(--s);box-shadow:0 16px 30px -12px rgba(0,0,0,.6);opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip small{display:block;font:10.5px var(--m);color:var(--mu)}
+aside{border-left:1px solid var(--line);background:var(--p1);padding:20px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+aside .k{font:500 10.5px var(--m);letter-spacing:.12em;color:var(--fa);text-transform:uppercase}
+aside h2{margin:2px 0 0;font:500 22px/1.15 var(--s);letter-spacing:-.02em}
+.span{display:flex;gap:6px;flex-wrap:wrap}.span span{font:11px var(--m);color:var(--mu);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.mini{height:6px;border-radius:3px;background:var(--line);position:relative}.mini i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--amb)}
+.card{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .t{display:flex;justify-content:space-between;font:11px var(--m);color:var(--mu)}
+.card .t b{color:var(--bg);background:var(--a);font-weight:500;padding:0 6px;border-radius:4px}
+.card h4{margin:8px 0 6px;font:500 13.5px var(--s)}
+.card p{margin:0 0 10px;color:#C4C1BB;line-height:1.5}
+.card a{color:var(--amb);font:12px var(--m);text-decoration:none}
+@media (max-width:1100px){body{grid-template-columns:1fr;overflow:auto;height:auto}.chart{height:640px}.kpi{display:none}}
+</style></head><body>
+<header><div><div class="brand"><i></i>Rootnote · Chronograph · concept, illustrative edges</div><h1>140 years of sound leading to <b>Cigarettes After Sex</b></h1></div>
+  <div class="kpi"><div><b>14</b>ancestors</div><div><b>17</b>influences</div><div><b>20</b>sources</div><div><b>1887</b>earliest</div></div></header>
+<div class="main"><div class="ctrl"><button class="btn" id="play">▶ Replay history</button><button class="ghost on">Lifespans</button><button class="ghost">Debuts only</button><button class="ghost">Group by generation</button><span class="yr" id="yr">2025</span></div>
+  <div class="chart" id="ch"><svg id="s"></svg><div class="tip" id="tip"></div></div></div>
+<aside id="side"></aside>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+// approximate active spans (general knowledge), used only for the visual
+const END={satie:1925,shang:1968,vu:1973,doors:1973,drake:1974,gains:1991,siouxsie:1996,cocteau:1997,rhp:2001,cruise:2022,bada:2022,hardy:2024};
+const GC=['var(--amb)','var(--g1)','var(--g2)','var(--g3)'];
+let W,H,X,rows,Y,sel='rhp',year=2025;
+const L0=210,R0=30;
+function scale(){const brk=1955,xb=L0+110;X=y=>y<brk?L0+(y-1880)/(brk-1880)*110:xb+(y-brk)/(2026-brk)*(W-R0-xb)}
+function draw(){const r=s.getBoundingClientRect();W=r.width;H=r.height;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML='';scale();
+  rows=[];D.byGen.forEach((ids,g)=>[...ids].sort((a,b)=>D.nodes[a].from-D.nodes[b].from).forEach(id=>rows.push(id)));
+  const top=26,hb=110,rh=Math.min(30,(H-top-hb-40)/(rows.length+6));Y={};let y=top,lg=-1;
+  rows.forEach(id=>{if(D.gen[id]!==lg){y+=lg<0?0:rh*.9;lg=D.gen[id];el('text',{x:16,y:y+rh*.62,class:'glab'}).textContent=(lg?D.genName(lg):'Focus').toUpperCase();y+=rh*.75}Y[id]=y+rh/2;y+=rh});
+  const base=H-hb+20;
+  [1880,1940].forEach(t=>{el('line',{x1:X(t),x2:X(t),y1:top-8,y2:base+70,class:'gl'});el('text',{x:X(t),y:top-12,class:'gt','text-anchor':'middle'}).textContent=t});
+  for(let t=1960;t<=2020;t+=10){el('line',{x1:X(t),x2:X(t),y1:top-8,y2:base+70,class:'gl'});el('text',{x:X(t),y:top-12,class:'gt','text-anchor':'middle'}).textContent=t}
+  const bx=L0+110;el('path',{d:`M${bx-6},${top-4} l4,-8 M${bx-1},${top-4} l4,-8`,class:'brk'});
+  const AG=el('g',{});
+  D.edges.forEach(e=>{const sy=D.nodes[e.to].from,x1=X(sy),ya=Y[e.from],yb=Y[e.to];if(ya==null||yb==null)return;const xa=Math.max(X(D.nodes[e.from].from)+8,x1-60);
+    const p=el('path',{d:`M${xa},${ya} C${x1},${ya} ${x1},${ya} ${x1},${yb+(ya>yb?8:-8)}`,class:'arc'},AG);p.dataset.f=e.from;p.dataset.t=e.to;p.dataset.y=sy});
+  rows.forEach(id=>{const n=D.nodes[id],g=el('g',{class:'row',tabindex:0});g.dataset.id=id;const x0=X(n.from),x1=X(END[id]||2025.5),c=GC[D.gen[id]];
+    el('rect',{x:L0-200,y:Y[id]-rh/2,width:W,height:rh,fill:'transparent'},g);
+    el('text',{x:L0-14,y:Y[id]+4,'text-anchor':'end'},g).textContent=n.name;
+    const b=el('rect',{x:x0,y:Y[id]-(id===D.seed?6:4),width:Math.max(4,x1-x0),height:id===D.seed?12:8,fill:c,class:'bar',opacity:.9,rx:id===D.seed?6:4},g);b.dataset.x0=x0;b.dataset.w=Math.max(4,x1-x0);
+    el('circle',{cx:x0,cy:Y[id],r:3.5,fill:'#fff',class:'dot','data-y':n.from},g);
+    el('text',{x:x1+8,y:Y[id]+4,class:'y'},g).textContent=`${n.from}–${END[id]||''}`;
+    g.addEventListener('click',()=>pick(id));g.addEventListener('focus',()=>pick(id));
+    g.addEventListener('mousemove',ev=>{const t=document.getElementById('tip'),r=s.getBoundingClientRect();t.innerHTML=`${n.name}<small>${n.kind} · ${n.from}–${END[id]||'present'} · ${id===D.seed?'focus':D.srcCount(id)+' sources'}</small>`;t.style.left=(ev.clientX-r.left+14)+'px';t.style.top=(ev.clientY-r.top+14)+'px';t.style.opacity=1});
+    g.addEventListener('mouseleave',()=>document.getElementById('tip').style.opacity=0)});
+  const bins={};D.edges.forEach(e=>e.src.forEach(x=>{const b=Math.floor(x.year/2)*2;(bins[b]||={A:0,B:0,C:0})[x.tier]++}));
+  el('text',{x:16,y:base+12,class:'glab'}).textContent='SOURCES BY YEAR';
+  const HG=el('g',{class:'hist'});for(const b in bins){let yy=base+62;['A','B','C'].forEach(t=>{const n=bins[b][t];if(!n)return;const hh=n*13;el('rect',{x:X(+b),y:yy-hh,width:Math.max(6,X(+b+2)-X(+b)-2),height:hh-1,rx:2,fill:{A:'var(--a)',B:'var(--g2)',C:'var(--g3)'}[t],'data-y':b},HG);yy-=hh})}
+  el('line',{x1:L0,x2:W-R0,y1:base+62,y2:base+62,class:'gl'});
+  const ph=el('g',{id:'ph'});el('line',{x1:0,x2:0,y1:top-6,y2:base+66,class:'ph'},ph);el('rect',{x:-22,y:base+68,width:44,height:16,rx:8,fill:'var(--amb)'},ph);el('text',{x:0,y:base+80,'text-anchor':'middle',style:'font:500 10px var(--m);fill:#0F1012'},ph);
+  setYear(year);pick(sel)}
+function setYear(y){year=y;document.getElementById('yr').textContent=Math.round(y);const ph=document.getElementById('ph');ph.setAttribute('transform',`translate(${X(y)},0)`);ph.querySelector('text').textContent=Math.round(y);
+  s.querySelectorAll('.bar').forEach(b=>{const x0=+b.dataset.x0,w=+b.dataset.w,vis=Math.max(0,Math.min(w,X(y)-x0));b.setAttribute('width',Math.max(vis,0.01));b.style.opacity=vis>0?.9:0});
+  s.querySelectorAll('.dot').forEach(d=>d.style.opacity=+d.dataset.y<=y?1:0);
+  s.querySelectorAll('.arc').forEach(a=>a.style.opacity=+a.dataset.y<=y?1:0);s.querySelectorAll('.hist rect').forEach(r=>r.style.opacity=+r.dataset.y<=y?1:.1)}
+function pick(id){sel=id;const on=D.path(id);s.querySelectorAll('.arc').forEach(a=>a.classList.toggle('on',on.has(a.dataset.f)&&on.has(a.dataset.t)));s.querySelectorAll('.row').forEach(r=>{r.classList.toggle('sel',r.dataset.id===id);r.classList.toggle('off',!on.has(r.dataset.id))});
+  const n=D.nodes[id],es=D.down(id),e2=END[id]||2025,pc=v=>((v-1880)/(2026-1880)*100).toFixed(1);
+  document.getElementById('side').innerHTML=`<div class="k">${id===D.seed?'Focus':D.genName(D.gen[id])}</div><h2>${n.name}</h2><div class="span"><span>${n.kind}</span><span>${n.origin}</span><span>${n.from}–${END[id]||'present'}</span></div>
+  <div class="k" style="margin-top:6px">Active span on the axis</div><div class="mini"><i style="left:${pc(n.from)}%;width:${pc(e2)-pc(n.from)}%"></i></div>
+  <div class="k" style="margin-top:8px">Evidence · ${D.srcCount(id)} sources</div>${es.flatMap(e=>e.src.map(x=>`<div class="card"><div class="t"><span>${x.type} · ${x.year}${x.ts?' · '+x.ts:''}</span><b>Tier ${x.tier}</b></div><h4>${n.name} → ${D.nodes[e.to].name}</h4><p>${x.excerpt}</p><a href="#">${x.outlet} ↗</a></div>`)).join('')||'<div class="card"><p>Select an ancestor to see its evidence.</p></div>'}`}
+let raf;document.getElementById('play').onclick=()=>{cancelAnimationFrame(raf);const t0=performance.now();const step=t=>{const y=1880+(t-t0)/5200*145;setYear(Math.min(2025,y));if(y<2025)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+s.addEventListener('pointermove',e=>{if(e.buttons!==1)return;const r=s.getBoundingClientRect();const x=e.clientX-r.left;let y=1880;for(let t=1880;t<=2025;t+=.5)if(X(t)<=x)y=t;setYear(y)});
+draw();addEventListener('resize',draw);
+</script></body></html>

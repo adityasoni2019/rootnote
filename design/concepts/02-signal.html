@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 Signal · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pro tool. Signal-flow canvas, left filters, right inspector. Dense, calm, precise. One motion idea: a pulse travelling along the traced lineage. */
+:root{--bg:#090A0C;--p1:#0F1114;--p2:#14171B;--line:#1D2026;--line2:#2A2E35;--tx:#D9DDE3;--mu:#737B87;--fa:#4A515B;--ice:#8CD4F5;--sun:#F3D38A;--a:#7EE0B0;--b:#8CD4F5;--c:#B69CF2;
+  --s:"Inter Tight",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 var(--s);display:grid;grid-template-rows:48px 1fr;overflow:hidden}
+button{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:18px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--p1)}
+.logo{display:flex;align-items:center;gap:9px;font:600 13px var(--s);letter-spacing:.02em}
+.logo i{width:18px;height:18px;border-radius:5px;background:conic-gradient(from 200deg,var(--ice),var(--sun),var(--ice));display:block}
+.crumb{color:var(--mu);font-size:12.5px}.crumb b{color:var(--tx);font-weight:500}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px;margin-left:8px}
+.seg button{all:unset;cursor:pointer;padding:4px 11px;border-radius:6px;color:var(--mu);font-size:12px}
+.seg button.on{background:var(--p2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+.k{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--mu);width:300px;font-size:12px}
+.k kbd{margin-left:auto;font:11px var(--m);border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:var(--mu)}
+.flag{font:10px var(--m);color:var(--fa);letter-spacing:.08em}
+.app{display:grid;grid-template-columns:244px 1fr 372px;min-height:0}
+.rail{border-right:1px solid var(--line);background:var(--p1);padding:14px 12px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+.h{font:500 10.5px var(--m);letter-spacing:.12em;color:var(--fa);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+.seed{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px;color:var(--mu);font-size:12.5px}
+.seed.on{background:var(--p2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+.seed i{width:6px;height:6px;border-radius:50%;background:var(--fa)}.seed.on i{background:var(--sun);box-shadow:0 0 0 3px rgba(243,211,138,.15)}
+.seed span{margin-left:auto;font:11px var(--m);color:var(--fa)}
+.tg{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.tg:hover{background:var(--p2)}
+.tg .bx{width:14px;height:14px;border-radius:4px;border:1px solid var(--line2);display:grid;place-items:center}
+.tg.on .bx{background:var(--tx);border-color:var(--tx)}.tg.on .bx::after{content:"";width:6px;height:3px;border:solid var(--bg);border-width:0 0 1.6px 1.6px;transform:rotate(-45deg) translate(1px,-1px)}
+.tg .sw{width:8px;height:8px;border-radius:2px}
+.tg span{margin-left:auto;font:11px var(--m);color:var(--fa)}
+.depth{display:flex;gap:4px}.depth button{all:unset;cursor:pointer;flex:1;text-align:center;padding:6px 0;border:1px solid var(--line);border-radius:6px;font:12px var(--m);color:var(--mu)}
+.depth button.on{border-color:var(--ice);color:var(--ice);background:rgba(140,212,245,.06)}
+.stage{position:relative;overflow:hidden;background:radial-gradient(circle at 1px 1px,#1a1d22 1px,transparent 1.2px) 0 0/22px 22px,var(--bg);cursor:grab}
+.stage:active{cursor:grabbing}
+.world{position:absolute;inset:0;transform-origin:0 0}
+.world svg{position:absolute;inset:0;overflow:visible}
+.cols{position:absolute;top:14px;left:0;right:0;height:20px}
+.cols span{position:absolute;transform:translateX(-50%);font:10.5px var(--m);letter-spacing:.14em;color:var(--fa)}
+.e{fill:none;stroke:var(--line2);stroke-width:1.2;transition:stroke .3s,opacity .3s}
+.e.on{stroke:url(#gr);stroke-width:1.6}
+.pulse{fill:none;stroke:var(--ice);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:0 1000;opacity:0}
+.pulse.on{opacity:1;animation:p 2.4s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes p{0%{stroke-dasharray:0 1000;stroke-dashoffset:0}50%{stroke-dasharray:40 1000}100%{stroke-dasharray:0 1000;stroke-dashoffset:-460}}
+.dim .e:not(.on){opacity:.35}
+.n{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;padding:7px 11px 7px 9px;background:var(--p1);border:1px solid var(--line2);border-radius:9px;white-space:nowrap;cursor:pointer;transition:border-color .25s,background .25s,opacity .3s,box-shadow .25s;animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translate(-50%,-40%)}}
+.n:hover{border-color:#3a414b}
+.n .dot{width:7px;height:7px;border-radius:50%}
+.n b{font-weight:500;font-size:12.5px}
+.n small{font:10.5px var(--m);color:var(--fa)}
+.n .meter{display:flex;gap:2px}.n .meter i{width:3px;height:10px;border-radius:1px;background:var(--line2)}.n .meter i.f{background:var(--mu)}
+.dim .n:not(.on){opacity:.4}
+.n.on{border-color:rgba(140,212,245,.55);box-shadow:0 0 0 4px rgba(140,212,245,.07)}
+.n.on .meter i.f{background:var(--ice)}
+.n.sel{background:var(--p2);border-color:var(--ice)}
+.n.focus{padding:12px 16px;border-color:rgba(243,211,138,.6);box-shadow:0 0 0 6px rgba(243,211,138,.06),0 20px 40px -20px rgba(243,211,138,.35)}
+.n.focus b{font-size:15px;font-weight:600;color:var(--sun)}
+.mini{position:absolute;left:14px;bottom:14px;width:168px;height:104px;border:1px solid var(--line);border-radius:8px;background:rgba(15,17,20,.85);backdrop-filter:blur(6px)}
+.mini i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--mu)}
+.mini .vp{position:absolute;border:1px solid var(--ice);border-radius:3px;background:rgba(140,212,245,.05)}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;border:1px solid var(--line);border-radius:8px;background:var(--p1);overflow:hidden}
+.zoom button{all:unset;cursor:pointer;width:32px;height:30px;display:grid;place-items:center;color:var(--mu);border-right:1px solid var(--line)}
+.zoom button:last-child{border:0;width:auto;padding:0 10px;font:11px var(--m)}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:11px var(--m);color:var(--fa);display:flex;gap:14px}
+.hint kbd{border:1px solid var(--line2);border-radius:4px;padding:0 4px;margin-right:4px}
+.insp{border-left:1px solid var(--line);background:var(--p1);display:flex;flex-direction:column;min-height:0}
+.ih{padding:18px 18px 0}
+.av{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font:600 14px var(--s);color:#0b0c0e}
+.ih .row{display:flex;gap:12px;align-items:center}
+.ih h2{margin:0;font:600 19px/1.15 var(--s);letter-spacing:-.015em}
+.ih .sub{color:var(--mu);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{font:11px var(--m);color:var(--mu);border:1px solid var(--line2);border-radius:999px;padding:2px 8px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);padding:0 18px}
+.tabs button{all:unset;cursor:pointer;padding:10px 0;color:var(--mu);font-size:12.5px;border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--tx);border-color:var(--tx)}
+.tabs span{font:11px var(--m);color:var(--fa);margin-left:4px}
+.ib{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.pth{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;padding:10px 12px;border:1px dashed var(--line2);border-radius:8px;color:var(--mu)}
+.pth b{color:var(--tx);font-weight:500}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--p2);padding:12px 13px;transition:border-color .25s}
+.card:hover{border-color:var(--line2)}
+.ch{display:flex;align-items:center;gap:10px}
+.mono{width:28px;height:28px;border-radius:7px;background:var(--bg);border:1px solid var(--line2);display:grid;place-items:center;font:600 11px var(--m);color:var(--mu)}
+.ch b{font-weight:500;font-size:12.5px;display:block}
+.ch small{font:11px var(--m);color:var(--fa)}
+.tp{margin-left:auto;font:600 10.5px var(--m);padding:2px 7px;border-radius:5px;color:#0b0c0e}
+.card p{margin:10px 0;color:#B9BFC8;font-size:13px;line-height:1.5}
+.acts{display:flex;gap:6px}
+.acts button{all:unset;cursor:pointer;font:11px var(--m);color:var(--mu);border:1px solid var(--line2);border-radius:6px;padding:3px 8px}
+.acts button:first-child{color:var(--ice);border-color:rgba(140,212,245,.35)}
+@media (max-width:1100px){.app{grid-template-columns:1fr}.rail{display:none}.insp{position:fixed;right:0;top:48px;bottom:0;width:min(372px,100%)}}
+@media (prefers-reduced-motion:reduce){.pulse.on,.n{animation:none}}
+</style></head><body>
+<header class="top">
+  <div class="logo"><i></i>Rootnote</div>
+  <div class="crumb">Library / Seeds / <b>Cigarettes After Sex</b></div>
+  <div class="seg"><button class="on">Lineage</button><button>Atlas</button><button>Timeline</button><button>Claims</button></div>
+  <span class="flag">CONCEPT · ILLUSTRATIVE EDGES</span>
+  <div class="k">⌕ Search 312 artists, 846 sources<kbd>⌘K</kbd></div>
+</header>
+<div class="app">
+  <aside class="rail">
+    <div><div class="h"><span>Seeds</span><span>20</span></div>
+      <div class="seed on"><i></i>Cigarettes After Sex<span>14</span></div><div class="seed"><i></i>Beach House<span>—</span></div><div class="seed"><i></i>Slowdive<span>—</span></div><div class="seed"><i></i>Radiohead<span>—</span></div><div class="seed"><i></i>Mitski<span>—</span></div><div class="seed"><i></i>Björk<span>—</span></div><div class="seed"><i></i>Aphex Twin<span>—</span></div></div>
+    <div><div class="h"><span>Evidence tier</span></div>
+      <div class="tg on"><div class="bx"></div><i class="sw" style="background:var(--a)"></i>A · own words<span>12</span></div>
+      <div class="tg on"><div class="bx"></div><i class="sw" style="background:var(--b)"></i>B · press<span>7</span></div>
+      <div class="tg on"><div class="bx"></div><i class="sw" style="background:var(--c)"></i>C · reference<span>1</span></div></div>
+    <div><div class="h"><span>Depth</span><span>generations</span></div><div class="depth"><button>1</button><button>2</button><button class="on">3</button><button>4</button></div></div>
+    <div><div class="h"><span>Inherited</span></div><div class="chips" style="margin:0"><span class="chip">mood</span><span class="chip">texture</span><span class="chip">songwriting</span><span class="chip">vocals</span><span class="chip">drone</span><span class="chip">production</span></div></div>
+  </aside>
+  <main class="stage" id="stage"><div class="world" id="world"><svg id="svg"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#8CD4F5" stop-opacity=".3"/><stop offset="1" stop-color="#F3D38A"/></linearGradient></defs></svg><div class="cols" id="cols"></div><div id="nodes"></div></div>
+    <div class="mini" id="mini"><div class="vp" style="left:6px;top:6px;width:150px;height:90px"></div></div>
+    <div class="zoom"><button aria-label="Zoom out" id="zo">−</button><button aria-label="Zoom in" id="zi">+</button><button id="fit">Fit</button></div>
+    <div class="hint"><span><kbd>↑↓</kbd>siblings</span><span><kbd>←</kbd>parents</span><span><kbd>⏎</kbd>open evidence</span></div>
+  </main>
+  <aside class="insp" id="insp"></aside>
+</div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,NS='http://www.w3.org/2000/svg',stage=document.getElementById('stage'),world=document.getElementById('world'),svg=document.getElementById('svg'),NL=document.getElementById('nodes');
+const TC={A:'var(--a)',B:'var(--b)',C:'var(--c)'},best=id=>id===D.seed?'A':D.down(id).flatMap(e=>e.src.map(s=>s.tier)).sort()[0];
+let P,sel='rhp',zoom=1,pan={x:0,y:0};
+function build(){const W=stage.clientWidth,H=stage.clientHeight;P=D.layout(W,H,'ltr',110);
+  [...svg.querySelectorAll('path')].forEach(p=>p.remove());
+  document.getElementById('cols').innerHTML=D.byGen.map((ids,g)=>`<span style="left:${P[ids[0]].x}px">${g?'GEN '+g:'FOCUS'}</span>`).join('');
+  D.edges.forEach(e=>{const a=P[e.from],b=P[e.to];if(!a||!b)return;const ax=a.x+70,bx=b.x-(e.to===D.seed?100:70),m=(ax+bx)/2,d=`M${ax},${a.y} C${m},${a.y} ${m},${b.y} ${bx},${b.y}`;
+    for(const c of['e','pulse']){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class',c);p.dataset.f=e.from;p.dataset.t=e.to;svg.appendChild(p)}});
+  NL.innerHTML=Object.keys(P).map((id,i)=>{const n=D.nodes[id],sc=D.srcCount(id),f=id===D.seed;
+    return `<div class="n${f?' focus':''}" data-id="${id}" tabindex="0" style="left:${P[id].x}px;top:${P[id].y}px;animation-delay:${(3-D.gen[id])*.12+i*.02}s"><i class="dot" style="background:${f?'var(--sun)':TC[best(id)]}"></i><div><b>${n.name}</b><br><small>${n.from} · ${n.genre}</small></div>${f?'':`<div class="meter">${[0,1,2,3].map(k=>`<i class="${k<sc?'f':''}"></i>`).join('')}</div>`}</div>`}).join('');
+  const mini=document.getElementById('mini');mini.querySelectorAll('i').forEach(i=>i.remove());for(const id in P)mini.insertAdjacentHTML('beforeend',`<i style="left:${8+P[id].x/W*150}px;top:${6+P[id].y/H*88}px;${id===D.seed?'background:var(--sun)':''}"></i>`);
+  trace(sel)}
+function trace(id){const on=D.path(id);stage.classList.add('dim');
+  svg.querySelectorAll('path').forEach(p=>p.classList.toggle('on',on.has(p.dataset.f)&&on.has(p.dataset.t)));
+  NL.querySelectorAll('.n').forEach(n=>{n.classList.toggle('on',on.has(n.dataset.id));n.classList.toggle('sel',n.dataset.id===sel)})}
+function inspect(id){sel=id;trace(id);const n=D.nodes[id],es=id===D.seed?D.parents(id):D.down(id),on=[...D.path(id)].sort((a,b)=>D.gen[b]-D.gen[a]);const R=D.rng(id),h=R()*360|0;
+  document.getElementById('insp').innerHTML=`<div class="ih"><div class="row"><div class="av" style="background:linear-gradient(135deg,hsl(${h} 70% 78%),hsl(${(h+60)%360} 60% 60%))">${n.name.split(' ').filter(w=>w[0]===w[0].toUpperCase()).slice(0,2).map(w=>w[0]).join('')}</div><div><h2>${n.name}</h2><div class="sub">${n.kind} · ${n.origin}</div></div></div>
+  <div class="chips"><span class="chip">${id===D.seed?'focus':'gen '+D.gen[id]}</span><span class="chip">since ${n.from}</span><span class="chip">${n.genre.toLowerCase()}</span><span class="chip">${n.record}</span></div></div>
+  <div class="tabs"><button class="on">Evidence<span>${es.reduce((a,e)=>a+e.src.length,0)}</span></button><button>Inspired<span>${D.children(id).length}</span></button><button>Influences<span>${D.parents(id).length}</span></button></div>
+  <div class="ib">${id===D.seed?'':`<div class="pth">${on.map(x=>`<b>${D.nodes[x].name}</b>`).join('<span>→</span>')}</div>`}
+  ${es.flatMap(e=>e.src.map(s=>`<div class="card"><div class="ch"><div class="mono">${s.type.slice(0,2).toUpperCase()}</div><div><b>${s.title}</b><small>${s.type} · ${s.year}${s.ts?' · '+s.ts:''} · ${D.nodes[e.from].name} → ${D.nodes[e.to].name}</small></div><span class="tp" style="background:${TC[s.tier]}">${s.tier}</span></div><p>${s.excerpt}</p><div class="acts"><button>Open source ↗</button><button>Archive</button><button>Cite</button></div></div>`)).join('')}</div>`}
+NL.addEventListener('mouseover',e=>{const n=e.target.closest('.n');if(n)trace(n.dataset.id)});
+NL.addEventListener('mouseleave',()=>trace(sel));
+NL.addEventListener('click',e=>{const n=e.target.closest('.n');if(n)inspect(n.dataset.id)});
+NL.addEventListener('focusin',e=>{const n=e.target.closest('.n');if(n)inspect(n.dataset.id)});
+const apply=()=>world.style.transform=`translate(${pan.x}px,${pan.y}px) scale(${zoom})`;
+let drag=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('.n,.zoom,.mini'))return;drag={x:e.clientX-pan.x,y:e.clientY-pan.y}});
+addEventListener('pointermove',e=>{if(drag){pan={x:e.clientX-drag.x,y:e.clientY-drag.y};apply()}});addEventListener('pointerup',()=>drag=null);
+document.getElementById('zi').onclick=()=>{zoom=Math.min(2,zoom*1.15);apply()};document.getElementById('zo').onclick=()=>{zoom=Math.max(.5,zoom/1.15);apply()};document.getElementById('fit').onclick=()=>{zoom=1;pan={x:0,y:0};apply()};
+build();inspect('rhp');addEventListener('resize',build);
+</script></body></html>

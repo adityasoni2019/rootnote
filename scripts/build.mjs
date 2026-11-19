@@ -1,0 +1,134 @@
+// crawl output (data/cache/crawl.json) -> data/{artists,influences,sources}.json + app/data.js bundle
+import fs from "node:fs";
+import path from "node:path";
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const st = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache/crawl.json"), "utf8"));
+const today = new Date().toISOString().slice(0, 10);
+const curation = fs.existsSync(path.join(ROOT, "data/curation.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/curation.json"), "utf8")) : { rejectEdges: [], rejectArtists: [] };
+const rejE = new Set(curation.rejectEdges), rejA = new Set(curation.rejectArtists);
+
+const slug = t => t.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const display = t => t.replace(/\s*\((?:[^)]*\b(?:band|musician|singer|rapper|group|duo|DJ|producer|composer|artist|entertainer|songwriter|American|British|English|French|Canadian|Australian|Japanese|Swedish|German|Irish|Scottish|Welsh|South Korean|Icelandic|Norwegian|music)\b[^)]*)\)$/i, "");
+
+// ---- dedupe claims into edges, sentences into sources
+const srcKey = c => c.page + "§" + c.sentence;
+const sources = new Map(), edges = new Map();
+for (const c of st.claims) {
+  if (c.from === c.to || rejA.has(c.from) || rejA.has(c.to)) continue;
+  if (!st.artists[c.from] || !st.artists[c.to]) continue;
+  const k = srcKey(c);
+  if (!sources.has(k)) {
+    const cites = c.refs.map(r => ({ url: r.url || null, title: r.title || null, outlet: r.outlet || null, date: r.date || null, author: r.author || null, archiveUrl: r.archiveUrl || null, note: r.url ? null : r.raw || null }));
+    sources.set(k, { id: "src-" + (sources.size + 1).toString(36), type: "reference", outlet: "Wikipedia", title: c.page, section: c.section || null,
+      url: "https://en.wikipedia.org/wiki/" + encodeURIComponent(c.page.replace(/ /g, "_")) + (c.section ? "#" + encodeURIComponent(c.section.replace(/ /g, "_")) : ""),
+      excerpt: c.sentence, cites, citeAttached: c.refInferred ? "paragraph" : "sentence", tier: "C", accessedOn: today });
+  }
+  const s = sources.get(k), ek = c.from + "→" + c.to;
+  if (rejE.has(ek)) continue;
+  if (!edges.has(ek)) edges.set(ek, { from: c.from, to: c.to, sourceIds: [] });
+  const e = edges.get(ek); if (!e.sourceIds.includes(s.id)) e.sourceIds.push(s.id);
+}
+// ---- merge Wikidata P737 statements (referenced only). Artists are matched by QID, then by enwiki title.
+const wdFile = path.join(ROOT, "data/cache/wikidata.json");
+const byQ = {}; for (const [t, a] of Object.entries(st.artists)) if (a.wikidata) byQ[a.wikidata] = t;
+let wdEdges = 0;
+if (fs.existsSync(wdFile)) {
+  const rows = JSON.parse(fs.readFileSync(wdFile, "utf8"));
+  const ensure = (q, label, title, desc) => {
+    if (byQ[q]) return byQ[q];
+    if (title && st.artists[title]) { byQ[q] = title; return title; }
+    const key = title || label + " [" + q + "]";
+    if (!st.artists[key]) st.artists[key] = { isArtist: true, shortDesc: desc || "", kind: /\b(band|group|duo|trio|quartet|ensemble|orchestra)\b/i.test(desc || "") ? "group" : "person", origin: null, activeFrom: null, genres: [], wikidata: q, noWiki: !title, label };
+    byQ[q] = key; return key;
+  };
+  for (const x of rows) {
+    if (x.url && /wikipedia\.org/i.test(x.url)) continue;
+    const to = ensure(x.s, x.sLabel, x.sTitle, x.sDesc), from = ensure(x.o, x.oLabel, x.oTitle, x.oDesc);
+    if (from === to || rejA.has(from) || rejA.has(to)) continue;
+    const ek = from + "→" + to; if (rejE.has(ek)) continue;
+    const k = "wd§" + x.s + ">" + x.o + "§" + (x.url || x.work);
+    if (!sources.has(k)) {
+      let host = null; try { host = x.url ? new URL(x.url).hostname.replace(/^www\./, "") : null; } catch (e) {}
+      sources.set(k, { id: "src-" + (sources.size + 1).toString(36), type: "reference", outlet: "Wikidata", title: x.sLabel + " · influenced by · " + x.oLabel, section: null,
+        url: "https://www.wikidata.org/wiki/" + x.s + "#P737", excerpt: x.quote ? x.quote : `Wikidata records that ${x.sLabel} was influenced by ${x.oLabel}, with the reference below.`,
+        cites: [{ url: x.url || null, title: x.workLabel || null, outlet: host || x.workLabel || null, date: x.retrieved ? "retrieved " + x.retrieved : null, author: null, archiveUrl: null, note: x.url ? null : x.workLabel }],
+        citeAttached: "statement", tier: "C", kind: "wikidata", accessedOn: today });
+    }
+    const sId = sources.get(k).id;
+    if (!edges.has(ek)) { edges.set(ek, { from, to, sourceIds: [] }); wdEdges++; }
+    const e = edges.get(ek); if (!e.sourceIds.includes(sId)) e.sourceIds.push(sId);
+  }
+}
+// ---- merge open-web research (research.mjs lanes): YouTube transcripts, interviews, articles, podcasts
+const webVer = {}; let webEdges = 0, webArtists = 0;
+for (const lane of ["yt", "web"]) {
+  const f = path.join(ROOT, `data/cache/research-${lane}.json`); if (!fs.existsSync(f)) continue;
+  let R; try { R = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { continue; }
+  // new artists found and confirmed as musicians via their Wikipedia page
+  for (const n of Object.values(R.newArtists || {})) if (!st.artists[n.title]) { st.artists[n.title] = { isArtist: true, shortDesc: n.desc || "", kind: n.kind, origin: n.origin, activeFrom: n.activeFrom, genres: n.genres || [], wikidata: n.wikidata, viaWeb: true }; webArtists++; }
+  const titleOfId = {}; for (const a of JSON.parse(fs.readFileSync(path.join(ROOT, "data/artists.json"), "utf8"))) titleOfId[a.id] = a.wikiTitle || a.name;
+  for (const n of Object.values(R.newArtists || {})) titleOfId[n.id] = n.title;
+  for (const c of R.claims || []) {
+    const from = titleOfId[c.from], to = titleOfId[c.to]; if (!from || !to || from === to || !st.artists[from] || !st.artists[to]) continue;
+    const ek = from + "→" + to; if (rejE.has(ek) || rejA.has(from) || rejA.has(to)) continue;
+    const k = "web§" + c.url + "§" + c.excerpt.slice(0, 80);
+    if (!sources.has(k)) sources.set(k, { id: "src-" + (sources.size + 1).toString(36), type: c.type, outlet: c.outlet, title: c.title, section: null, url: c.url, excerpt: c.excerpt,
+      cites: [{ url: c.url, title: c.title, outlet: c.outlet, date: c.accessedOn ? "accessed " + c.accessedOn : null, author: null, archiveUrl: null, note: null }], citeAttached: "self", tier: c.tier, kind: lane === "yt" ? "yt" : "web", accessedOn: c.accessedOn });
+    if (!edges.has(ek)) { edges.set(ek, { from, to, sourceIds: [] }); webEdges++; }
+    const e = edges.get(ek), sid = sources.get(k).id; if (!e.sourceIds.includes(sid)) e.sourceIds.push(sid);
+    (webVer[ek] ||= []).push([c.excerpt, c.url, c.outlet + (c.type === "video" || c.type === "podcast" ? " · " + c.title : ""), c.tier, c.url]);
+  }
+}
+// ---- hand-researched claims (data/manual.json, resolved by scripts/manual.mjs)
+const manF = path.join(ROOT, "data/cache/manual-resolved.json"); let manEdges = 0;
+if (fs.existsSync(manF)) {
+  const M = JSON.parse(fs.readFileSync(manF, "utf8"));
+  for (const [t, m] of Object.entries(M.artists)) if (!st.artists[t]) st.artists[t] = { ...m, viaManual: true };
+  for (const c of M.claims) {
+    const ek = c.from + "→" + c.to, k = "man§" + c.url + "§" + c.from + ">" + c.to;
+    if (!sources.has(k)) sources.set(k, { id: "src-" + (sources.size + 1).toString(36), type: "article", outlet: c.outlet, title: c.title, section: null, url: c.url, excerpt: c.excerpt,
+      cites: [{ url: c.url, title: c.title, outlet: c.outlet, date: "accessed " + c.accessedOn, author: null, archiveUrl: null, note: null }], citeAttached: "self", tier: c.tier, kind: "web", accessedOn: c.accessedOn });
+    if (!edges.has(ek)) { edges.set(ek, { from: c.from, to: c.to, sourceIds: [] }); manEdges++; }
+    const e = edges.get(ek), sid = sources.get(k).id; if (!e.sourceIds.includes(sid)) e.sourceIds.push(sid);
+    (webVer[ek] ||= []).push([c.excerpt, c.url, c.outlet, c.tier, c.url]);
+  }
+}
+// ---- artists that appear in at least one edge (plus seeds)
+const used = new Set(); for (const e of edges.values()) { used.add(e.from); used.add(e.to); }
+Object.entries(st.artists).forEach(([t, a]) => a.seed && used.add(t));
+const idOf = {}, taken = new Set();
+for (const t of [...used].sort()) { const nm = st.artists[t].noWiki ? st.artists[t].label : display(t); let id = slug(nm); if (taken.has(id)) id = slug(t); let k = 2; while (taken.has(id)) id = slug(t) + "-" + k++; taken.add(id); idOf[t] = id; }
+const artists = [...used].map(t => { const a = st.artists[t]; return {
+  id: idOf[t], name: a.noWiki ? a.label : display(t), wikiTitle: a.noWiki ? null : t, kind: a.kind, description: a.shortDesc || null, origin: a.origin, activeFrom: a.activeFrom, genres: a.genres,
+  ids: { wikidata: a.wikidata || null }, isSeed: !!a.seed, research: { status: st.done[t] ? "done" : "leaf", lastResearched: st.done[t] ? today : null } }; })
+  .sort((a, b) => a.name.localeCompare(b.name));
+const verFile = path.join(ROOT, "data/cache/verify.json");
+const VER = fs.existsSync(verFile) ? JSON.parse(fs.readFileSync(verFile, "utf8")).hits : {};
+const influences = [...edges.values()].map(e => {
+  const id = `inf-${idOf[e.from]}--${idOf[e.to]}`;
+  // passages found verbatim in the cited articles themselves (scripts/verify.mjs); dedupe by passage
+  const seen = new Set(), verified = [...(webVer[e.from + "→" + e.to] || []), ...(VER[id] || [])].filter(v => !seen.has(v[0]) && seen.add(v[0])).slice(0, 4)
+    .map(v => ({ excerpt: v[0], url: v[1], outlet: v[2], tier: v[3], citedUrl: v[4] }));
+  const tier = verified.length ? verified.map(v => v.tier).sort()[0] : "C";
+  return { id, from: idOf[e.from], to: idOf[e.to], claimType: tier === "A" ? "self-stated" : tier === "B" ? "press-attributed" : "reference", tier, sourceIds: e.sourceIds, verified, addedOn: today };
+});
+const usedSrc = new Set(influences.flatMap(e => e.sourceIds));
+const srcList = [...sources.values()].filter(s => usedSrc.has(s.id));
+fs.writeFileSync(path.join(ROOT, "data/artists.json"), JSON.stringify(artists, null, 1));
+fs.writeFileSync(path.join(ROOT, "data/influences.json"), JSON.stringify(influences, null, 1));
+fs.writeFileSync(path.join(ROOT, "data/sources.json"), JSON.stringify(srcList, null, 1));
+
+// ---- compact bundle for the app (indexes instead of ids)
+const ai = {}; artists.forEach((a, i) => ai[a.id] = i);
+const si = {}; srcList.forEach((s, i) => si[s.id] = i);
+const bundle = {
+  built: today,
+  a: artists.map(a => [a.name, a.kind === "group" ? 1 : 0, a.origin || "", a.activeFrom || 0, (a.genres || []).join(", "), a.isSeed ? 1 : 0, a.description || "", a.wikiTitle || "", a.ids.wikidata || ""]),
+  e: influences.map(e => [ai[e.from], ai[e.to], e.sourceIds.map(s => si[s]), e.verified.map(v => [v.excerpt, v.url, v.outlet, v.tier])]),
+  s: srcList.map(s => [s.title, s.section || "", s.excerpt, s.cites.map(c => [c.outlet || "", c.title || "", c.date || "", c.url || "", c.archiveUrl || "", c.author || "", c.note || ""]), s.citeAttached === "paragraph" ? 1 : 0, s.kind === "wikidata" ? "wd" : s.kind === "yt" ? "yt" : s.kind === "web" ? "web" : "wp", s.url, s.verified || null])
+};
+fs.mkdirSync(path.join(ROOT, "app"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "app/data.js"), "/* Rootnote dataset, generated by scripts/build.mjs. Do not edit by hand. */\nwindow.ROOTNOTE=" + JSON.stringify(bundle) + ";\n");
+const deg = {}; influences.forEach(e => { deg[e.from] = (deg[e.from] || 0) + 1; deg[e.to] = (deg[e.to] || 0) + 1; });
+console.log({ manualEdgesAdded: manEdges, webEdgesAdded: webEdges, webArtistsAdded: webArtists, wikidataEdgesAdded: wdEdges, artists: artists.length, influences: influences.length, sources: srcList.length, bundleKB: Math.round(fs.statSync(path.join(ROOT, "app/data.js")).size / 1024),
+  top: Object.entries(deg).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => k + ":" + v).join(" ") });

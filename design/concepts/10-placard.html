@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 Placard · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* A museum retrospective on one long wall. Rooms are generations, each artist is a painted work under its own spotlight, and object labels carry provenance. Scroll walks you along the wall. */
+:root{--wall:#F1EFEA;--wall2:#E6E3DC;--floor:#C9C3B8;--char:#232220;--mu:#77746D;--brass:#957A49;--frame:#1A1917;--oak:#8A6A47;
+  --serif:"Cormorant",Garamond,serif;--sans:"Karla",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--wall);color:var(--char);font:14px/1.55 var(--sans);overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:24px 44px;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mu);z-index:4}
+header b{color:var(--char);font-weight:700}
+.track{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.wall{position:relative;height:100%;display:flex;align-items:stretch;width:max-content;background:linear-gradient(180deg,#F4F2EE 0%,var(--wall) 60%,var(--wall2) 76%,transparent 76%),linear-gradient(180deg,transparent 76%,#B9B2A6 76%,var(--floor) 77%,#D8D3CA 100%)}
+.wall::after{content:"";position:absolute;left:0;right:0;top:76%;height:10px;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent)}
+.intro{width:600px;padding:22vh 50px 0 70px;position:relative}
+.intro .k{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.intro h1{margin:18px 0 0;font:300 80px/.92 var(--serif);letter-spacing:-.02em}
+.intro h1 i{display:block;font-size:.4em;color:var(--mu);margin-bottom:16px;letter-spacing:0}
+.intro p{max-width:40ch;font:400 15px/1.6 var(--sans);margin-top:26px;color:#4a4843}
+.intro .walk{margin-top:28px;font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:10px}
+.intro .walk i{width:60px;height:1px;background:var(--brass);display:block;animation:w 2.4s ease-in-out infinite}
+@keyframes w{50%{transform:translateX(10px)}}
+.room{display:flex;align-items:stretch;position:relative;padding:0 40px}
+.door{width:90px;background:linear-gradient(90deg,var(--wall2),#D9D5CD 30%,#CFCAC0 50%,#D9D5CD 70%,var(--wall2));position:relative;margin:0 30px}
+.door::before{content:"";position:absolute;left:10px;right:10px;top:20%;bottom:24%;background:linear-gradient(180deg,#BDB6AA,#A9A296);box-shadow:inset 0 10px 20px rgba(0,0,0,.15)}
+.rt{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;font:300 54px var(--serif);letter-spacing:.01em;color:#3a3936;margin-right:40px;white-space:nowrap}
+.rt small{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-top:16px}
+.work{all:unset;position:relative;display:flex;align-items:center;gap:26px;padding:0 46px;cursor:pointer}
+.work::before{content:"";position:absolute;left:50%;top:0;width:520px;height:80%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 8%,rgba(255,250,236,.85),rgba(255,250,236,0) 70%);pointer-events:none;mix-blend-mode:soft-light}
+.work::after{content:"";position:absolute;left:50%;top:0;width:2px;height:12px;background:#999;transform:translateX(-50%)}
+.fr{position:relative;padding:var(--m,26px);background:#FAF9F5;border:var(--fw,12px) solid var(--fc,var(--frame));box-shadow:0 30px 34px -24px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.15);transform:translateY(-6vh);transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s}
+.fr canvas{display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.work:hover .fr,.work.on .fr{transform:translateY(calc(-6vh - 6px));box-shadow:0 44px 44px -26px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.15)}
+.work:focus-visible .fr{outline:2px solid var(--brass);outline-offset:8px}
+.lbl{width:170px;transform:translateY(-2vh);font-size:11.5px;line-height:1.5;color:#3d3b37;align-self:center}
+.lbl b{display:block;font:500 19px/1.1 var(--serif);color:var(--char);margin-bottom:6px}
+.lbl span{display:block;color:var(--mu)}
+.lbl .pv{margin-top:8px;padding-top:8px;border-top:1px solid #d5d1c9;color:var(--brass)}
+.nav{position:fixed;left:44px;right:44px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#5d5a53;z-index:4}
+.dots{display:flex;gap:8px;align-items:center}.dots button{all:unset;cursor:pointer;height:6px;border-radius:3px;background:#a39d92;width:6px;transition:width .4s,background .4s}.dots button.on{width:28px;background:var(--char)}
+.wt{position:fixed;top:0;right:0;bottom:0;width:440px;background:#FBFAF7;box-shadow:-30px 0 60px -30px rgba(0,0,0,.35);padding:80px 40px 40px;z-index:5;overflow:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wt.hide{transform:translateX(105%)}
+.wt .k{font:500 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.wt h3{font:300 44px/1 var(--serif);margin:10px 0 6px}
+.wt .m{font:italic 400 18px var(--serif);color:#5d5a53;margin-bottom:24px}
+.prov{border-top:1px solid #e2ded6;padding:16px 0}
+.prov p{margin:0 0 8px;font:italic 300 21px/1.35 var(--serif)}
+.prov small{color:var(--mu);font-size:12px}.prov a{color:var(--brass)}
+.x{all:unset;position:absolute;right:28px;top:26px;cursor:pointer;font:500 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><b>Rootnote</b><span>Retrospective · Rooms I–III · Concept, illustrative provenance</span></header>
+<div class="track" id="track"><div class="wall" id="wall">
+  <section class="intro"><div class="k">East wing · until further notice</div><h1><i>Before the band: the lineage of</i>Cigarettes After Sex</h1><p>Fourteen artists in three rooms, hung by generation. Every label records its provenance: the interview, broadcast or article in which the influence was named.</p><div class="walk"><i></i>Walk the wall</div></section>
+</div></div>
+<div class="nav"><span id="rn">Entrance</span><div class="dots" id="dots"></div><span>Scroll or drag to walk</span></div>
+<aside class="wt hide" id="wt"></aside>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,wall=document.getElementById('wall'),track=document.getElementById('track');
+const frames=[['var(--frame)','12px','26px'],['var(--oak)','16px','34px'],['#C8B07A','8px','40px']];
+function paint(c,id,g){const R=D.rng(id),w=c.width,h=c.height,x=c.getContext('2d'),hue=R()*360;
+  const col=(dh,s,l,a=1)=>`hsla(${(hue+dh)%360} ${s}% ${l}% / ${a})`;
+  if(g===1){x.fillStyle=col(0,22,72);x.fillRect(0,0,w,h);for(let i=0;i<3;i++){const y=h*(.06+i*.31),hh=h*(.25+R()*.08);x.filter=`blur(${3+R()*4}px)`;x.fillStyle=col(i*40+R()*30,30+R()*25,22+R()*45,.9);x.fillRect(w*.08,y,w*.84,hh)}x.filter='none'}
+  else if(g===2){x.fillStyle=col(0,14,88);x.fillRect(0,0,w,h);for(let i=0;i<5;i++){x.fillStyle=col(R()*180,30+R()*30,30+R()*40,.85);const t=R();x.beginPath();if(t<.4)x.arc(w*R(),h*R(),w*(.12+R()*.25),0,7);else if(t<.7)x.rect(w*R()*.7,h*R()*.7,w*(.2+R()*.4),h*(.05+R()*.2));else{x.moveTo(w*R(),h*R());x.lineTo(w*R(),h*R());x.lineTo(w*R(),h*R())}x.fill()}x.strokeStyle=col(0,20,15);x.lineWidth=2;x.beginPath();x.moveTo(0,h*R());x.lineTo(w,h*R());x.stroke()}
+  else{x.fillStyle='#EFE9DC';x.fillRect(0,0,w,h);for(let i=0;i<40;i++){const cx=w*(.2+R()*.6),cy=h*(.2+R()*.6),r=w*(.05+R()*.3),q=x.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,`rgba(25,24,22,${.05+R()*.12})`);q.addColorStop(1,'rgba(25,24,22,0)');x.fillStyle=q;x.fillRect(0,0,w,h)}}
+  const im=x.getImageData(0,0,w,h),d=im.data;for(let i=0;i<d.length;i+=4){const n=(R()-.5)*16;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(im,0,0)}
+D.byGen.slice(1).forEach((ids,i)=>{const g=i+1;wall.insertAdjacentHTML('beforeend',`<div class="door"></div><section class="room" data-room="${g}"><div class="rt">Room ${D.roman(g)}<small>${D.genName(g)}</small></div>${ids.map(id=>{const n=D.nodes[id],R=D.rng(id+'sz'),cw=Math.round(170+R()*110),ch=Math.round(210+R()*120),[fc,fw,m]=frames[i],es=D.down(id);
+  return `<button class="work" data-id="${id}"><div class="fr" style="--fc:${fc};--fw:${fw};--m:${m}"><canvas width="${cw}" height="${ch}" data-g="${g}"></canvas></div><div class="lbl"><b>${n.name}</b><span>${n.origin}, from ${n.from}</span><span><i>${n.record}</i>, ${n.ry}</span><span>${n.genre}</span><div class="pv">Lent to ${es.map(e=>D.nodes[e.to].name).join(', ')}<br>Provenance: ${D.srcCount(id)} source${D.srcCount(id)>1?'s':''}</div></div></button>`}).join('')}</section>`)});
+wall.insertAdjacentHTML('beforeend','<div class="door"></div><div style="width:200px"></div>');
+wall.querySelectorAll('canvas').forEach(c=>paint(c,c.closest('.work').dataset.id,+c.dataset.g));
+const dots=document.getElementById('dots'),stops=[{n:'Entrance',el:wall.querySelector('.intro')},...[...wall.querySelectorAll('.room')].map(r=>({n:'Room '+D.roman(+r.dataset.room)+' · '+D.genName(+r.dataset.room),el:r}))];
+dots.innerHTML=stops.map((s,i)=>`<button aria-label="${s.n}" data-i="${i}"></button>`).join('');
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)track.scrollTo({left:stops[b.dataset.i].el.offsetLeft-40,behavior:'smooth'})});
+function where(){const x=track.scrollLeft+innerWidth*.4;let k=0;stops.forEach((s,i)=>{if(s.el.offsetLeft<=x)k=i});dots.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));document.getElementById('rn').textContent=stops[k].n}
+track.addEventListener('scroll',where);where();
+track.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){track.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+let dr=null;track.addEventListener('pointerdown',e=>{dr={x:e.clientX,s:track.scrollLeft,m:false}});addEventListener('pointermove',e=>{if(dr){if(Math.abs(e.clientX-dr.x)>4)dr.m=true;track.scrollLeft=dr.s-(e.clientX-dr.x)}});addEventListener('pointerup',()=>setTimeout(()=>dr=null));
+const wt=document.getElementById('wt');
+wall.addEventListener('click',e=>{const b=e.target.closest('.work');if(!b||(dr&&dr.m))return;const id=b.dataset.id,n=D.nodes[id],es=D.down(id);wall.querySelectorAll('.work').forEach(w=>w.classList.toggle('on',w===b));
+  wt.innerHTML=`<button class="x">Close ×</button><div class="k">Room ${D.roman(D.gen[id])} · ${D.genName(D.gen[id])}</div><h3>${n.name}</h3><div class="m">${n.kind}, ${n.origin}. Active from ${n.from}.</div>${es.flatMap(x=>x.src.map(s=>`<div class="prov"><p>“${s.excerpt}”</p><small>On ${D.nodes[x.to].name}. ${s.type}, ${s.outlet}, ${s.year}. Tier ${s.tier}. <a href="#">View source</a> · <a href="#">Archive</a></small></div>`)).join('')}`;wt.classList.remove('hide')});
+wt.addEventListener('click',e=>{if(e.target.closest('.x')){wt.classList.add('hide');wall.querySelectorAll('.work').forEach(w=>w.classList.remove('on'))}});
+</script></body></html>

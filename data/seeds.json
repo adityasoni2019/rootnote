@@ -1,0 +1,88 @@
+{
+  "status": "approved by the user (2026-11-19)",
+  "note": "Diverse across genre and era so lineages converge in interesting places.",
+  "seeds": [
+    {
+      "name": "Cigarettes After Sex",
+      "kind": "band"
+    },
+    {
+      "name": "Beach House",
+      "kind": "duo"
+    },
+    {
+      "name": "Slowdive",
+      "kind": "band"
+    },
+    {
+      "name": "Radiohead",
+      "kind": "band"
+    },
+    {
+      "name": "Arctic Monkeys",
+      "kind": "band"
+    },
+    {
+      "name": "Deftones",
+      "kind": "band"
+    },
+    {
+      "name": "Tame Impala",
+      "kind": "solo",
+      "wiki": "Tame Impala"
+    },
+    {
+      "name": "Bon Iver",
+      "kind": "band"
+    },
+    {
+      "name": "Phoebe Bridgers",
+      "kind": "solo"
+    },
+    {
+      "name": "Mitski",
+      "kind": "solo"
+    },
+    {
+      "name": "Lana Del Rey",
+      "kind": "singer"
+    },
+    {
+      "name": "Björk",
+      "kind": "singer"
+    },
+    {
+      "name": "Billie Eilish",
+      "kind": "singer"
+    },
+    {
+      "name": "Frank Ocean",
+      "kind": "singer"
+    },
+    {
+      "name": "The Weeknd",
+      "kind": "singer"
+    },
+    {
+      "name": "Kendrick Lamar",
+      "kind": "solo"
+    },
+    {
+      "name": "Daft Punk",
+      "kind": "duo"
+    },
+    {
+      "name": "Aphex Twin",
+      "kind": "producer"
+    },
+    {
+      "name": "Four Tet",
+      "kind": "producer"
+    },
+    {
+      "name": "Fred again..",
+      "kind": "producer",
+      "wiki": "Fred Again"
+    }
+  ]
+}

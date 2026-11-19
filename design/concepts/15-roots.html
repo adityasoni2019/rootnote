@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15 Roots · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* A botanical specimen plate. The artist grows above the soil line and its ancestry is the root system, which gets older the deeper it goes. Ink line, a light wash, stippled soil. The roots grow in on load. */
+:root{--plate:#ECEEE6;--paper:#F4F4EE;--ink:#1F3127;--mu:#6F7B71;--wash:#B8C8AE;--root:#3A4D40;--sel:#A24B2A;--tag:#E7D7AE;
+  --s:"EB Garamond",Garamond,serif;--m:"Inconsolata",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#D9DCD2;color:var(--ink);font:15px/1.5 var(--s);overflow:hidden;display:grid;place-items:center}
+.plate{width:min(1400px,97vw);height:min(860px,95vh);background:var(--paper);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);padding:18px;position:relative}
+.plate::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .45 0 0 0 .25 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.in{position:relative;height:100%;border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;display:grid;grid-template-columns:1fr 340px;grid-template-rows:auto 1fr auto}
+.hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding:16px 26px 8px;border-bottom:1px solid rgba(31,49,39,.35)}
+.hd .pl{font:500 13px var(--m);letter-spacing:.16em}
+.hd h1{margin:0;font:italic 400 30px var(--s);letter-spacing:.01em}
+.hd h1 span{font-style:normal;font-size:16px;color:var(--mu);margin-left:10px}
+.hd .r{font:13px var(--m);color:var(--mu)}
+.fig{position:relative;min-height:0}
+.fig canvas,.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.rt{fill:var(--root);transition:fill .5s;opacity:.92}
+.rt.on{fill:var(--sel)}
+.hair{stroke:var(--root);stroke-width:.6;opacity:.55}
+.grow{clip-path:inset(0 0 100% 0);animation:grow 2.8s cubic-bezier(.3,.6,.2,1) .3s forwards}
+@keyframes grow{to{clip-path:inset(0 0 0 0)}}
+.nd{cursor:pointer}
+.nd circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.2;transition:all .4s}
+.nd text{font:italic 400 16px var(--s);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:5px}
+.nd .no{font:600 10.5px var(--m);font-style:normal;fill:var(--mu)}
+.nd:hover circle,.nd.on circle{fill:var(--sel);stroke:var(--sel)}
+.nd.on text:first-of-type{fill:var(--sel)}
+.nd:focus-visible{outline:none}.nd:focus-visible circle{stroke-width:3}
+.hz{font:600 10.5px var(--m);letter-spacing:.12em;fill:var(--mu)}
+.side{border-left:1px solid rgba(31,49,39,.35);padding:20px 22px;overflow:auto;position:relative}
+.tag{position:relative;background:var(--tag);padding:22px 20px 18px 34px;transform:rotate(-2.5deg);box-shadow:0 10px 18px -10px rgba(0,0,0,.4);clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);margin:8px 4px 22px 0}
+.tag::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.tag .k{font:600 10.5px var(--m);letter-spacing:.12em;color:#6d5f3e}
+.tag h2{margin:4px 0 2px;font:italic 500 28px/1.05 var(--s)}
+.tag dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:10px 0 0;font:12px var(--m)}
+.tag dt{color:#6d5f3e}.tag dd{margin:0}
+.side h3{margin:0 0 6px;font:600 10.5px var(--m);letter-spacing:.14em;color:var(--mu)}
+.ob{display:grid;grid-template-columns:22px 1fr;gap:6px;border-top:1px solid rgba(31,49,39,.2);padding:12px 0}
+.ob .n{font:600 11px var(--m);color:var(--sel)}
+.ob p{margin:0 0 6px;font-size:16px;line-height:1.4}
+.ob small{font:11px var(--m);color:var(--mu)}.ob a{color:var(--sel)}
+.ft{grid-column:1/-1;display:flex;justify-content:space-between;padding:8px 26px 12px;border-top:1px solid rgba(31,49,39,.35);font:12px var(--m);color:var(--mu)}
+@media (max-width:1000px){body{overflow:auto;display:block}.plate{height:auto;width:100%}.in{grid-template-columns:1fr}.fig{height:720px}.side{border-left:0}}
+@media (prefers-reduced-motion:reduce){.grow{animation:none;clip-path:none}}
+</style></head><body>
+<div class="plate"><div class="in">
+  <div class="hd"><span class="pl">PL. VII</span><h1>Cigarettes After Sex<span>with root system, three horizons</span></h1><span class="r">Rootnote specimen plates · concept, illustrative edges</span></div>
+  <div class="fig" id="fig"><canvas id="cv"></canvas><svg id="s"></svg></div>
+  <aside class="side" id="side"></aside>
+  <div class="ft"><span>Fig. 1, the plant. Figs. 2–15, ancestral roots. A root's thickness shows its evidence.</span><span>Del. Rootnote, 2026</span></div>
+</div></div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,fig=document.getElementById('fig'),s=document.getElementById('s'),cv=document.getElementById('cv'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let W,H,P,G0,num={},sel='drake';
+function soil(){const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);const R=D.rng('soil');
+  x.fillStyle='rgba(184,200,174,.18)';x.fillRect(0,G0,W,H-G0);
+  for(let i=0;i<9000;i++){const yy=G0+Math.pow(R(),.7)*(H-G0),xx=R()*W,d=(yy-G0)/(H-G0);if(R()>.25+d*.75)continue;x.fillStyle=`rgba(31,49,39,${.12+d*.3})`;x.beginPath();x.arc(xx,yy,.5+R()*.8,0,7);x.fill()}
+  x.strokeStyle='rgba(31,49,39,.35)';x.lineWidth=.8;for(let i=0;i<70;i++){const xx=R()*W,yy=G0+20+R()*(H-G0-20),rx=3+R()*9;x.beginPath();x.ellipse(xx,yy,rx,rx*(.5+R()*.4),R()*3,0,7);x.stroke()}
+  x.strokeStyle='rgba(31,49,39,.8)';x.lineWidth=1.3;x.beginPath();x.moveTo(0,G0);for(let xx=0;xx<=W;xx+=12)x.lineTo(xx,G0+Math.sin(xx/40)*1.5+(R()-.5)*1.5);x.stroke();
+  for(let xx=4;xx<W;xx+=3+R()*7){x.beginPath();x.moveTo(xx,G0);x.lineTo(xx+(R()-.5)*4,G0-3-R()*7);x.lineWidth=.7;x.stroke()}}
+function root(a,b,w0,w1,id){// tapered root as a filled ribbon along a cubic bezier, plus root hairs
+  const c1={x:a.x+(b.x-a.x)*.1,y:a.y+(b.y-a.y)*.55},c2={x:b.x-(b.x-a.x)*.25,y:a.y+(b.y-a.y)*.5},pt=t=>{const u=1-t;return{x:u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*b.x,y:u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*b.y}};
+  const L=[],Rr=[],N=40,R=D.rng(id);let hairs='';
+  for(let i=0;i<=N;i++){const t=i/N,p=pt(t),q=pt(Math.min(1,t+.01)),p0=pt(Math.max(0,t-.01)),dx=q.x-p0.x,dy=q.y-p0.y,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,w=(w0+(w1-w0)*t)/2+Math.sin(t*20)*.3;
+    L.push(`${(p.x+nx*w).toFixed(1)},${(p.y+ny*w).toFixed(1)}`);Rr.push(`${(p.x-nx*w).toFixed(1)},${(p.y-ny*w).toFixed(1)}`);
+    if(i%2&&t>.15){const sd=R()>.5?1:-1,hl=3+R()*8;hairs+=`M${(p.x+nx*w*sd).toFixed(1)},${(p.y+ny*w*sd).toFixed(1)} l${(nx*sd*hl+(R()-.5)*3).toFixed(1)},${(ny*sd*hl+R()*3).toFixed(1)}`}}
+  return{d:`M${L.join(' L')} L${Rr.reverse().join(' L')}Z`,hairs}}
+function plant(g){const x=P.cas.x,y=G0;const st=`M${x},${y} C${x-4},${y-60} ${x+8},${y-110} ${x},${y-170}`;
+  el('path',{d:st,stroke:'var(--ink)','stroke-width':2.2,fill:'none'},g);
+  const leaf=(px,py,ang,len)=>{const r=ang*Math.PI/180,ex=px+Math.cos(r)*len,ey=py+Math.sin(r)*len,mx=(px+ex)/2,my=(py+ey)/2,nx=-Math.sin(r)*len*.28,ny=Math.cos(r)*len*.28;
+    el('path',{d:`M${px},${py} Q${mx+nx},${my+ny} ${ex},${ey} Q${mx-nx},${my-ny} ${px},${py}Z`,fill:'var(--wash)',stroke:'var(--ink)','stroke-width':1.1,opacity:.95},g);el('path',{d:`M${px},${py} L${ex},${ey}`,stroke:'var(--ink)','stroke-width':.6},g)};
+  leaf(x,y-50,-150,62);leaf(x+2,y-80,-30,58);leaf(x,y-118,-160,46);leaf(x+3,y-140,-20,40);
+  for(let i=0;i<7;i++){const a=i/7*Math.PI*2;el('ellipse',{cx:x+Math.cos(a)*13,cy:y-178+Math.sin(a)*13,rx:11,ry:6,transform:`rotate(${a*57.3} ${x+Math.cos(a)*13} ${y-178+Math.sin(a)*13})`,fill:'#E8D9C7',stroke:'var(--ink)','stroke-width':1},g)}
+  el('circle',{cx:x,cy:y-178,r:6,fill:'var(--sel)',stroke:'var(--ink)'},g);
+  const t=el('text',{x:x+44,y:y-150,style:'font:italic 500 24px var(--s);fill:var(--ink)'},g);t.textContent='Cigarettes After Sex';el('text',{x:x+44,y:y-130,class:'hz'},g).textContent='FIG. 1 · BAND · EL PASO, TX · 2008–';
+  el('path',{d:`M${x+40},${y-156} L${x+12},${y-168}`,stroke:'var(--ink)','stroke-width':.7},g)}
+function draw(){W=fig.clientWidth;H=fig.clientHeight;G0=H*.3;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML='';P={cas:{x:W*.46,y:G0}};soil();
+  const dep=g=>G0+(H-G0)*(g/3.25),R=D.rng('rt');
+  for(let g=1;g<=3;g++){el('line',{x1:0,x2:W,y1:dep(g)-(H-G0)*.06,y2:dep(g)-(H-G0)*.06,stroke:'rgba(31,49,39,.18)','stroke-dasharray':'2 6'});el('text',{x:14,y:dep(g)-(H-G0)*.06-6,class:'hz'}).textContent=`HORIZON ${D.roman(g)} · ${D.genName(g).toUpperCase()}`}
+  D.byGen.forEach((ids,g)=>{if(!g)return;ids.forEach((id,i)=>P[id]={x:W*(.07+(i+.5)/ids.length*.86)+(R()-.5)*30,y:dep(g)+(i%2?16:-8)})});
+  let k=1;num={cas:1};D.byGen.slice(1).flat().forEach(id=>num[id]=++k);
+  const RG=el('g',{class:'grow'});
+  [...D.edges].sort((a,b)=>D.gen[b.from]-D.gen[a.from]).forEach(e=>{const a=P[e.to],b=P[e.from];if(!a||!b||D.gen[e.from]<=D.gen[e.to])return;const w0=Math.max(2.2,9-D.gen[e.to]*2.8)+e.src.length*.8,w1=1.4;
+    const r=root(a,b,w0,w1,e.from+e.to);const p=el('path',{d:r.d,class:'rt'},RG);p.dataset.f=e.from;p.dataset.t=e.to;el('path',{d:r.hairs,class:'hair',fill:'none'},RG)});
+  plant(el('g',{}));
+  for(const id in P){if(id===D.seed)continue;const g=el('g',{class:'nd',transform:`translate(${P[id].x},${P[id].y})`,tabindex:0});g.dataset.id=id;el('circle',{r:4.5},g);
+    el('text',{x:0,y:22,'text-anchor':'middle'},g).textContent=D.nodes[id].name;el('text',{x:0,y:-10,'text-anchor':'middle',class:'no'},g).textContent=num[id];
+    g.addEventListener('click',()=>pick(id));g.addEventListener('focus',()=>pick(id))}
+  pick(sel)}
+function pick(id){sel=id;const on=D.path(id);s.querySelectorAll('.rt').forEach(p=>p.classList.toggle('on',on.has(p.dataset.f)&&on.has(p.dataset.t)));s.querySelectorAll('.nd').forEach(n=>n.classList.toggle('on',n.dataset.id===id));
+  const n=D.nodes[id],es=D.down(id);let k=0;
+  document.getElementById('side').innerHTML=`<div class="tag"><div class="k">SPECIMEN · FIG. ${num[id]} · HORIZON ${D.roman(D.gen[id])}</div><h2>${n.name}</h2><dl><dt>Habit</dt><dd>${n.kind}</dd><dt>Locality</dt><dd>${n.origin}</dd><dt>Earliest</dt><dd>${n.from}</dd><dt>Voucher</dt><dd><i>${n.record}</i> (${n.ry})</dd><dt>Feeds</dt><dd>${es.map(e=>D.nodes[e.to].name).join(', ')}</dd></dl></div>
+  <h3>OBSERVATIONS · ${D.srcCount(id)}</h3>${es.flatMap(e=>e.src.map(x=>`<div class="ob"><span class="n">${String.fromCharCode(97+k++)}.</span><div><p>“${x.excerpt}”</p><small>${x.type} · ${x.outlet} · ${x.year} · Tier ${x.tier} · <a href="#">source</a></small></div></div>`)).join('')}`}
+draw();addEventListener('resize',draw);
+</script></body></html>

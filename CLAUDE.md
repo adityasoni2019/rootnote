@@ -1,0 +1,54 @@
+# Rootnote — session entry point
+
+Rootnote is a website that maps **musical lineage**. Every artist is a node. Every artist they say inspired them is a **parent** node, and that parent's inspirations are **grandparents**, and so on back through the generations. **Every edge has a real, linkable source.** No sources means no edge.
+
+Working name: **Rootnote** (a music term, plus *roots*/ancestry, plus *note* as in footnote/citation). It can be renamed.
+
+## Read these in order at the start of every session
+1. `docs/PROGRESS.md`: where we are, what's next, open decisions. **Always update it before ending a session.**
+2. `docs/PLAN.md`: vision, phases, tech stack, Pareto rules for how far the graph grows.
+3. `docs/DATA_MODEL.md`: the JSON schema. Data in `data/` must conform to it.
+4. `docs/SOURCING_POLICY.md`: what counts as a valid source and how research is done. **Non-negotiable.**
+5. `docs/DESIGN_DIRECTIONS.md`: the 15 UI concepts and which ones the user approved.
+
+## Hard rules
+- **Never invent a fact, quote, URL, date, or relationship.** If a source can't be found and opened, the edge doesn't exist. Leave it out, or put it in `data/frontier.json` as `unverified` (never shown in the UI).
+- Every `influence` record needs at least one `sourceId`, and every source needs a URL that was actually fetched during research. Store the verbatim excerpt that supports the claim.
+- **No generations in the UI.** The product is a node graph: click to reveal links in the chosen direction (Influenced by / Influenced).
+- Mockups in `design/concepts/` use **illustrative placeholder relationships**, not verified data. Never copy them into `data/`.
+- Front-end only for now. Static JSON in `data/` is the database. A backend is Phase 3+ and only if needed.
+- Keep the progress log current so the next session doesn't have to redo work.
+
+## Commands
+```
+node scripts/crawl.mjs 2 1400   # BFS from data/seeds.json: expand pages up to depth 2, max 1400 pages (resumable, cached)
+node scripts/build.mjs          # crawl output + data/curation.json -> data/{artists,influences,sources}.json + app/data.js
+node scripts/validate.mjs       # schema + integrity checks (exit 1 on error)
+node scripts/test-extract.mjs   # direction-rule regression tests. Run after ANY change to extract.mjs; add a case for every bug found in an audit
+node scripts/serve.mjs          # THE APP: http://localhost:5173 (no-cache; reload to see new builds)
+node scripts/autobuild.mjs 3    # rebuild every 3 min while crawlers run, so the local app grows live
+node scripts/wikidata.mjs       # Wikidata "influenced by" (P737) statements that carry a real reference
+node scripts/verify.mjs         # open every cited article on the web (archive fallback); confirm claims verbatim -> tier A/B
+node scripts/research.mjs --lane=yt|web   # open-web research: YouTube transcripts / Brave search -> verbatim claims (resumable)
+node scripts/manual.mjs         # resolve hand-researched claims in data/manual.json (use scripts/grab.mjs <url> names... to find verbatim sentences)
+node scripts/coverage.mjs       # where the graph is thin
+node scripts/discover.mjs       # EXPERIMENTAL, not merged: new links from opened articles (audit was ~45% wrong; needs work)
+```
+To re-run extraction after changing rules in `scripts/extract.mjs`: delete `data/cache/crawl.json` and run crawl again. Wikitext stays cached, so only new titles hit the network.
+
+## Layout
+```
+CLAUDE.md                 ← you are here
+docs/                     ← plan, data model, sourcing policy, design directions, progress log
+data/                     ← the dataset (JSON). Source of truth.
+  seeds.json              ← the starting artists (proposed; awaiting user approval)
+  artists.json            ← nodes
+  influences.json         ← edges (influencer → influenced), each with sourceIds
+  sources.json            ← citations (url, outlet, date, type, excerpt, archive link)
+  frontier.json           ← research queue + unverified leads (never rendered)
+  curation.json           ← manual rejects (edges/artists) applied by build.mjs
+  cache/                  ← wikitext cache + crawl state (not committed; regenerable)
+scripts/                  ← wiki.mjs (API + cache), extract.mjs (rules), crawl.mjs, build.mjs, validate.mjs
+app/                      ← THE APP: index.html, styles.css, app.js, data.js (generated)
+design/concepts/          ← 15 look-and-feel concepts (index.html is the gallery); the picks were 01, 02 and 04
+```

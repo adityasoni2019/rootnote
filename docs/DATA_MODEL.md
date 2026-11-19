@@ -1,0 +1,124 @@
+# Data model
+
+Four flat JSON collections plus a research queue. They're flat and normalized: everything links by ID, and nothing is nested twice. The UI derives generations, the tree, and counts at load time.
+
+IDs are **kebab-case slugs** of the canonical name (`cigarettes-after-sex`, `the-velvet-underground`). If two names collide, add a disambiguator: `low-band-duluth`. Source IDs are `src-` + a short hash or a readable slug (`src-pitchfork-2017-cas-interview`).
+
+---
+
+## `artists.json`
+```jsonc
+[
+  {
+    "id": "cigarettes-after-sex",
+    "name": "Cigarettes After Sex",
+    "aliases": [],                       // alternate spellings and former names, used for search
+    "kind": "band",                      // band | solo | singer | producer | dj | composer | collective | duo
+    "origin": "El Paso, Texas, US",      // free text, optional
+    "activeFrom": 2008,                  // year, optional (used by timeline layouts)
+    "activeTo": null,                    // null if still active
+    "genres": ["dream pop", "ambient pop"],
+    "ids": {                             // external identifiers, all optional; used to dedupe and link out
+      "musicbrainz": "…",
+      "wikidata": "Q…",
+      "spotify": "…"
+    },
+    "isSeed": true,
+    "research": {
+      "status": "done",                  // queued | in-progress | done | leaf
+      "lastResearched": "2026-11-19",
+      "notes": ""                        // what was searched, dead ends, so the next session doesn't repeat it
+    }
+  }
+]
+```
+
+## `influences.json` (edges)
+```jsonc
+[
+  {
+    "id": "inf-red-house-painters--cigarettes-after-sex",
+    "from": "red-house-painters",        // the influencer (upstream, parent)
+    "to": "cigarettes-after-sex",        // the influenced (downstream, child)
+    "claimType": "self-stated",          // self-stated | member-stated | press-attributed | reference
+    "tier": "A",                         // A | B | C (strongest of its sources; see SOURCING_POLICY)
+    "sourceIds": ["src-…", "src-…"],     // at least 1 required
+    "aspect": ["vocals", "mood"],        // optional: what was inherited (sound, songwriting, production, image, vocals, ethos)
+    "statedBy": "Greg Gonzalez",         // optional: who made the claim (member name or critic)
+    "addedOn": "2026-11-19"
+  }
+]
+```
+- Only one edge per `(from, to)` pair. More evidence goes into `sourceIds`.
+- `tier` is derived (the best tier among the edge's sources). The validator recomputes it.
+
+## `sources.json`
+```jsonc
+[
+  {
+    "id": "src-…",
+    "url": "https://…",                  // must have been opened during research
+    "archiveUrl": "https://web.archive.org/web/…", // strongly preferred; protects against link rot
+    "type": "interview",                 // interview | podcast | video | article | review | book | social | liner-notes | reference
+    "outlet": "Pitchfork",               // publication, show, or channel
+    "title": "…",                        // the headline as published
+    "author": "…",                       // optional
+    "publishedOn": "2017-06-12",         // ISO date, or "2017" if only the year is known
+    "excerpt": "…",                      // VERBATIM text supporting the claim, at most ~300 chars. For audio/video, a transcript plus a timestamp.
+    "timestamp": "00:14:32",             // podcasts and videos only
+    "tier": "A",
+    "accessedOn": "2026-11-19"
+  }
+]
+```
+One source can support several edges (for example, an interview where the artist names five influences).
+
+## `seeds.json`
+```jsonc
+{ "status": "proposed", "seeds": ["cigarettes-after-sex", "…"] }
+```
+
+## `frontier.json` (research queue, never rendered)
+```jsonc
+[
+  {
+    "artistId": "the-velvet-underground",
+    "depthFromNearestSeed": 2,
+    "priority": 0.87,                    // convergence (number of seeds reached) × evidence strength
+    "status": "queued",                  // queued | in-progress | done | skipped
+    "reason": "ancestor of 3 seeds"
+  },
+  {
+    "lead": "Nico → Cigarettes After Sex",   // an unverified lead: mentioned somewhere but no openable primary or reputable source yet
+    "status": "unverified",
+    "seenAt": "description of where it was mentioned"
+  }
+]
+```
+
+---
+
+## Wikipedia-derived sources (v1 bulk data)
+`sources.json` records made by the pipeline look like this:
+```jsonc
+{ "id": "src-1a", "type": "reference", "outlet": "Wikipedia", "title": "Cigarettes After Sex", "section": "Musical style and influences",
+  "url": "https://en.wikipedia.org/wiki/Cigarettes_After_Sex#Musical_style_and_influences",
+  "excerpt": "The band also includes the Cowboy Junkies' album The Trinity Session, Julee Cruise, and Cocteau Twins as influences.",
+  "cites": [{ "url": "…", "title": "…", "outlet": "The Echo and Echoplex", "date": "…", "author": null, "archiveUrl": null, "note": null }],
+  "citeAttached": "sentence",   // or "paragraph" when the ref closes the paragraph rather than the sentence
+  "tier": "C", "accessedOn": "2026-11-19" }
+```
+One sentence often supports many edges (lists of influences), so a source is shared by every edge it names.
+
+## Derived in the UI (never stored)
+- `parents(id)`, `children(id)` from the edges.
+- `ancestors(focus, maxDepth)`: the subgraph to lay out.
+- `sharedAncestors(a, b)`, `path(a, b)`.
+- An evidence badge per edge (tier plus source count).
+
+## Validation rules (`scripts/validate.mjs`, Phase 1)
+1. Every `influence.from`/`to` exists in `artists`, and every `sourceId` exists in `sources`.
+2. Every influence has at least one source, and no `(from, to)` pair is duplicated. No self-loops.
+3. Every source has `url`, `type`, `outlet`, and `excerpt`. `url` is https.
+4. Artist IDs are unique. Flag possible duplicates (same wikidata/musicbrainz ID, or very similar names).
+5. Recompute `tier`, and print counts by generation and tier.

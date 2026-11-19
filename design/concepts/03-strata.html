@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 Strata · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+/* A geological survey section. The artist stands on the surface and their ancestors lie fossilised in the strata below. Depth is time. Select a fossil to pull a core sample. */
+:root{--sky:#EEE8DC;--s0:#D8C8AA;--s1:#BE9C74;--s2:#8C6B4F;--s3:#574334;--ink:#1D1814;--chalk:#F6F0E4;--ox:#D4502A;
+  --d:"Bricolage Grotesque",system-ui,sans-serif;--m:"Fragment Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--s3);color:var(--ink);font:13px/1.5 var(--d)}
+.hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;font:11px var(--m);letter-spacing:.06em;pointer-events:none}
+.hud b{font:800 15px var(--d);letter-spacing:-.01em}
+.hud .r{display:flex;gap:18px;pointer-events:auto}
+.hud .r span{background:rgba(29,24,20,.06);border:1px solid rgba(29,24,20,.15);padding:5px 10px;border-radius:999px}
+svg{display:block;width:100%;height:auto}
+.title{font:800 128px/1 var(--d);letter-spacing:-.055em;fill:var(--ink)}
+.lbl{font:11px var(--m);letter-spacing:.06em}
+.big{font:800 54px var(--d);letter-spacing:-.04em}
+.crk{fill:none;stroke:rgba(29,24,20,.38);stroke-width:1.4;stroke-linejoin:round;transition:stroke .4s,stroke-width .4s}
+.crk.on{stroke:var(--ox);stroke-width:3}
+.fo{cursor:pointer}
+.fo .ring{fill:none;stroke-width:1.2;transition:all .4s}
+.fo .core{transition:all .4s}
+.fo text{font:500 19px var(--d);letter-spacing:-.02em}
+.fo .yr{font:11px var(--m);letter-spacing:.04em}
+.fo:hover .ring,.fo.on .ring{stroke:var(--ox);stroke-width:2.4}
+.fo.on .core{fill:var(--ox)}
+.fo:focus-visible{outline:none}.fo:focus-visible .ring{stroke:var(--ox);stroke-width:3}
+.core-panel{position:fixed;right:24px;top:84px;bottom:24px;width:380px;background:rgba(29,24,20,.94);color:var(--chalk);border-radius:18px;display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px;backdrop-filter:blur(10px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);z-index:4;overflow:hidden}
+.cyl{border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:inset -8px 0 14px rgba(0,0,0,.35),inset 6px 0 10px rgba(255,255,255,.18)}
+.cyl div{flex:1;position:relative}
+.cyl b{position:absolute;left:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--ox);box-shadow:0 0 0 3px rgba(212,80,42,.35)}
+.cp .k{font:11px var(--m);color:#B9AA95;letter-spacing:.06em}
+.cp h2{font:800 30px/1 var(--d);letter-spacing:-.035em;margin:6px 0 4px}
+.cp .rec{font:300 14px var(--d);color:#D9CCB8}
+.ev{border-top:1px solid #3d332b;padding:12px 0}
+.ev q{display:block;font:300 15px/1.42 var(--d);quotes:none}
+.ev .m{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font:10.5px var(--m);color:#B9AA95}
+.ev a{color:#F0A27F}
+.cp{overflow:auto;padding-right:4px}
+.tier{display:inline-block;background:var(--chalk);color:var(--ink);border-radius:4px;padding:0 5px;margin-right:6px}
+@media (max-width:900px){.core-panel{position:static;width:auto;margin:0 16px 16px;grid-template-columns:44px 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="hud"><b>Rootnote</b><div class="r"><span>Survey section · CAS-01</span><span>Concept · illustrative edges</span></div></div>
+<svg id="s" viewBox="0 0 1440 1400"></svg>
+<aside class="core-panel" id="cp"></aside>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',R=D.rng('strata');
+const el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const W=1060; // section width (panel sits to the right)
+const B=[360,640,920,1200,1400],fills=['var(--s0)','var(--s1)','var(--s2)','var(--s3)'],lite=[false,false,true,true];
+const defs=el('defs',{});
+defs.innerHTML=`<pattern id="p0" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="rgba(29,24,20,.22)"/><circle cx="7" cy="7" r=".6" fill="rgba(29,24,20,.15)"/></pattern>
+<pattern id="p1" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M2 6h12" stroke="rgba(29,24,20,.18)" stroke-width="1"/><path d="M16 11h7" stroke="rgba(29,24,20,.12)"/></pattern>
+<pattern id="p2" width="40" height="30" patternUnits="userSpaceOnUse"><ellipse cx="10" cy="10" rx="6" ry="3.5" fill="none" stroke="rgba(246,240,228,.16)"/><ellipse cx="30" cy="23" rx="4" ry="2.5" fill="none" stroke="rgba(246,240,228,.12)"/></pattern>
+<pattern id="p3" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v12" stroke="rgba(246,240,228,.08)" stroke-width="1"/></pattern>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EEE4"/><stop offset="1" stop-color="#E6DDCC"/></linearGradient>`;
+el('rect',{x:0,y:0,width:1440,height:400,fill:'url(#sky)'});
+const wave=(y,amp,k)=>{let d=`M0,${y}`;const ph=R()*6,ph2=R()*6;for(let x=0;x<=1440;x+=24)d+=` L${x},${(y+Math.sin(x/170+ph)*amp+Math.sin(x/53+ph2)*amp*.35+(k?Math.sin(x/420)*amp*1.4:0)).toFixed(1)}`;return d};
+const tops=[];
+for(let i=0;i<4;i++){const top=wave(B[i],i?18:6,i>1);tops.push(top);el('path',{d:top+` L1440,1400 L0,1400Z`,fill:fills[i]});el('path',{d:top+` L1440,1400 L0,1400Z`,fill:`url(#p${i})`});el('path',{d:top,fill:'none',stroke:'rgba(29,24,20,.35)','stroke-width':1.2})}
+// surface: grass tufts + benchmark
+for(let x=10;x<1440;x+=7+R()*10){const h=4+R()*9;el('path',{d:`M${x},${B[0]+2} l${R()*3-1.5},-${h}`,stroke:'rgba(29,24,20,.45)','stroke-width':1})}
+el('text',{x:56,y:226,class:'title'}).textContent='Cigarettes';el('text',{x:56,y:340,class:'title'}).textContent='After Sex';
+el('text',{x:62,y:104,class:'lbl',fill:'var(--ink)'}).textContent='SURFACE · BAND · EL PASO, TX · 2008– · DREAM POP · ⌀ 14 ANCESTORS IN 3 STRATA';
+// gauge
+for(let i=1;i<4;i++){const y=(B[i]+B[i+1])/2,ids=D.byGen[i],ys=ids.map(id=>D.nodes[id].from).sort(),c=lite[i]?'var(--chalk)':'var(--ink)';
+  el('text',{x:40,y:B[i]+70,class:'big',fill:c}).textContent='−'+i;
+  const l=el('text',{x:42,y:B[i]+96,class:'lbl',fill:c});l.textContent=D.genName(i).toUpperCase();
+  el('text',{x:42,y:B[i]+114,class:'lbl',fill:c,opacity:.7}).textContent=`${ys[0]}–${ys[ys.length-1]}`;}
+// fossils
+const P={cas:{x:760,y:B[0]-4}};
+D.byGen.forEach((ids,g)=>{if(!g)return;ids.forEach((id,i)=>{const span=W-220,x=230+span*(i+.5)/ids.length+(R()-.5)*60,y=(B[g]+B[g+1])/2+(i%2?40:-30)+(R()-.5)*30;P[id]={x,y}})});
+const CG=el('g',{});
+D.edges.forEach(e=>{const a=P[e.from],b=P[e.to];if(!a||!b)return;let d=`M${a.x},${a.y}`;const n=7;for(let k=1;k<n;k++){const u=k/n;d+=` L${(a.x+(b.x-a.x)*u+(R()-.5)*34).toFixed(1)},${(a.y+(b.y-a.y)*u).toFixed(1)}`}d+=` L${b.x},${b.y}`;
+  const p=el('path',{d,class:'crk'},CG);p.dataset.f=e.from;p.dataset.t=e.to});
+el('path',{d:`M${P.cas.x-14},${P.cas.y} l14,-24 l14,24z`,fill:'var(--ox)'});
+for(const id in P){if(id===D.seed)continue;const g=D.gen[id],c=lite[g]?'var(--chalk)':'var(--ink)',f=el('g',{class:'fo',transform:`translate(${P[id].x},${P[id].y})`,tabindex:0});f.dataset.id=id;
+  const r=10+D.srcCount(id)*3;el('circle',{r:r+8,class:'ring',stroke:c,'stroke-dasharray':'2 3'},f);el('circle',{r,class:'ring',stroke:c},f);
+  for(let k=0;k<5;k++){const a=k/5*Math.PI*2;el('path',{d:`M${Math.cos(a)*r*.35},${Math.sin(a)*r*.35} Q${Math.cos(a+.6)*r*.7},${Math.sin(a+.6)*r*.7} ${Math.cos(a+1)*r*.95},${Math.sin(a+1)*r*.95}`,fill:'none',stroke:c,'stroke-width':1,opacity:.7},f)}
+  el('circle',{r:3.5,class:'core',fill:c},f);
+  const tx=el('text',{x:r+16,y:2,fill:c},f);tx.textContent=D.nodes[id].name;el('text',{x:r+16,y:20,class:'yr',fill:c,opacity:.75},f).textContent=`${D.nodes[id].from} · ${D.nodes[id].genre.toUpperCase()}`;
+  f.addEventListener('click',()=>pick(id));f.addEventListener('focus',()=>pick(id));}
+function pick(id){const on=D.path(id);s.querySelectorAll('.crk').forEach(p=>p.classList.toggle('on',on.has(p.dataset.f)&&on.has(p.dataset.t)));s.querySelectorAll('.fo').forEach(f=>f.classList.toggle('on',on.has(f.dataset.id)));
+  const n=D.nodes[id],es=D.down(id),cols=['#D8C8AA','#BE9C74','#8C6B4F','#574334'];
+  document.getElementById('cp').innerHTML=`<div class="cyl">${[0,1,2,3].map(g=>`<div style="background:${cols[g]}">${[...on].filter(x=>D.gen[x]===g&&g).map((x,i)=>`<b style="top:${40+i*20}%"></b>`).join('')}</div>`).join('')}</div>
+  <div class="cp"><div class="k">CORE SAMPLE · DEPTH −${D.gen[id]} · ${D.genName(D.gen[id]).toUpperCase()}</div><h2>${n.name}</h2><div class="rec">${n.kind}, ${n.origin}. Key record: <i>${n.record}</i> (${n.ry}).</div>
+  <div class="k" style="margin:18px 0 6px">DEPOSITED INTO · ${es.map(e=>D.nodes[e.to].name.toUpperCase()).join(' · ')}</div>
+  ${es.flatMap(e=>e.src.map(x=>`<div class="ev"><q>${x.excerpt}</q><div class="m"><span><span class="tier">${x.tier}</span>${x.type} · ${x.year}</span><a href="#">source ↗</a></div></div>`)).join('')}</div>`}
+pick('drake');
+</script></body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 Swiss Index · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,700;62..125,900&display=swap" rel="stylesheet">
+<style>
+/* International Typographic Style. A 12-column grid, objective type, one red. The red disc is the focus and red lines are the traced lineage. The numerals are generation numbers, so they're data. */
+:root{--w:#F4F3EF;--k:#0D0D0D;--r:#E1251B;--g:#9A9A95;--h:rgba(13,13,13,.06);--f:"Archivo","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--w);color:var(--k);font:400 13px/1.35 var(--f);overflow:hidden}
+.grid{position:fixed;inset:0 32px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;pointer-events:none;z-index:0}
+.grid i{background:var(--h)}
+.page{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr auto;gap:0 20px;padding:24px 32px 0}
+.mast{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;border-top:6px solid var(--k);padding-top:8px;font:700 11px var(--f);letter-spacing:.01em}
+.mast span:nth-child(1){grid-column:span 3}.mast span:nth-child(2){grid-column:span 3}.mast span:nth-child(3){grid-column:span 3}.mast span:nth-child(4){grid-column:span 3;text-align:right}
+.mast small{display:block;font-weight:400;color:var(--g)}
+.left{grid-column:1/span 5;position:relative;padding-top:34px}
+.disc{position:absolute;width:520px;height:520px;border-radius:50%;background:var(--r);left:-150px;bottom:-60px;animation:d 1.4s cubic-bezier(.2,.8,.1,1) both;z-index:-1}
+@keyframes d{from{transform:scale(.6) translateY(80px);opacity:0}}
+h1{margin:0;font:900 154px/.8 var(--f);font-stretch:62%;letter-spacing:-.04em;text-transform:uppercase}
+h1 span{display:block}
+.facts{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:440px;position:relative}
+.facts div{border-top:2px solid var(--k);padding-top:6px;font-weight:500}
+.facts b{display:block;font:900 44px/1 var(--f);font-stretch:62%}
+.right{grid-column:6/-1;position:relative;padding-top:24px;min-height:0}
+.right svg{width:100%;height:100%;display:block;overflow:visible}
+.num{font:900 128px var(--f);font-stretch:62%;fill:var(--k)}
+.num.f{fill:var(--r)}
+.ch{font:700 10.5px var(--f);fill:var(--k)}
+.ln{fill:none;stroke:var(--k);stroke-width:1.2;transition:stroke .25s,stroke-width .25s}
+.ln.on{stroke:var(--r);stroke-width:4}
+.nd{cursor:pointer}
+.nd text{font:700 17px var(--f);font-stretch:85%;fill:var(--k);transition:fill .25s}
+.nd .y{font:400 11px var(--f);fill:var(--g)}
+.nd rect{fill:var(--w)}
+.nd.on text:first-of-type{fill:var(--r)}
+.nd.off text{fill:#B7B7B2}
+.nd:focus-visible{outline:none}.nd:focus-visible text:first-of-type{text-decoration:underline}
+.band{grid-column:1/-1;background:var(--k);color:var(--w);display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:18px 32px 20px;margin:0 -32px}
+.band h3{grid-column:span 3;margin:0;font:900 30px/.95 var(--f);font-stretch:62%;text-transform:uppercase}
+.band h3 small{display:block;font:400 11px/1.4 var(--f);color:var(--g);text-transform:none;margin-top:8px;font-stretch:100%}
+.cite{grid-column:span 3;border-top:4px solid var(--r);padding-top:8px}
+.cite b{font:700 10.5px var(--f);letter-spacing:.04em}
+.cite p{margin:6px 0 8px;font-size:13.5px;line-height:1.35}
+.cite a{color:var(--w);font-weight:700;font-size:11px}
+.vert{position:fixed;right:8px;top:50%;transform:rotate(90deg) translateX(50%);transform-origin:right top;font:700 10px var(--f);letter-spacing:.3em;color:var(--g);white-space:nowrap}
+@media (max-width:1000px){body{overflow:auto}.page{height:auto}.left,.right{grid-column:1/-1}.right{height:620px}h1{font-size:96px}.band h3,.cite{grid-column:1/-1}.disc{width:320px;height:320px}}
+@media (prefers-reduced-motion:reduce){.disc{animation:none}}
+</style></head><body>
+<div class="grid"></div>
+<div class="page">
+  <div class="mast"><span>Rootnote<small>Musical lineage, sourced</small></span><span>Index 0042<small>Lineage plate</small></span><span>3 generations<small>14 ancestors · 17 claims</small></span><span>Concept<small>Illustrative edges, not verified</small></span></div>
+  <div class="left"><div class="disc"></div><h1><span>Ciga­rettes</span><span>After</span><span>Sex</span></h1>
+    <div class="facts"><div><b>2008</b>Formed</div><div><b>14</b>Ancestors</div><div><b>20</b>Sources</div></div></div>
+  <div class="right"><svg id="s"></svg></div>
+  <section class="band" id="band"></section>
+</div>
+<div class="vert">ROOTNOTE · INDEX 0042 · CIGARETTES AFTER SEX · DREAM POP · EL PASO</div>
+<script src="shared/sample.js"></script>
+<script>
+document.querySelector('.grid').innerHTML='<i></i>'.repeat(12);
+const D=SAMPLE,s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let P={},sel='drake';
+function draw(){s.innerHTML='';const W=s.clientWidth,H=s.clientHeight,cw=W/4;const top=150;
+  [3,2,1,0].forEach((g,c)=>{el('text',{x:c*cw,y:110,class:'num'+(g?'':' f')}).textContent=g;el('text',{x:c*cw+4,y:136,class:'ch'}).textContent=(g?D.genName(g):'Focus').toUpperCase();el('line',{x1:c*cw,x2:c*cw+cw-20,y1:146,y2:146,stroke:'var(--k)','stroke-width':2})});
+  D.byGen.forEach((ids,g)=>{const c=3-g,rows=ids.length,step=Math.min(64,(H-top-40)/Math.max(rows,1));ids.forEach((id,i)=>P[id]={x:c*cw,y:top+30+i*step+(g===0?(H-top)/2-60:0)})});
+  for(const id in P){const g=el('g',{class:'nd',transform:`translate(${P[id].x},${P[id].y})`,tabindex:0});g.dataset.id=id;
+    el('text',{x:0,y:0},g).textContent=D.nodes[id].name;el('text',{x:0,y:15,class:'y'},g).textContent=`${D.nodes[id].from} · ${D.nodes[id].genre}`;
+    if(id===D.seed){g.firstChild.setAttribute('style','font-size:24px;fill:var(--r)')}
+    g.addEventListener('mouseenter',()=>pick(id));g.addEventListener('focus',()=>pick(id))}
+  const LG=document.createElementNS(NS,'g');s.insertBefore(LG,s.querySelector('.nd'));const TW={};s.querySelectorAll('.nd').forEach(n=>TW[n.dataset.id]=n.firstChild.getComputedTextLength());
+  D.edges.forEach(e=>{const a=P[e.from],b=P[e.to];if(!a||!b||D.gen[e.from]<=D.gen[e.to])return;const k=D.byGen[D.gen[e.from]].indexOf(e.from),mx=b.x-16-(k%5)*5;
+    const p=el('path',{d:`M${a.x+TW[e.from]+8},${a.y-5} H${mx} V${b.y-5} H${b.x-6}`,class:'ln'},LG);p.dataset.f=e.from;p.dataset.t=e.to});
+  pick(sel)}
+function pick(id){sel=id;const on=D.path(id);s.querySelectorAll('.ln').forEach(l=>l.classList.toggle('on',on.has(l.dataset.f)&&on.has(l.dataset.t)));s.querySelectorAll('.nd').forEach(n=>{n.classList.toggle('on',on.has(n.dataset.id));n.classList.toggle('off',!on.has(n.dataset.id))});
+  const n=D.nodes[id],es=id===D.seed?D.parents(id):D.down(id),cs=es.flatMap(e=>e.src.map(x=>({e,x}))).slice(0,3);
+  document.getElementById('band').innerHTML=`<h3>${n.name}<small>${n.kind} · ${n.origin} · ${n.from}<br>Path: ${[...on].sort((a,b)=>D.gen[b]-D.gen[a]).map(x=>D.nodes[x].name).join(' → ')}</small></h3>${cs.map(({e,x})=>`<div class="cite"><b>TIER ${x.tier} · ${x.type.toUpperCase()} · ${x.year}</b><p>${x.excerpt}</p><a href="#">${D.nodes[e.from].name} → ${D.nodes[e.to].name} · Source ↗</a></div>`).join('')}`}
+draw();addEventListener('resize',draw);
+</script></body></html>

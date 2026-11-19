@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 Liner Notes · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,200;1,6..72,300&family=Instrument+Sans:wdth,wght@75..100,400;75..100,500;75..100,600&display=swap" rel="stylesheet">
+<style>
+/* Gatefold LP. Left: a generated monochrome cover. Right: the back-cover credits, where the lineage is a tracklist with dot leaders. Liner notes slide up as an inner sleeve. */
+:root{--paper:#E7E7E1;--paper2:#DEDED6;--ink:#111214;--mute:#707169;--rule:#BDBDB4;--cobalt:#2340C8;
+  --d:"Newsreader",Georgia,serif;--t:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#0E0E0F;color:var(--ink);font:13px/1.5 var(--t);overflow:hidden;display:grid;place-items:center;perspective:2400px}
+.gate{width:min(1400px,96vw);height:min(860px,94vh);display:grid;grid-template-columns:1fr 14px 1fr;box-shadow:0 60px 120px -40px rgba(0,0,0,.9)}
+.cover{position:relative;overflow:hidden;background:#000}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%}
+.cover .cv{position:absolute;inset:auto 0 0 0;padding:44px 48px;color:#EDEDE8;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.cover h1{margin:0;font:200 clamp(40px,4.6vw,76px)/.92 var(--d);letter-spacing:-.025em}
+.cover h1 i{font-weight:200}
+.cover small{font:500 10px var(--t);letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.cover .top{position:absolute;top:40px;left:48px;right:48px;display:flex;justify-content:space-between;color:#EDEDE8;font:500 10px var(--t);letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+.spine{background:linear-gradient(90deg,#c9c9c1,#efefe9 40%,#d0d0c8);display:grid;place-items:center}
+.spine span{writing-mode:vertical-rl;font:600 8px var(--t);letter-spacing:.4em;color:#6d6d66;text-transform:uppercase}
+.back{background:var(--paper);position:relative;transform-origin:left center;animation:open 1.6s cubic-bezier(.2,.7,.1,1) .2s both;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+@keyframes open{from{transform:rotateY(-100deg);filter:brightness(.4)}}
+.back::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.2px);background-size:3px 3px;pointer-events:none}
+.bh{display:flex;justify-content:space-between;align-items:baseline;padding:34px 44px 0;position:relative}
+.bh h2{margin:0;font:300 34px/1 var(--d);letter-spacing:-.02em}
+.bh h2 i{color:var(--cobalt)}
+.bh .cat{font:500 10px var(--t);letter-spacing:.2em;color:var(--mute);text-align:right}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;padding:26px 44px 0;align-content:start;position:relative}
+.side h3{margin:16px 0 8px;font:600 10px var(--t);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
+.side h3 b{font:italic 300 22px var(--d);letter-spacing:0;color:var(--ink);text-transform:none}
+.tr{all:unset;display:grid;grid-template-columns:26px auto 1fr auto;align-items:baseline;gap:8px;width:100%;padding:5px 0;cursor:pointer;transition:opacity .35s,color .35s}
+.tr .n{font:500 10px var(--t);color:var(--mute);font-variant-numeric:tabular-nums}
+.tr .nm{font:400 19px/1.2 var(--d);letter-spacing:-.01em}
+.tr .nm sup{font:600 9px var(--t);color:var(--cobalt);margin-left:3px}
+.tr .ld{border-bottom:1px dotted #9a9a90;transform:translateY(-4px)}
+.tr .y{font:500 11px var(--t);font-variant-numeric:tabular-nums;color:var(--mute)}
+.tr:hover .nm,.tr.on .nm{color:var(--cobalt)}
+.dim .tr:not(.on){opacity:.28}
+.tr:focus-visible{outline:1px solid var(--cobalt);outline-offset:2px}
+.inner{position:relative;margin:0 22px 22px;background:#F3F3EE;border-top:1px solid var(--rule);padding:22px 24px 20px;box-shadow:0 -18px 30px -24px rgba(0,0,0,.35);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.inner .k{font:600 10px var(--t);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:12px}
+.note p{margin:0;font:italic 300 16px/1.4 var(--d)}
+.note .m{margin-top:8px;font:500 10px var(--t);letter-spacing:.06em;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tier{border:1px solid var(--ink);padding:0 4px;color:var(--ink);font-weight:600}
+.note a{color:var(--cobalt);text-decoration:none;border-bottom:1px solid currentColor}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:0 44px 26px;font:500 9px var(--t);letter-spacing:.2em;color:var(--mute);text-transform:uppercase;position:relative}
+.bar{display:flex;gap:1px;height:22px;align-items:stretch}.bar i{background:var(--ink)}
+@media (max-width:900px){body{overflow:auto;display:block;perspective:none}.gate{grid-template-columns:1fr;height:auto;width:100%}.cover{height:70vh}.spine{display:none}.sides{grid-template-columns:1fr}.back{animation:none}}
+@media (prefers-reduced-motion:reduce){.back{animation:none}*{transition:none!important}}
+</style></head><body>
+<div class="gate">
+  <section class="cover"><canvas id="cv"></canvas>
+    <div class="top"><span>Rootnote</span><span>Lineage series · No. 001</span></div>
+    <div class="cv"><div><small>The ancestry of</small><h1>Cigarettes<br><i>After Sex</i></h1></div><small>14 ancestors<br>20 sources</small></div></section>
+  <div class="spine"><span>Rootnote · RN-001 · Cigarettes After Sex · Lineage</span></div>
+  <section class="back" id="back">
+    <div class="bh"><h2>Lineage, <i>in order of descent</i></h2><div class="cat">RN-001<br>Stereo · sourced</div></div>
+    <div class="sides" id="sides"></div>
+    <div class="inner" id="inner"></div>
+    <div class="foot"><span>Concept · illustrative edges, not verified</span><div class="bar" id="bar"></div><span>Side A / B / C</span></div>
+  </section>
+</div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE;
+/* cover: a grainy monochrome haze generated from the artist id */
+(function cover(){const c=document.getElementById('cv'),r=c.getBoundingClientRect(),W=c.width=r.width*1.5|0,H=c.height=r.height*1.5|0,x=c.getContext('2d'),R=D.rng('cas');
+  x.fillStyle='#070707';x.fillRect(0,0,W,H);
+  for(let i=0;i<5;i++){const gx=W*(.3+R()*.4),gy=H*(.25+R()*.35),gr=W*(.15+R()*.35),g=x.createRadialGradient(gx,gy,0,gx,gy,gr);g.addColorStop(0,`rgba(235,235,228,${.35+R()*.3})`);g.addColorStop(1,'rgba(235,235,228,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  x.globalCompositeOperation='multiply';const v=x.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,H*.9);v.addColorStop(0,'#fff');v.addColorStop(1,'#222');x.fillStyle=v;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+  const im=x.getImageData(0,0,W,H),d=im.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*70;d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,(d[i]*.3+d[i+1]*.6+d[i+2]*.1)+n))}x.putImageData(im,0,0)})();
+let k=0;const noteNo={};D.edges.forEach(e=>noteNo[e.from+'>'+e.to]=++k);
+const side=['','A','B','C'];
+document.getElementById('sides').innerHTML=D.byGen.slice(1).map((ids,i)=>`<div class="side"${i===2?' style="grid-column:1/-1"':''}><h3>Side ${side[i+1]} <b>${D.genName(i+1)}</b></h3><div style="${i===2?'display:grid;grid-template-columns:1fr 1fr;gap:0 40px':''}">${ids.map((id,j)=>`<button class="tr" data-id="${id}"><span class="n">${side[i+1]}${j+1}</span><span class="nm">${D.nodes[id].name}<sup>${D.down(id).map(e=>noteNo[e.from+'>'+e.to]).join(',')}</sup></span><span class="ld"></span><span class="y">${D.nodes[id].from}</span></button>`).join('')}</div></div>`).join('');
+const bar=document.getElementById('bar'),BR=D.rng('bar');bar.innerHTML=Array.from({length:46},()=>`<i style="width:${1+(BR()*3|0)}px"></i>`).join('');
+const back=document.getElementById('back');
+function pick(id,hold){const on=D.path(id);back.classList.add('dim');document.querySelectorAll('.tr').forEach(t=>t.classList.toggle('on',on.has(t.dataset.id)));
+  const n=D.nodes[id],es=D.down(id);
+  document.getElementById('inner').innerHTML=`<div class="k"><span>Liner notes · ${n.name} → ${es.map(e=>D.nodes[e.to].name).join(', ')}</span><span>${n.record}, ${n.ry}</span></div><div class="notes">${es.flatMap(e=>e.src.map(s=>`<div class="note"><p>“${s.excerpt}”</p><div class="m"><span class="tier">${s.tier}</span><span>${noteNo[e.from+'>'+e.to]}. ${s.type}, ${s.outlet}, ${s.year}</span><a href="#">Open source</a></div></div>`)).slice(0,3).join('')}</div>`}
+document.getElementById('sides').addEventListener('mouseover',e=>{const t=e.target.closest('.tr');if(t)pick(t.dataset.id)});
+document.getElementById('sides').addEventListener('focusin',e=>{const t=e.target.closest('.tr');if(t)pick(t.dataset.id)});
+pick('rhp');
+</script></body></html>

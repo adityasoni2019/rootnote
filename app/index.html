@@ -1,0 +1,32 @@
+<title>Rootnote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<div class="app">
+  <header class="bar">
+    <div class="mark"><b>Root<i>note</i></b><span id="stats"></span></div>
+    <div class="dir" role="group" aria-label="Link direction">
+      <button data-mode="by" aria-pressed="true" title="Show who influenced the selected artist (D)">← Influenced by</button>
+      <button data-mode="on" aria-pressed="false" title="Show who the selected artist influenced (D)">Influenced →</button>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Search any artist" autocomplete="off" aria-label="Search artists"><kbd>⌘K</kbd><div class="results" id="res" role="listbox" hidden></div></div>
+    <button class="ic" id="reset" title="Back to the 20 seeds" aria-label="Back to the 20 seeds">↺</button>
+    <button class="ic" id="theme" title="Switch theme" aria-label="Switch theme">◐</button>
+  </header>
+  <div class="main">
+    <div class="stage" id="stage"><svg id="svg" aria-label="Influence graph"></svg>
+      <div class="hint" id="hint">Click any artist to reveal <b>who influenced them</b></div>
+      <div class="tip" id="tip"></div>
+      <div class="edgecard" id="edge" role="dialog" aria-label="Influence evidence" hidden></div>
+      <div class="ctrls"><div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="ftog" aria-expanded="false" aria-controls="forces" title="Tune spacing and density">Forces</button></div>
+        <div class="legend"><span><i class="lseed"></i>seed</span><span><i class="lnode"></i>artist, sized by links</span><span><i class="lmore"></i>more to reveal</span></div></div>
+      <div class="forces" id="forces" role="group" aria-label="Graph forces" hidden></div>
+      <div class="vis" id="vis"></div>
+    </div>
+    <aside class="insp closed" id="insp" aria-label="Artist details"></aside>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>

@@ -1,0 +1,51 @@
+# Sourcing policy
+
+**The rule:** a relationship appears on Rootnote only if a reader can click through to a real page, podcast, or video and find the claim there. AI recall is not a source, and neither are vibes or the "fans also like" lists on streaming sites.
+
+## Evidence tiers
+| Tier | What it is | Examples |
+|---|---|---|
+| **A: In their own words** | The artist, or a band member, names the influence. | Interviews (print or web), podcasts and radio with a timestamp, video interviews, the artist's own social posts, liner notes, autobiographies |
+| **B: Reputable attribution** | An established outlet or critic states the influence as fact or analysis. | Pitchfork, The Guardian, Rolling Stone, NME, The Quietus, Stereogum, NPR, The Wire, AllMusic bios and reviews, label press bios |
+| **C: Reference that cites** | An encyclopedic entry whose influence claim carries a citation. | Wikipedia (only when the specific sentence carries a reference). **Follow the citation and log the underlying source instead whenever it can be opened.** |
+
+**Not accepted:** streaming "similar artists" lists, Last.fm tags, user-generated forums or Reddit (unless they link to a primary source, which we then cite), AI-generated summary sites, lyric annotation sites (unless they're quoting a verifiable interview), or anything we couldn't actually open.
+
+## Claim must be explicit
+- Accepted: "We were listening to a lot of Mazzy Star when we made the first EP." The artist names an influence.
+- Accepted: "Gonzalez has cited Françoise Hardy as an influence." Reputable press attribution.
+- Not enough: "fans of Mazzy Star will love this" or "recalls Mazzy Star." That's a comparison, not an influence. A critic's comparison isn't inheritance, so it's rejected.
+- Not enough: a cover version alone. Log it as a lead in `frontier.json` and look for an explicit statement.
+
+## Research protocol
+1. Search with varied phrasings: `"<artist>" influences interview`, `"<artist>" inspired by`, `"<member name>" grew up listening`, `"<artist>" podcast`, `"<artist>" favorite albums`, and outlet-specific searches.
+2. **Open every URL before citing it.** Copy the excerpt **verbatim** from the page. If the page won't load, it isn't cited.
+3. Record `publishedOn`, the outlet, and the author. Request or record a Wayback Machine snapshot (`archiveUrl`).
+4. For podcasts and videos, record the timestamp and a transcript excerpt.
+5. If unsure whether a claim is an influence or just a comparison, leave it out and log it in `frontier.json` as `unverified` with a note.
+6. Prefer two independent sources for each Tier B/C edge. One Tier A source is enough.
+7. Note dead ends in `artists.research.notes` so the next session doesn't search them again.
+
+## What the UI promises the user
+- Every edge shows a tier badge, the number of sources, and an evidence drawer with the outlet, date, excerpt, and a link (plus the archive link).
+- Nothing unverified is ever rendered.
+- A visible "Report a bad source" affordance (Phase 3).
+
+## The v1 pipeline: Wikipedia sentences with citations (automated, Tier C)
+`scripts/crawl.mjs` and `scripts/extract.mjs` build the bulk of the graph from Wikipedia **source text** (wikitext via the API, cached in `data/cache/`, which is not committed):
+1. For each artist page, split the prose into sentences and keep those that explicitly state influence. Examples: "influenced by", "influences include", "cited X as an influence", "favourite band", "grew up listening to", and the reverse forms "has influenced", "cited as an influence by".
+2. **The sentence must carry a `<ref>`.** We use its own citation, or else the citation that closes its paragraph, which is flagged `citeAttached: "paragraph"`. Sentences without a citation are dropped.
+3. The direction comes from the trigger phrase and the link's position. The rule flips when the subject's name sits between the trigger and the link ("music indebted to Deftones, including Glare" means Deftones influenced Glare).
+4. Linked pages count as artists only if they carry a musical-artist infobox or a music short description. Genres, albums, songs, films, scenes and labels are rejected.
+5. Rejected outright: comparisons ("compared to", "reminiscent of"), negations ("more influenced by X **than** Y"), work-level inspiration ("the film was inspired by…") and event inspiration ("inspired by the death of…").
+6. Each edge stores the **verbatim sentence**, the Wikipedia URL with its section anchor, and the **underlying cited source** (outlet, title, date, URL, archive URL). The UI shows all of it.
+
+**Measured precision:** a hand audit of 45 random claims on 2026-11-19 found 3 errors. All three error classes are now fixed in the rules. Re-audit after every rule change, and record the bad edges in `data/curation.json` (`rejectEdges: ["From Title→To Title"]`, `rejectArtists: [...]`). `build.mjs` applies them.
+
+**Upgrade path to Tier A/B:** open the cited URL, copy the artist's own words (A) or the outlet's statement (B) verbatim, and add a `sources.json` record of that type. The edge's tier then becomes the best tier among its sources.
+
+## Open-web sources (2026-11-20)
+- **YouTube transcripts:** accepted when the video is about the artist (their name is in the title or channel) and the statement uses strong wording ("influenced by", "inspired by", "my biggest influence", "grew up listening to", "big fan of") followed closely by the artist name. Interviewer speech ("your ...") is excluded. The tier is A, with a link to the exact timestamp.
+- **Articles and interviews found by search:** the same directional rules as verify.mjs. Single-word names that are dictionary words (including plurals and -ed forms) never match on their own. Names must keep their capitalisation in article text.
+- **Hand research** goes in `data/manual.json`, with the excerpt copied verbatim from an opened page. An editorial statement ("you can hear Dylan's influence") is B. A quotation of the artist is A. Relationships that aren't influence statements (for example "it introduced him to alternative music, rather than influencing his sound") are **not** recorded.
+- Excluded: user-generated sites (Reddit, Last.fm, RateYourMusic), shops, ticketing, lyrics sites, and streaming "similar artists" lists.

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 Observatory · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,500;1,200;1,300&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* A planisphere. The focus artist is the pole star, rings of declination are generations, and a star's magnitude is its evidence. Tracing a lineage draws the constellation in gold. */
+:root{--n0:#060A16;--n1:#0B1226;--grid:rgba(160,180,230,.16);--grid2:rgba(160,180,230,.32);--star:#F1ECDF;--fa:#8390B0;--gold:#E8C47E;--plate:rgba(10,15,32,.82);
+  --s:"Spectral",Georgia,serif;--m:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--n0);color:var(--star);font:13px/1.5 var(--s);overflow:hidden}
+canvas,svg{position:fixed;inset:0;width:100%;height:100%}
+.gr{fill:none;stroke:var(--grid);stroke-width:1}
+.gr2{fill:none;stroke:var(--grid2);stroke-width:1}
+.tk{stroke:var(--grid2)}
+.gt{fill:var(--fa);font:9.5px var(--m);letter-spacing:.14em}
+.ln{stroke:rgba(200,210,240,.22);stroke-width:.9;transition:stroke .6s,stroke-width .6s}
+.ln.on{stroke:var(--gold);stroke-width:1.4;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:draw 1.4s cubic-bezier(.3,.6,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.st{cursor:pointer}
+.st text{fill:var(--star);font:italic 300 15px var(--s);opacity:.8;transition:opacity .5s,fill .5s}
+.st .no{font:9px var(--m);font-style:normal;fill:var(--fa);letter-spacing:.1em}
+.st.on text{fill:var(--gold);opacity:1}.st.on .no{fill:var(--gold)}
+.st.off{opacity:.35}
+.st .core{fill:var(--star)}.st.on .core{fill:#FFF5DC}
+.st:focus-visible{outline:none}.st:focus-visible .core{stroke:var(--gold);stroke-width:2}
+.plate{position:fixed;left:40px;top:36px;pointer-events:none}
+.plate small{font:10px var(--m);letter-spacing:.3em;color:var(--fa)}
+.plate h1{margin:10px 0 0;font:200 54px/1 var(--s);letter-spacing:-.015em}
+.plate h1 i{color:var(--gold);font-weight:200}
+.plate p{margin:10px 0 0;font:italic 300 15px var(--s);color:var(--fa);max-width:34ch}
+.cat{position:fixed;right:32px;top:32px;width:360px;background:var(--plate);border:1px solid var(--grid2);backdrop-filter:blur(8px);padding:22px 24px 18px}
+.cat::before{content:"";position:absolute;inset:5px;border:1px solid var(--grid);pointer-events:none}
+.cat .no{font:10px var(--m);letter-spacing:.24em;color:var(--gold)}
+.cat h2{font:300 28px/1.05 var(--s);margin:8px 0 14px}
+.fc{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;border-block:1px solid var(--grid);padding:12px 0;margin-bottom:12px}
+.fc svg{position:static;width:92px;height:92px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font:10.5px var(--m);color:var(--fa)}
+dd{margin:0;color:var(--star)}
+.e{padding:10px 0;border-bottom:1px solid var(--grid)}
+.e p{margin:0;font:italic 300 15px/1.45 var(--s)}
+.e span{display:flex;justify-content:space-between;font:9.5px var(--m);color:var(--fa);margin-top:6px;letter-spacing:.06em}
+.e a{color:var(--gold)}
+.leg{position:fixed;left:40px;bottom:30px;display:flex;gap:28px;align-items:center;font:9.5px var(--m);letter-spacing:.14em;color:var(--fa)}
+.leg .mg{display:flex;gap:10px;align-items:center}.leg .mg i{background:var(--star);border-radius:50%;display:block}
+@media (max-width:900px){body{overflow:auto}.cat{position:fixed;top:auto;bottom:16px;right:16px;left:16px;width:auto;max-height:45vh;overflow:auto}.plate h1{font-size:34px}.leg{display:none}}
+@media (prefers-reduced-motion:reduce){.ln.on{animation:none;stroke-dashoffset:0}}
+</style></head><body>
+<canvas id="cv"></canvas><svg id="sky"></svg>
+<div class="plate"><small>ROOTNOTE · ATLAS OF INFLUENCE · PLATE XII</small><h1>The <i>Cigarettes<br>After Sex</i> constellation</h1><p>Fourteen ancestors across three rings of declination. Select a star to draw its lineage.</p></div>
+<aside class="cat" id="cat"></aside>
+<div class="leg"><div class="mg">MAGNITUDE <i style="width:3px;height:3px"></i><i style="width:5px;height:5px"></i><i style="width:8px;height:8px"></i> = SOURCES</div><span>RINGS = GENERATIONS</span><span>CONCEPT · ILLUSTRATIVE EDGES</span></div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,sky=document.getElementById('sky'),cv=document.getElementById('cv'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,p=sky)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+let stars=[],W,H,ctx,C,RM,P,sel='rhp';
+function bg(){const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx=cv.getContext('2d');ctx.scale(dpr,dpr);const R=D.rng('sky');
+  stars=Array.from({length:1400},()=>({x:R()*W,y:R()*H,r:R()**3*1.3+.2,a:.2+R()*.7,p:R()*6}));
+  // milky band
+  const band=[];for(let i=0;i<90;i++){const u=R();band.push({x:u*W,y:H*(.85-u*.7)+(R()-.5)*H*.18,r:40+R()*140})}stars.band=band}
+function frame(t){ctx.clearRect(0,0,W,H);const g=ctx.createRadialGradient(C.x,C.y,0,C.x,C.y,Math.max(W,H));g.addColorStop(0,'#0E1730');g.addColorStop(1,'#04070F');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(const b of stars.band){const q=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);q.addColorStop(0,'rgba(140,160,220,.045)');q.addColorStop(1,'rgba(140,160,220,0)');ctx.fillStyle=q;ctx.fillRect(b.x-b.r,b.y-b.r,b.r*2,b.r*2)}
+  for(const s of stars){ctx.globalAlpha=s.a*(.65+.35*Math.sin(t/900+s.p));ctx.fillStyle='#E8ECF8';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,7);ctx.fill()}ctx.globalAlpha=1;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame)}
+function draw(){W=innerWidth;H=innerHeight;sky.setAttribute('viewBox',`0 0 ${W} ${H}`);sky.innerHTML='';C={x:W*.47,y:H*.55};RM=Math.min(H*.45,W*.3);bg();
+  const defs=el('defs',{});defs.innerHTML=`<radialGradient id="glow"><stop offset="0" stop-color="#FFF6E0" stop-opacity=".9"/><stop offset=".25" stop-color="#E8D8B0" stop-opacity=".25"/><stop offset="1" stop-color="#E8D8B0" stop-opacity="0"/></radialGradient>`;
+  const rg=g=>RM*(g/3.15);
+  for(let g=1;g<=3;g++){el('circle',{cx:C.x,cy:C.y,r:rg(g),class:'gr'});el('text',{x:C.x+6,y:C.y-rg(g)-6,class:'gt'}).textContent=`DEC ${D.roman(g)} · ${D.genName(g).toUpperCase()}`}
+  el('circle',{cx:C.x,cy:C.y,r:RM*1.02,class:'gr2'});el('circle',{cx:C.x,cy:C.y,r:RM*1.07,class:'gr2'});
+  for(let a=0;a<360;a+=2){const t=a*Math.PI/180,l=a%30?6:14;el('line',{x1:C.x+Math.cos(t)*RM*1.02,y1:C.y+Math.sin(t)*RM*1.02,x2:C.x+Math.cos(t)*(RM*1.02+l),y2:C.y+Math.sin(t)*(RM*1.02+l),class:'tk'})}
+  for(let h=0;h<24;h+=2){const t=(h*15-90)*Math.PI/180;el('line',{x1:C.x,y1:C.y,x2:C.x+Math.cos(t)*RM,y2:C.y+Math.sin(t)*RM,class:'gr','stroke-dasharray':'1 5'});const tx=el('text',{x:C.x+Math.cos(t)*(RM*1.13),y:C.y+Math.sin(t)*(RM*1.13)+3,class:'gt','text-anchor':'middle'});tx.textContent=h+'ʰ'}
+  P={[D.seed]:{x:C.x,y:C.y}};const R=D.rng('pos');
+  D.byGen.forEach((ids,g)=>{if(!g)return;ids.forEach((id,i)=>{const t=((i+.5)/ids.length*360+g*37+(R()-.5)*14-90)*Math.PI/180,r=rg(g)+(R()-.5)*RM*.1;P[id]={x:C.x+Math.cos(t)*r,y:C.y+Math.sin(t)*r}})});
+  D.edges.forEach(e=>{const a=P[e.from],b=P[e.to];if(!a||!b)return;const l=el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'ln'});l.dataset.f=e.from;l.dataset.t=e.to;l.style.setProperty('--L',Math.hypot(a.x-b.x,a.y-b.y))});
+  const ids=Object.keys(D.nodes);
+  for(const id in P){const m=id===D.seed?5:D.srcCount(id),g=el('g',{class:'st',transform:`translate(${P[id].x},${P[id].y})`,tabindex:0});g.dataset.id=id;
+    el('circle',{r:10+m*7,fill:'url(#glow)'},g);if(m>=3){el('path',{d:`M${-(8+m*4)},0H${8+m*4}M0,${-(8+m*4)}V${8+m*4}`,stroke:'rgba(255,246,224,.5)','stroke-width':.7},g)}
+    el('circle',{r:1.6+m*.75,class:'core'},g);
+    const left=P[id].x<C.x-20&&id!==D.seed;const t=el('text',{x:left?-(10+m*2):10+m*2,y:4,'text-anchor':left?'end':'start'},g);t.textContent=D.nodes[id].name;if(id===D.seed){t.setAttribute('style','font-size:19px;font-weight:300;opacity:1')}
+    el('text',{x:left?-(10+m*2):10+m*2,y:18,'text-anchor':left?'end':'start',class:'no'},g).textContent=`RN ${String(ids.indexOf(id)+1).padStart(4,'0')}`;
+    g.addEventListener('click',()=>pick(id));g.addEventListener('focus',()=>pick(id))}
+  pick(sel);requestAnimationFrame(frame)}
+function pick(id){sel=id;const on=D.path(id);if(id===D.seed)D.byGen[1].forEach(x=>on.add(x));
+  sky.querySelectorAll('.ln').forEach(l=>{const v=on.has(l.dataset.f)&&on.has(l.dataset.t);l.classList.remove('on');if(v){void l.getBBox();l.classList.add('on')}});
+  sky.querySelectorAll('.st').forEach(s=>{s.classList.toggle('on',on.has(s.dataset.id));s.classList.toggle('off',!on.has(s.dataset.id))});
+  const n=D.nodes[id],es=id===D.seed?D.parents(id):D.down(id),k=Object.keys(D.nodes).indexOf(id)+1,R=D.rng(id+'fc');
+  const fc=`<svg viewBox="-50 -50 100 100"><circle r="48" fill="none" stroke="rgba(160,180,230,.3)"/><path d="M-48 0H48M0-48V48" stroke="rgba(160,180,230,.18)"/>${Array.from({length:22},()=>`<circle cx="${(R()-.5)*90}" cy="${(R()-.5)*90}" r="${R()*1.4+.3}" fill="#E8ECF8" opacity="${.3+R()*.6}"/>`).join('')}<circle r="4" fill="#FFF5DC"/><circle r="10" fill="none" stroke="#E8C47E"/></svg>`;
+  document.getElementById('cat').innerHTML=`<div class="no">RN ${String(k).padStart(4,'0')} · ${id===D.seed?'POLE STAR':'DEC '+D.roman(D.gen[id])}</div><h2>${n.name}</h2><div class="fc">${fc}<dl><dt>Class</dt><dd>${n.kind}</dd><dt>First light</dt><dd>${n.from}</dd><dt>Origin</dt><dd>${n.origin}</dd><dt>Magnitude</dt><dd>${id===D.seed?'—':D.srcCount(id)+' sources'}</dd><dt>Brightest</dt><dd>${n.record}</dd></dl></div>${es.slice(0,3).map(e=>`<div class="e"><p>${e.src[0].excerpt}</p><span><b>${D.nodes[e.from].name} → ${D.nodes[e.to].name}</b><span>${e.src[0].type} · ${e.src[0].year} · T${e.src[0].tier} · <a href="#">source</a></span></span></div>`).join('')}`}
+draw();addEventListener('resize',draw);
+</script></body></html>

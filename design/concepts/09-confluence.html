@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 Confluence · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* A watershed. Influence flows downstream from its oldest sources into one river, the focus artist. A stream's width is its evidence. Hover a stream and the water moves; everything else stays still. */
+:root{--mist:#EEF1EF;--ink:#18211F;--mu:#6A7672;--g3:#8FA7C4;--g2:#9DB79A;--g1:#DDA58F;--river:#2E4F5E;--card:rgba(250,251,250,.86);
+  --d:"Gloock",Georgia,serif;--s:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:14px/1.5 var(--s);overflow:hidden}
+svg#s{position:fixed;inset:0;width:100%;height:100%}
+.ct{fill:none;stroke:rgba(46,79,94,.075);stroke-width:1}
+.rib{transition:opacity .5s;cursor:pointer}
+.dim .rib:not(.on){opacity:.16}
+.rib:focus-visible{outline:none;stroke:var(--ink);stroke-width:1}
+.bar{fill:var(--ink)}
+.lab{font:500 13.5px var(--s);fill:var(--ink)}
+.lab2{font:400 11px var(--s);fill:var(--mu)}
+.colt{font:600 10px var(--s);letter-spacing:.2em;fill:var(--mu)}
+.big{font:400 34px var(--d);fill:var(--river)}
+.pt{fill:#fff;opacity:.9}
+.hd{position:fixed;left:44px;top:34px;right:44px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.hd small{font:600 11px var(--s);letter-spacing:.2em;color:var(--mu)}
+.hd h1{margin:12px 0 0;font:400 58px/1 var(--d);letter-spacing:-.02em;max-width:26ch}
+.hd h1 em{font-style:normal;color:var(--river)}
+.hd .r{text-align:right;font-size:12px;color:var(--mu)}
+.leg{display:flex;gap:16px;justify-content:flex-end;margin-top:10px}.leg i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.card{position:fixed;left:44px;right:44px;bottom:30px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px;background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(24,33,31,.08);border-radius:16px;padding:22px 24px;box-shadow:0 30px 60px -30px rgba(24,33,31,.35)}
+.card .k{font:600 10.5px var(--s);letter-spacing:.18em;color:var(--mu);text-transform:uppercase}
+.card h2{margin:6px 0 2px;font:400 30px/1.05 var(--d)}
+.card .m{color:var(--mu);font-size:13px}
+.q{padding-left:24px;border-left:1px solid rgba(24,33,31,.12)}
+.q p{margin:0;font:400 18px/1.35 var(--d)}
+.q .f{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--mu)}
+.q a{color:var(--river);font-weight:600;text-decoration:none}
+.w{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}.w i{width:14px;height:5px;border-radius:3px;background:var(--river)}
+@media (max-width:900px){body{overflow:auto}.card{position:static;width:auto;margin:60vh 16px 16px}.hd h1{font-size:36px}}
+</style></head><body>
+<svg id="s"></svg>
+<div class="hd"><div><small>ROOTNOTE · WATERSHED</small><h1>Everything that flows into <em>Cigarettes After Sex</em></h1></div><div class="r">Stream width = sources · concept, illustrative edges<div class="leg"><span><i style="background:var(--g3)"></i>Gen III</span><span><i style="background:var(--g2)"></i>Gen II</span><span><i style="background:var(--g1)"></i>Gen I</span></div></div></div>
+<aside class="card" id="card"></aside>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,s=document.getElementById('s'),NS='http://www.w3.org/2000/svg',el=(t,a,p=s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const COL=['#2E4F5E','#DDA58F','#9DB79A','#8FA7C4'];let sel='vu';
+function draw(){const W=innerWidth,H=innerHeight;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML='';const R=D.rng('topo');
+  for(let i=0;i<44;i++){const y0=H*(i/44)*1.3-H*.15;let d=`M-20,${y0}`;const a=20+R()*40,f=R()*6;for(let x=0;x<=W+40;x+=30)d+=` L${x},${(y0+Math.sin(x/260+f)*a+Math.sin(x/90+f*2)*a*.25+ (x/W)*(H*.55-y0)*.45).toFixed(1)}`;el('path',{d,class:'ct'})}
+  const defs=el('defs',{});
+  const G=D.byGen.length-1,top=250,bot=H-250,U=Math.max(10,(bot-top)/26),gap=16,x=g=>250+(G-g)*(W-250-430)/G;
+  const es=D.edges.filter(e=>D.gen[e.from]===D.gen[e.to]+1),w=e=>e.src.length*U,out={},inn={};es.forEach(e=>{(out[e.from]||=[]).push(e);(inn[e.to]||=[]).push(e)});
+  const h=id=>Math.max((out[id]||[]).reduce((a,e)=>a+w(e),0),(inn[id]||[]).reduce((a,e)=>a+w(e),0),U);
+  const P={};D.byGen.forEach((ids,g)=>{const tot=ids.reduce((a,id)=>a+h(id),0)+gap*(ids.length-1);let y=top+(bot-top-tot)/2;
+    el('text',{x:x(g)+(g?0:0),y:top-24,class:'colt','text-anchor':g?'end':'start'}).textContent=g?D.genName(g).toUpperCase():'THE RIVER';
+    ids.forEach(id=>{P[id]={y,h:h(id),o:y,i:y};y+=h(id)+gap})});
+  const RG=el('g',{});
+  es.forEach((e,k)=>{const a=P[e.from],b=P[e.to],x0=x(D.gen[e.from])+6,x1=x(D.gen[e.to]),ww=w(e),y0=a.o,y1=b.i;a.o+=ww;b.i+=ww;const m=(x0+x1)/2;
+    const gid='g'+k;defs.insertAdjacentHTML('beforeend',`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x0}" x2="${x1}"><stop offset="0" stop-color="${COL[D.gen[e.from]]}" stop-opacity=".85"/><stop offset="1" stop-color="${COL[D.gen[e.to]]}" stop-opacity=".85"/></linearGradient>`);
+    const p=el('path',{d:`M${x0},${y0} C${m},${y0} ${m},${y1} ${x1},${y1} L${x1},${y1+ww} C${m},${y1+ww} ${m},${y0+ww} ${x0},${y0+ww}Z`,fill:`url(#${gid})`,class:'rib',tabindex:0},RG);
+    p.dataset.f=e.from;p.dataset.t=e.to;p.dataset.c=`M${x0},${y0+ww/2} C${m},${y0+ww/2} ${m},${y1+ww/2} ${x1},${y1+ww/2}`;p.dataset.w=ww;
+    p.addEventListener('mouseenter',()=>pick(e.from));p.addEventListener('focus',()=>pick(e.from))});
+  // the river mouth
+  const f=P[D.seed],rx=x(0);el('path',{d:`M${rx},${f.y} C${rx+120},${f.y} ${rx+140},${f.y+f.h/2-14} ${W+10},${f.y+f.h/2-14} L${W+10},${f.y+f.h/2+14} C${rx+140},${f.y+f.h/2+14} ${rx+120},${f.y+f.h} ${rx},${f.y+f.h}Z`,fill:'#2E4F5E',opacity:.9});
+  for(const id in P){const xx=x(D.gen[id]),g=el('g',{});el('rect',{x:xx,y:P[id].y,width:6,height:P[id].h,rx:3,class:'bar'},g);
+    if(id===D.seed){el('text',{x:xx+28,y:f.y-18,class:'big'},g).textContent='Cigarettes After Sex';continue}
+    el('text',{x:xx-12,y:P[id].y+P[id].h/2,class:'lab','text-anchor':'end'},g).textContent=D.nodes[id].name;
+    el('text',{x:xx-12,y:P[id].y+P[id].h/2+15,class:'lab2','text-anchor':'end'},g).textContent=`${D.nodes[id].from} · ${D.srcCount(id)} src`}
+  s.particles=el('g',{});pick(sel)}
+function pick(id){sel=id;const on=D.path(id);s.classList.add('dim');const pg=s.particles;pg.innerHTML='';
+  s.querySelectorAll('.rib').forEach((r,i)=>{const v=on.has(r.dataset.f)&&on.has(r.dataset.t);r.classList.toggle('on',v);
+    if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const pid='c'+i;pg.insertAdjacentHTML('beforeend',`<path id="${pid}" d="${r.dataset.c}" fill="none"/>`+[0,1,2,3].map(k=>`<circle r="${Math.min(3.2,r.dataset.w/6)}" class="pt"><animateMotion dur="3.2s" begin="${-k*.8}s" repeatCount="indefinite"><mpath href="#${pid}"/></animateMotion></circle>`).join(''))}});
+  const n=D.nodes[id],es=D.down(id);
+  document.getElementById('card').innerHTML=`<div><div class="k">${D.genName(D.gen[id])} · flows into ${es.map(e=>D.nodes[e.to].name).join(', ')}</div><h2>${n.name}</h2><div class="m">${n.kind} · ${n.origin} · ${n.from} · <i>${n.record}</i></div></div>${es.flatMap(e=>e.src.map(q=>`<div class="q"><p>“${q.excerpt}”</p><div class="f"><span><span class="w">${'<i></i>'.repeat(e.src.length)}</span>${q.type}, ${q.year} · Tier ${q.tier}</span><a href="#">Read source ↗</a></div></div>`)).slice(0,2).join('')}`}
+draw();addEventListener('resize',draw);
+</script></body></html>

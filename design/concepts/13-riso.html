@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 Riso · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Azeret+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* A two-colour risograph zine spread: fluorescent pink and medium blue, multiply overprint, halftone, misregistration, staples. The family tree is cut and pasted by hand. */
+:root{--table:#2B2C33;--paper:#F2EEE6;--pink:#FF4FA3;--blue:#2B5FD1;--ink:#1D1E40;--d:"Big Shoulders Display",Impact,sans-serif;--m:"Azeret Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#3A3B44,var(--table));color:var(--ink);font:12px/1.45 var(--m);overflow:hidden;display:grid;place-items:center}
+.spread{position:relative;width:min(1380px,97vw);height:min(840px,94vh);display:grid;grid-template-columns:1fr 1fr;box-shadow:0 50px 90px -30px rgba(0,0,0,.75);animation:drop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{transform:translateY(30px) rotate(-1deg);opacity:0}}
+.pg{position:relative;background:var(--paper);overflow:hidden}
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pg.l{box-shadow:inset -40px 0 50px -40px rgba(0,0,0,.35)}.pg.r{box-shadow:inset 40px 0 50px -40px rgba(0,0,0,.35)}
+.staple{position:absolute;left:50%;width:4px;height:44px;margin-left:-2px;background:linear-gradient(90deg,#9a9a9a,#eee,#888);border-radius:2px;z-index:5;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pg canvas{position:absolute;inset:0;width:100%;height:100%}
+.ttl{position:absolute;left:36px;right:36px;bottom:40px;z-index:2}
+.ttl h1{margin:0;font:900 150px/.78 var(--d);text-transform:uppercase;letter-spacing:-.01em;position:relative}
+.ttl h1 span{display:block;mix-blend-mode:multiply}
+.ttl .a{color:var(--pink)}.ttl .b{position:absolute;inset:0;color:var(--blue);transform:translate(7px,5px);mix-blend-mode:multiply;animation:reg 5s ease-in-out infinite alternate}
+@keyframes reg{to{transform:translate(4px,8px)}}
+.mast{position:absolute;left:36px;right:36px;top:28px;display:flex;justify-content:space-between;font:700 11px var(--m);letter-spacing:.1em;text-transform:uppercase;z-index:2}
+.mast b{background:var(--ink);color:var(--paper);padding:2px 8px}
+.stk{position:absolute;right:34px;top:150px;width:150px;height:150px;border-radius:50%;background:var(--pink);mix-blend-mode:multiply;display:grid;place-items:center;text-align:center;font:800 26px/.9 var(--d);text-transform:uppercase;transform:rotate(12deg);z-index:2;color:var(--ink)}
+.stk small{display:block;font:600 10px var(--m);margin-top:6px}
+.pn{position:absolute;bottom:14px;font:700 10px var(--m);z-index:2}.l .pn{left:20px}.r .pn{right:20px}
+.tree{position:absolute;inset:0}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.mk{fill:none;stroke:var(--pink);stroke-width:7;stroke-linecap:round;mix-blend-mode:multiply;opacity:.85;filter:url(#rough);transition:stroke .3s,opacity .3s}
+.mk.on{stroke:var(--blue);opacity:1}
+.cut{all:unset;position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:var(--paper);border:2px solid var(--ink);padding:7px 11px 5px;cursor:pointer;box-shadow:5px 5px 0 var(--blue);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;white-space:nowrap;z-index:2}
+.cut b{display:block;font:800 21px/.9 var(--d);text-transform:uppercase}
+.cut small{font:600 9.5px var(--m)}
+.cut:hover,.cut.on{transform:translate(-50%,-50%) rotate(0) scale(1.06);box-shadow:5px 5px 0 var(--pink)}
+.cut.on{background:#FFF7A8}
+.cut:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.cut.focus{background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--pink)}.cut.focus b{font-size:34px}
+.gl{position:absolute;left:24px;font:900 64px/.8 var(--d);color:var(--blue);mix-blend-mode:multiply;opacity:.9;z-index:1}
+.gl small{display:block;font:700 10px var(--m);color:var(--ink);letter-spacing:.1em}
+.torn{position:absolute;left:40px;top:86px;width:340px;background:#FFF;padding:18px 18px 16px;z-index:3;transform:rotate(-2deg);clip-path:polygon(0 3%,8% 0,20% 2%,33% 0,47% 3%,60% 0,74% 2%,88% 0,100% 3%,100% 97%,90% 100%,76% 98%,62% 100%,48% 97%,34% 100%,20% 98%,8% 100%,0 97%);filter:drop-shadow(4px 6px 0 rgba(43,95,209,.5))}
+.torn h3{margin:0 0 6px;font:900 30px/.9 var(--d);text-transform:uppercase;color:var(--pink)}
+.torn p{margin:0 0 8px;font:600 12px/1.45 var(--m)}
+.torn .m{font:700 10px var(--m);display:flex;justify-content:space-between}
+.torn a{color:var(--blue)}
+@media (max-width:1000px){body{overflow:auto;display:block}.spread{grid-template-columns:1fr;height:auto;width:100%}.pg{height:820px}.staple{display:none}.ttl h1{font-size:96px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></svg>
+<div class="spread">
+  <section class="pg l"><canvas id="ht"></canvas>
+    <div class="mast"><b>Rootnote zine</b><span>No. 01 · who made who?</span></div>
+    <div class="torn" id="torn"></div><div class="stk">Family<br>tree<br>issue<small>14 ancestors inside</small></div>
+    <div class="ttl"><h1><span class="a">Cigarettes<br>After Sex</span><span class="b" aria-hidden="true">Cigarettes<br>After Sex</span></h1></div>
+    <span class="pn">02 · concept, illustrative edges</span></section>
+  <section class="pg r"><div class="tree" id="tree"><svg id="sv"></svg></div><span class="pn">03</span></section>
+  <i class="staple" style="top:22%"></i><i class="staple" style="top:72%"></i>
+</div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE;
+/* halftone cover: two inks, two fields, misregistered */
+(function(){const c=document.getElementById('ht'),r=c.getBoundingClientRect(),W=c.width=r.width*2|0,H=c.height=r.height*2|0,x=c.getContext('2d'),R=D.rng('riso');
+  const blobs=k=>Array.from({length:k},()=>({x:W*(.15+R()*.7),y:H*(.1+R()*.55),r:W*(.12+R()*.3)}));const f=(b,px,py)=>Math.min(1,b.reduce((a,o)=>a+Math.exp(-((px-o.x)**2+(py-o.y)**2)/(o.r*o.r)),0));
+  const layer=(b,col,ang,step,ox,oy)=>{x.save();x.globalCompositeOperation='multiply';x.fillStyle=col;x.translate(W/2+ox,H/2+oy);x.rotate(ang);const L=Math.hypot(W,H);for(let i=-L/2;i<L/2;i+=step)for(let j=-L/2;j<L/2;j+=step){const cs=Math.cos(-ang),sn=Math.sin(-ang),px=i*cs-j*sn+W/2,py=i*sn+j*cs+H/2;if(px<0||py<0||px>W||py>H)continue;const v=f(b,px,py);if(v<.04)continue;x.beginPath();x.arc(i,j,step*.55*Math.sqrt(v),0,7);x.fill()}x.restore()};
+  layer(blobs(4),'#2B5FD1',.26,14,0,0);layer(blobs(3),'#FF4FA3',.78,12,9,6)})();
+const tree=document.getElementById('tree'),sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg';
+function build(){const r=tree.getBoundingClientRect(),W=r.width,H=r.height,ys=[H*.84,H*.6,H*.36,H*.13],R=D.rng('cut');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML='';tree.querySelectorAll('.cut,.gl').forEach(n=>n.remove());
+  const P={};D.byGen.forEach((ids,g)=>{ids.forEach((id,i)=>{P[id]={x:g===0?W*.36:W*(.12+(i+.5)/ids.length*.78)+(R()-.5)*20,y:ys[g]+(i%2?36:-30)*(g?1:0)}});
+    if(g)tree.insertAdjacentHTML('beforeend',`<div class="gl" style="top:${ys[g]-90}px">${D.roman(g)}<small>${D.genName(g).toUpperCase()}</small></div>`)});
+  D.edges.forEach(e=>{const a=P[e.from],b=P[e.to];if(!a||!b)return;const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${a.x},${a.y} C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y}`);p.setAttribute('class','mk');p.dataset.f=e.from;p.dataset.t=e.to;sv.appendChild(p)});
+  for(const id in P)tree.insertAdjacentHTML('beforeend',`<button class="cut${id===D.seed?' focus':''}" data-id="${id}" style="left:${P[id].x}px;top:${P[id].y}px;--r:${((R()-.5)*7).toFixed(1)}deg"><b>${D.nodes[id].name}</b><small>${D.nodes[id].from} / ${D.nodes[id].genre}</small></button>`);
+  pick(sel)}
+let sel='cocteau';
+function pick(id){sel=id;const on=D.path(id);sv.querySelectorAll('.mk').forEach(p=>p.classList.toggle('on',on.has(p.dataset.f)&&on.has(p.dataset.t)));tree.querySelectorAll('.cut').forEach(c=>c.classList.toggle('on',c.dataset.id===id&&id!==D.seed));
+  const es=id===D.seed?D.parents(id):D.down(id),e=es[0],x=e.src[0];
+  document.getElementById('torn').innerHTML=`<h3>${D.nodes[e.from].name} → ${D.nodes[e.to].name}</h3><p>“${x.excerpt}”</p><div class="m"><span>${x.type.toUpperCase()} · ${x.year} · TIER ${x.tier}${e.src.length>1?` · +${e.src.length-1} MORE`:''}</span><a href="#">READ IT ↗</a></div>`}
+tree.addEventListener('click',e=>{const c=e.target.closest('.cut');if(c)pick(c.dataset.id)});
+build();addEventListener('resize',build);
+</script></body></html>

@@ -1,0 +1,60 @@
+# Progress log
+
+_Update this at the end of every session: what was done, current counts, what's next, open questions._
+
+## Current state (2026-11-19, end of session 1)
+- **Phase:** 1 and 2 are both under way. The real app exists and runs on real, cited data.
+- **App:** `app/` (open `app/index.html`). It's a static node graph built with d3-force. The canvas opens with the 20 seeds. Click a node to reveal its links in the chosen direction: **← Influenced by** (its inspirations) or **Influenced →** (who it inspired). Click any revealed node to keep going. There are **no generations or parent/grandparent labels anywhere** (the user's decision).
+  - Inspector, in the Liner Notes style: name, description, genres, the two directional lists with footnote numbers, then "Notes & sources", where every claim shows its verbatim sentence, the Wikipedia section link and the cited article (outlet, date, title, URL, archive).
+  - Also: search (⌘K or /) across all artists, D toggles direction, F fits the view, Esc deselects, ↺ goes back to the seeds, light/dark themes, deep links (`#Artist Name`), node dragging, "Reveal all" for nodes with more than 40 links, and "Hide what it revealed".
+- **Data:** built by the Wikipedia pipeline (see SOURCING_POLICY, "The v1 pipeline"). All edges are currently **Tier C** (a cited reference sentence). Counts are in "Session history".
+- **Design:** the user picked **01 Liner Notes + 02 Signal + 04 Observatory (minus the space theme)**. The app merges them: Liner Notes type, paper and footnotes; Signal's chrome and inspector; Observatory's click-to-reveal.
+
+## Sources now in use (2026-11-20)
+1. **Wikipedia sentences that carry a citation** (crawl.mjs/extract.mjs) give Tier C, with the cited article shown.
+2. **Wikidata P737 statements that carry a reference** (wikidata.mjs): ~1,200 links, referencing YouTube interviews, Rolling Stone, AllMusic, Pitchfork, artist sites and others. References that point back to Wikipedia are excluded.
+3. **The cited articles themselves, on the open web** (verify.mjs): opens all ~6,500 cited URLs, falling back to the Internet Archive when a link is dead. A link is confirmed only if a **direction-correct** passage is found verbatim in the article and the article is about the influenced artist. That upgrades it to **A** (quoted, the artist's own words) or **B** (the outlet states it).
+4. **Discovery of new links from opened articles** (discover.mjs) is **not merged**. Its audit was ~45% wrong: common words ("the band", "London", "Culture") matched as artists, and "Bands influenced by X!" was read backwards. It needs name disambiguation (exact-case, multi-word, or already linked from the article) before use.
+
+5. **Open-web research lanes** (research.mjs, running): `--lane=yt` searches YouTube (interviews, "What's in my bag", favorite albums, podcasts ≥6 min), pulls transcripts with yt-dlp (in `.venv/`), and extracts first-person statements linked to the exact second. `--lane=web` runs Brave search with forward and reverse queries, opens the pages, and extracts direction-correct statements. Both resolve unknown names to new artists only through a Wikipedia musician page. **Limits found:** DuckDuckGo, Yahoo, Genius and the Guardian (test key retired) block or refuse keyless access. Brave throttles hard (429, so one query per 25 s plus 10-minute cooldowns). YouTube yield is low with the strict transcript rules (first trial: 3 claims, all wrong; after tightening, 2 claims from 10 artists, both correct).
+6. **Hand research** (`data/manual.json` → `scripts/manual.mjs` → build): web search, then open the page with `scripts/grab.mjs`, then record the verbatim sentence. Done for the zero-coverage seeds Mitski, Tame Impala, Bon Iver and Fred again.. (12 claims).
+- **To scale the open web, the user needs to decide on a search API key** (Brave Search API, Google Programmable Search, or SerpAPI). Keyless search can't do ~6,600 artists × several queries in a reasonable time.
+- `scripts/coverage.mjs` reports artists with no influences or descendants, per seed.
+
+## Running locally
+`node scripts/serve.mjs` → http://localhost:5173. The user wants the local app, not the artifact, as the main way to view it. Run `autobuild.mjs` alongside the crawlers.
+The app now has a **Forces** panel (link distance, repel, elasticity, centre pull, node spacing, presets) built in a side task.
+
+## Quality
+- Audit 1 (45 random claims): 3 errors. Fixed: genres and scenes counted as artists, and "inspired by the death of".
+- Audit 2 (40 random claims): 6 errors, all one pattern ("Many artists have cited Prince as an influence, including X" was read backwards). Fixed with a rule: if the "as an influence" tail sits between the verb and the link, the link is the one who was influenced.
+- Audit 3 (35 claims, depth-3 build): 1 error ("Extended technique" counted as an artist), so ~97%.
+- Audit 4 (35 claims, the 4,203-artist build): 9 errors. The cite rule overcorrected ("Basement have cited numerous bands as influences, including X" read backwards). Fixed: when the "as influence(s)" tail precedes the link, the **object of "cited"** decides the direction (subject name, "the band", "them" or "her" means rev, otherwise fwd). Also fixed: links across a `;` clause boundary, TV producers and other non-musicians, "genres" plural, and nested triggers. That build was **not published**; it was recrawled with the fixes.
+- Audit 5 (30 links confirmed by verify.mjs): 6 bad passages (tour lists, a member of a different group). Tightened: influence wording within 90 chars of the name, sentences ≤420 chars, and the passage must name the influenced artist nearby or be in first person in an article about them. Rescanned offline with `verify.mjs --rescan`. Re-audit: ~29/30 good.
+- The first Wikipedia crawl ran out of reachable artists at depth 8 (5,688 pages). Growth continued from 526 Wikidata-only entry points (`crawl.mjs 4 14000 both --extra`, which uses data/cache/extra-seeds.json).
+- `scripts/test-extract.mjs` holds 16 regression cases, one per bug class found so far.
+- Put any bad edges in `data/curation.json`. Re-audit after every rule change.
+
+## Next steps (in priority order)
+1. **Audit** the latest build (≥50 random edges). Put bad edges in `data/curation.json` and fix any rule classes in `extract.mjs`.
+2. **Tier upgrades:** for the seeds' direct influences, open the cited URLs (`cites[].url`), copy the artist's words verbatim, and add Tier A/B sources. Start with Cigarettes After Sex.
+3. **Coverage gaps:** artists whose pages lack influence prose get few links (Four Tet, Fred again.., Frank Ocean). Research them from interviews directly.
+4. **Grow:** `node scripts/crawl.mjs 4 6000` for deeper coverage. Shard `app/data.js` if it passes ~10 MB.
+5. **App:** port to Vite + React + TS when the features settle (PLAN §5). Add an edge evidence drawer when a link is clicked, a path finder ("how is A connected to B"), and a canvas renderer if more than ~1500 nodes are visible.
+6. Phase 3: a "Report a bad link" button.
+
+## Decisions made
+- Working name **Rootnote**.
+- Pure node graph with no generation concept. Directions are "Influenced by" and "Influenced".
+- Seeds approved: the 20 in `data/seeds.json`.
+- Data is flat, normalized JSON (DATA_MODEL.md). The app reads the compact bundle `app/data.js` that `build.mjs` generates.
+- The v1 bulk data comes from Wikipedia sentences that carry citations. It's labeled Tier C and shows the underlying cited article. The upgrade path to A/B is documented.
+
+## Links
+- Concept gallery artifact (private): https://claude.ai/artifact/3NywTgXZnGhRdKj239yvWj
+- App artifact (private): https://claude.ai/artifact/MaCq9LsSBFqD4FysX1sdPe (republish from `app/index.html` with `root: app` and files styles.css, app.js, data.js)
+
+## Session history
+- **2026-11-19:** Wrote the plan, data model, and sourcing policy. Proposed seeds. Built the 15 UI concepts and the gallery.
+- **2026-11-19 (round 2):** The user said round 1 read as wireframes and asked for finished visuals without reading. Rebuilt all 15 at full craft and made the gallery image-first. Feedback to remember: show, don't tell.
+- **2026-11-19 (round 3):** The user picked 01, 02 and 04, dropped generations, and asked for the real app plus an extensive dataset. Built the Wikipedia pipeline (wiki/extract/crawl/build/validate), ran two audits with rule fixes, and crawled to depth 3. Built the app and published v1 (1,456 artists · 2,234 links · 625 cited sentences, 3 audits, latest ~97% precision). Started a larger two-direction crawl (`crawl.mjs 5 2500 both`); depth-3 state saved as `data/cache/crawl-d3.json`.

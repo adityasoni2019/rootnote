@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 Ledger · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500;50..150,900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Web brutalism with conviction. The data is the interface: a raw ledger of claims, an ASCII lineage tree, and a marquee of the longest lineage. Blue links, yellow highlighter, hard rules. */
+:root{--w:#FFFFFF;--k:#000;--b:#0019FF;--y:#FFF03C;--g:#8A8A8A;--d:"Anybody",Impact,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--w);color:var(--k);font:12.5px/1.45 var(--m)}
+a{color:var(--b)}
+.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--k)}
+.bar nav{display:flex;gap:14px}.bar nav a.on{background:var(--k);color:var(--w);text-decoration:none;padding:0 4px}
+.mq{background:var(--y);border-bottom:3px solid var(--k);overflow:hidden;white-space:nowrap}
+.mq div{display:inline-block;font:900 132px/.92 var(--d);font-stretch:52%;letter-spacing:-.01em;text-transform:uppercase;padding:10px 0 4px;animation:mq 38s linear infinite}
+.mq span{color:transparent;-webkit-text-stroke:2px var(--k)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 400px;border-bottom:1px solid var(--k)}
+.lhs{border-right:3px solid var(--k);min-width:0}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--k)}
+.kp div{padding:10px 14px;border-right:1px solid var(--k)}.kp div:last-child{border:0}
+.kp b{display:block;font:900 64px/.9 var(--d);font-stretch:60%}
+.flt{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--k)}
+.flt button{all:unset;cursor:pointer;padding:7px 12px;border-right:1px solid var(--k);font:500 12px var(--m)}
+.flt button.on{background:var(--k);color:var(--w)}
+.flt button:hover:not(.on){background:var(--y)}
+.flt button:focus-visible{outline:2px solid var(--b);outline-offset:-2px}
+.tb{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th{text-align:left;font:700 11px var(--m);padding:8px 10px;border-bottom:3px solid var(--k);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{color:var(--b)}th.s::after{content:" ↓"}th.s.r::after{content:" ↑"}
+td{padding:8px 10px;border-bottom:1px solid var(--k);vertical-align:middle}
+tr.r{cursor:pointer}
+tr.r:hover td{background:var(--k);color:var(--w)}tr.r:hover td .tag{border-color:var(--w)}
+tr.r.open td{background:var(--y);color:var(--k)}
+td.no{color:var(--g)}
+td.nm{font:900 22px/1 var(--d);font-stretch:68%;text-transform:uppercase}
+td.ar{font:900 22px var(--d)}
+.tag{border:1px solid var(--k);padding:0 5px;font-size:11px}
+.sq{letter-spacing:2px}
+.ev td{padding:0;border-bottom:3px solid var(--k);background:var(--w)}
+.evb{display:grid;grid-template-columns:repeat(3,1fr)}
+.evb div{padding:14px;border-right:1px solid var(--k)}
+.evb q{display:block;font:500 17px/1.3 var(--d);font-stretch:90%;margin:8px 0;quotes:none}
+.rhs{padding:14px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.rhs h3{margin:0;font:700 11px var(--m);border-bottom:1px solid var(--k);padding-bottom:4px;display:flex;justify-content:space-between}
+pre{margin:0;font:12.5px/1.6 var(--m);overflow-x:auto}
+pre .hl{background:var(--y)}pre .f{font-weight:700}pre .dim{color:#B0B0B0}
+.sel{border:3px solid var(--k);padding:12px}
+.sel b{font:900 40px/.9 var(--d);font-stretch:60%;text-transform:uppercase;display:block}
+.foot{padding:10px 14px;color:var(--g)}
+@media (max-width:1000px){.main{grid-template-columns:1fr}.lhs{border-right:0}.mq div{font-size:80px}.evb{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none}}
+</style></head><body>
+<div class="bar"><span><b>ROOTNOTE</b>/ledger/cigarettes-after-sex</span><nav><a href="#">graph</a><a href="#" class="on">ledger</a><a href="#">sources</a><a href="#">raw.json</a></nav><span>concept · illustrative edges · not verified</span></div>
+<div class="mq"><div id="mq"></div></div>
+<div class="main">
+  <div class="lhs">
+    <div class="kp"><div><b>17</b>claims</div><div><b>20</b>sources</div><div><b>14</b>ancestors</div><div><b>121</b>years deep</div></div>
+    <div class="flt" id="flt"><button class="on" data-f="all">ALL</button><button data-f="A">TIER A</button><button data-f="B">TIER B</button><button data-f="C">TIER C</button><button data-f="g1">GEN 1</button><button data-f="g2">GEN 2</button><button data-f="g3">GEN 3</button></div>
+    <div class="tb"><table><thead><tr><th>#</th><th data-k="g" class="s">GEN</th><th data-k="f">INFLUENCER</th><th></th><th data-k="t">INFLUENCED</th><th data-k="a">INHERITED</th><th data-k="tier">TIER</th><th data-k="n">SRC</th><th data-k="y">FIRST CITED</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <aside class="rhs"><h3><span>LINEAGE.TXT</span><span>depth 3</span></h3><pre id="tree"></pre><div class="sel" id="sel"></div></aside>
+</div>
+<div class="foot">Every row is one claim. A claim with no source can't be published. This is a concept, so the edges shown are illustrative.</div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,N=D.nodes;
+const mqT=['cas','rhp','vu','dylan'].map(i=>N[i].name).join(' ← ');document.getElementById('mq').innerHTML=(`${mqT} ← <span>${mqT}</span> ← `).repeat(2);
+let rows=D.edges.map((e,i)=>({e,i:i+1,g:D.gen[e.from],f:N[e.from].name,t:N[e.to].name,a:e.aspect,tier:e.src.map(s=>s.tier).sort()[0],n:e.src.length,y:Math.min(...e.src.map(s=>s.year))}));
+let key='g',dir=1,open=rows[9],flt='all';
+const sq=t=>({A:'■■■',B:'■■□',C:'■□□'})[t];
+function render(){const v=rows.filter(r=>flt==='all'||r.tier===flt||'g'+r.g===flt).sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
+  document.getElementById('tb').innerHTML=v.map(r=>`<tr class="r${open===r?' open':''}" data-i="${r.i}" tabindex="0"><td class="no">${String(r.i).padStart(3,'0')}</td><td>${r.g}</td><td class="nm">${r.f}</td><td class="ar">→</td><td class="nm">${r.t}</td><td>${r.a}</td><td><span class="tag">${r.tier}</span> <span class="sq">${sq(r.tier)}</span></td><td>${'|'.repeat(r.n)} ${r.n}</td><td>${r.y}</td></tr>${open===r?`<tr class="ev"><td colspan="9"><div class="evb">${r.e.src.map(s=>`<div><span class="tag">${s.tier}</span> ${s.type.toUpperCase()} / ${s.outlet} / ${s.year}${s.ts?' / '+s.ts:''}<q>“${s.excerpt}”</q><a href="#">${s.title}</a> · <a href="#">web.archive.org</a></div>`).join('')}</div></td></tr>`:''}`).join('');
+  tree(open?open.e.from:'rhp')}
+function tree(id){const on=D.path(id);let out='';
+  const walk=(x,pre,last,depth)=>{const n=N[x],c=on.has(x)?'hl':'dim';out+=`${pre}${depth?(last?'└── ':'├── '):''}<span class="${x===D.seed?'f ':''}${c}">${n.name.toUpperCase()}</span> <span class="dim">${n.from}</span>\n`;
+    const ps=D.parents(x).filter(e=>D.gen[e.from]===D.gen[x]+1);ps.forEach((e,i)=>walk(e.from,pre+(depth?(last?'    ':'│   '):''),i===ps.length-1,depth+1))};
+  walk(D.seed,'',true,0);document.getElementById('tree').innerHTML=out;
+  const n=N[id];document.getElementById('sel').innerHTML=`<b>${n.name}</b>${n.kind.toLowerCase()} / ${n.origin} / ${n.from}<br>key record: ${n.record} (${n.ry})<br>sources on file: ${D.srcCount(id)} · <a href="#">open artist →</a>`}
+document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(!th)return;dir=key===th.dataset.k?-dir:1;key=th.dataset.k;document.querySelectorAll('th').forEach(x=>{x.classList.toggle('s',x===th);x.classList.toggle('r',x===th&&dir<0)});render()});
+document.getElementById('tb').addEventListener('click',e=>{const tr=e.target.closest('tr.r');if(!tr)return;const r=rows.find(x=>x.i==tr.dataset.i);open=open===r?null:r;render()});
+document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));render()});
+render();
+</script></body></html>

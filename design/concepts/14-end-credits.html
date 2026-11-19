@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 End Credits · Rootnote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* A film's end credits. A letterboxed frame, a projected still behind, live grain. The lineage rolls with real credit hierarchy, and pausing on a name shows its source as a subtitle. Restraint: one slow roll, nothing else moves. */
+:root{--k:#050505;--w:#EEEAE2;--mu:#8A857C;--warm:#E2CDA2;--sub:#F4EFD8;--c:"Barlow Condensed","Arial Narrow",sans-serif;--i:"Cormorant Garamond",Georgia,serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--k);color:var(--w);font:15px/1.4 var(--c);overflow:hidden}
+.frame{position:fixed;left:0;right:0;top:50%;height:min(100vh - 120px,calc(100vw / 2.39));transform:translateY(-50%);overflow:hidden}
+#still,#grain{position:absolute;inset:0;width:100%;height:100%}
+#still{opacity:.5;transition:opacity 1.2s,filter 1.2s;filter:blur(1px)}
+.paused #still{opacity:.75;filter:none}
+#grain{mix-blend-mode:screen;opacity:.16;pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75));pointer-events:none}
+.roll-mask{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.roll{position:absolute;left:0;right:0;top:0;text-align:center;will-change:transform}
+.card{height:var(--fh);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card h1{margin:0;font:200 clamp(40px,6vw,92px)/1 var(--c);letter-spacing:.38em;padding-left:.38em;text-transform:uppercase}
+.card .by{font:italic 300 28px var(--i);color:var(--warm);margin-top:18px}
+.card .pre{font:400 13px var(--c);letter-spacing:.5em;color:var(--mu);text-transform:uppercase;margin-bottom:22px}
+.blk{margin:0 auto 120px;max-width:820px}
+.blk h2{font:italic 400 30px var(--i);color:var(--warm);margin:0 0 30px;font-weight:400}
+.cr{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr 30px 1fr;align-items:baseline;width:100%;padding:6px 0}
+.cr .r{text-align:right;font:400 13px var(--c);letter-spacing:.24em;text-transform:uppercase;color:var(--mu)}
+.cr .n{text-align:left;font:400 27px var(--c);letter-spacing:.18em;text-transform:uppercase;transition:color .4s,letter-spacing .6s}
+.cr:hover .n,.cr.on .n{color:var(--warm);letter-spacing:.22em}
+.cr:focus-visible{outline:1px solid var(--warm)}
+.sources{font:300 15px/2 var(--c);letter-spacing:.3em;color:var(--mu);text-transform:uppercase}
+.bar{position:fixed;left:0;right:0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font:400 11px var(--m);letter-spacing:.14em;color:#6E6A63;text-transform:uppercase}
+.bar.t{top:0}.bar.b{bottom:0}
+.bar button{all:unset;cursor:pointer;color:var(--w);border:1px solid #333;padding:6px 14px;border-radius:999px;letter-spacing:.2em}
+.bar button:focus-visible{outline:1px solid var(--warm)}
+.rec{display:flex;gap:18px;align-items:center}.rec i{width:7px;height:7px;border-radius:50%;background:#C2453A;display:inline-block;margin-right:8px;animation:bl 1.4s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.subt{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(900px,86%);text-align:center;transition:opacity .6s;pointer-events:none}
+.subt.hide{opacity:0}
+.subt p{display:inline;font:400 24px/1.5 var(--c);color:var(--sub);background:rgba(0,0,0,.55);padding:3px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;letter-spacing:.02em}
+.subt small{display:block;margin-top:12px;font:400 11px var(--m);letter-spacing:.2em;color:var(--warm);text-transform:uppercase;pointer-events:auto}
+.subt a{color:var(--warm)}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+</style></head><body>
+<div class="bar t"><span>Rootnote · Reel 1 of 1</span><span>2.39 : 1 · Concept, illustrative edges, not verified</span></div>
+<div class="frame" id="fr"><canvas id="still"></canvas><div class="vig"></div><div class="roll-mask"><div class="roll" id="roll"></div></div><canvas id="grain"></canvas><div class="subt hide" id="sub"></div></div>
+<div class="bar b"><span class="rec"><span><i></i><span id="tc">00:00:00:00</span></span><span>Lineage · 14 credits</span></span><button id="pp">Pause</button><span>Scroll to scrub · click a name for its source</span></div>
+<script src="shared/sample.js"></script>
+<script>
+const D=SAMPLE,fr=document.getElementById('fr'),roll=document.getElementById('roll');
+function still(){const c=document.getElementById('still'),W=c.width=fr.clientWidth,H=c.height=fr.clientHeight,x=c.getContext('2d'),R=D.rng('still');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1a140f');g.addColorStop(1,'#050403');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='screen';for(let i=0;i<46;i++){const cx=W*R(),cy=H*(.2+R()*.6),r=8+R()*60,q=x.createRadialGradient(cx,cy,0,cx,cy,r);const a=.05+R()*.22;q.addColorStop(0,`rgba(255,${200+R()*40|0},${140+R()*50|0},${a})`);q.addColorStop(.7,`rgba(255,200,150,${a*.6})`);q.addColorStop(1,'rgba(255,200,150,0)');x.fillStyle=q;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+  const lk=x.createRadialGradient(W*.85,H*.1,0,W*.85,H*.1,W*.5);lk.addColorStop(0,'rgba(255,170,90,.25)');lk.addColorStop(1,'rgba(255,170,90,0)');x.fillStyle=lk;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over'}
+const gc=document.getElementById('grain'),gx=gc.getContext('2d');function grain(){gc.width=fr.clientWidth/2|0;gc.height=fr.clientHeight/2|0;const im=gx.createImageData(gc.width,gc.height),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(im,0,0)}
+let h=`<div class="card"><div class="pre">Rootnote presents</div><h1>Cigarettes After Sex</h1><div class="by">would not exist without</div></div>`;
+D.byGen.slice(1).forEach((ids,i)=>{h+=`<section class="blk"><h2>${D.genName(i+1)}</h2>${ids.flatMap(id=>D.down(id).map(e=>`<button class="cr" data-f="${e.from}" data-t="${e.to}"><span class="r">${e.aspect}${i?` · for ${D.nodes[e.to].name}`:''}</span><span></span><span class="n">${D.nodes[id].name}</span></button>`)).join('')}</section>`});
+h+=`<section class="blk"><h2>Sources</h2><div class="sources">Interviews · podcasts · features · biographies<br>20 citations on file<br>every claim linked</div></section><div class="card"><div class="pre">A Rootnote lineage</div><h1 style="font-size:48px">RN-001</h1></div>`;roll.innerHTML=h;
+let y=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=performance.now(),fr0=0,gt=0;
+function layout(){roll.style.setProperty('--fh',fr.clientHeight+'px');still()}
+function tick(t){const dt=t-last;last=t;if(playing){y+=dt*.03;const max=roll.offsetHeight-fr.clientHeight;if(y>max)y=0}roll.style.transform=`translateY(${-y}px)`;
+  if(t-gt>80){grain();gt=t}fr0+=dt;const s=fr0/1000,ff=n=>String(n|0).padStart(2,'0');document.getElementById('tc').textContent=`${ff(s/3600)}:${ff(s/60%60)}:${ff(s%60)}:${ff(s*24%24)}`;requestAnimationFrame(tick)}
+layout();requestAnimationFrame(tick);addEventListener('resize',layout);
+addEventListener('wheel',e=>{y=Math.max(0,y+e.deltaY*.6)},{passive:true});
+const pp=document.getElementById('pp'),sub=document.getElementById('sub');const setP=v=>{playing=v;pp.textContent=v?'Pause':'Play';document.body.classList.toggle('paused',!v);if(v){sub.classList.add('hide');roll.querySelectorAll('.cr').forEach(c=>c.classList.remove('on'))}};pp.onclick=()=>setP(!playing);if(!playing)pp.textContent='Play';
+roll.addEventListener('click',e=>{const b=e.target.closest('.cr');if(!b)return;setP(false);roll.querySelectorAll('.cr').forEach(c=>c.classList.toggle('on',c===b));const ed=D.edge(b.dataset.f,b.dataset.t),x=ed.src[0];
+  sub.innerHTML=`<p>${x.excerpt}</p><small>${D.nodes[ed.from].name} → ${D.nodes[ed.to].name} · ${x.type} · ${x.year}${x.ts?' · '+x.ts:''} · Tier ${x.tier} · <a href="#">open source</a></small>`;sub.classList.remove('hide')});
+</script></body></html>

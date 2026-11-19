@@ -1,0 +1,33 @@
+// Regression tests for influence-direction rules. Run: node scripts/test-extract.mjs
+// Each case is one sentence on page `page`; `expect` maps a linked title to "fwd" (link influenced page),
+// "rev" (page influenced link) or null (must NOT be extracted).
+import { influenceCandidates } from "./extract.mjs";
+const R = "<ref>{{cite web |url=https://example.org/a |title=T |website=W}}</ref>";
+const cases = [
+  ["Prince (musician)", "Many artists have cited Prince as an influence and inspiration, including [[Beyoncé]] and [[Justin Timberlake]]." + R, { "Beyoncé": "rev", "Justin Timberlake": "rev" }],
+  ["Basement (band)", "Basement have cited numerous bands as influences, including [[the Ataris]] and [[Mineral (band)|Mineral]]." + R, { "the Ataris": "fwd", "Mineral (band)": "fwd" }],
+  ["Kyuss", "The band cited influences including [[Black Sabbath]] and [[Cream (band)|Cream]]." + R, { "Black Sabbath": "fwd", "Cream (band)": "fwd" }],
+  ["Arctic Monkeys", "He cited [[John Lennon]] and [[Nick Cave]] as major influences lyrically." + R, { "John Lennon": "fwd", "Nick Cave": "fwd" }],
+  ["Depeche Mode", "Many major artists have cited the band as an influence, including: [[Arcade Fire]], [[the Killers]]." + R, { "Arcade Fire": "rev", "the Killers": "rev" }],
+  ["Rush (band)", "Rush has been cited as an influence or inspiration by artists including [[Alice in Chains]]." + R, { "Alice in Chains": "rev" }],
+  ["Deftones", "The phrase refers to bands making music indebted to Deftones, including [[Glare (band)|Glare]]." + R, { "Glare (band)": "rev" }],
+  ["Slowdive", "Reynolds wrote that Halstead was more influenced by [[Pink Floyd]] than by the [[Sex Pistols]]." + R, { "Pink Floyd": "fwd", "Sex Pistols": null }],
+  ["Beach House", "The film, directed by the band, was inspired by [[Pink Floyd]]'s concert film." + R, { "Pink Floyd": null }],
+  ["Orchestral Manoeuvres in the Dark", "The record was largely inspired by the passing of [[Ian Curtis]]." + R, { "Ian Curtis": null }],
+  ["Cigarettes After Sex", "The band also includes [[Julee Cruise]] and [[Cocteau Twins]] as influences." + R, { "Julee Cruise": "fwd", "Cocteau Twins": "fwd" }],
+  ["Cigarettes After Sex", "A blog compares it to [[Mazzy Star]]." + R, { "Mazzy Star": null }],
+  ["SZA", "Many of her contemporaries like [[Summer Walker]] have been influenced by her songwriting; [[Baby Rose]] described her as a light." + R, { "Baby Rose": null }],
+  ["Radiohead", "Among Radiohead's earliest influences were [[Queen (band)|Queen]] and [[Bob Dylan]]." + R, { "Queen (band)": "fwd", "Bob Dylan": "fwd" }],
+  ["Joy Division", "Joy Division have influenced many bands, including [[U2]] and [[the Cure]]." + R, { "U2": "rev", "the Cure": "rev" }],
+  ["Radiohead", "Yorke named [[Neil Young]] as an influence." /* no ref: must be dropped */, { "Neil Young": null }],
+];
+let fail = 0;
+for (const [title, sentence, expect] of cases) {
+  const got = {}; for (const c of influenceCandidates({ title, wikitext: sentence + "\n" })) got[c.target] = c.dir;
+  for (const [t, d] of Object.entries(expect)) {
+    const g = got[t] ?? null;
+    if (g !== d) { fail++; console.log(`FAIL  [${title}] ${t}: expected ${d}, got ${g}\n      ${sentence.slice(0, 120)}`); }
+  }
+}
+console.log(fail ? `${fail} failing` : `all ${cases.length} cases pass`);
+process.exit(fail ? 1 : 0);

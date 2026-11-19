@@ -1,0 +1,10 @@
+{
+ "note": "Manual corrections applied by scripts/build.mjs. Edge keys use Wikipedia titles: \"From→To\".",
+ "rejectEdges": [
+  "Galaxie 500→The Velvet Underground"
+ ],
+ "rejectArtists": [
+  "Extended technique",
+  "Misogyny in rap music"
+ ]
+}
