@@ -10,6 +10,15 @@ _Update this at the end of every session: what was done, current counts, what's 
 - **Data:** built by the Wikipedia pipeline (see SOURCING_POLICY, "The v1 pipeline"). All edges are currently **Tier C** (a cited reference sentence). Counts are in "Session history".
 - **Design:** the user picked **01 Liner Notes + 02 Signal + 04 Observatory (minus the space theme)**. The app merges them: Liner Notes type, paper and footnotes; Signal's chrome and inspector; Observatory's click-to-reveal.
 
+## Growth push (2026-11-20, session 2) — target 20,000 artists
+- The user asked for 10k → 15k → 20k artists. They also want research **beyond Wikipedia**: interviews, YouTube and podcast transcripts, press.
+- Live at 9,423 artists after this session's pushes. Netlify CD from `main` works: each push is live in about 1–2 minutes.
+- `scripts/categories.mjs` now covers ~370 genre, scene and country categories, plus one level of sub-categories, at up to 5,000 titles each. It writes `data/cache/extra-seeds.json`. Then run `node scripts/crawl.mjs 1 250000 both --extra` (log: `data/cache/crawl-cats2.log`).
+- Yield: about 1 new graph artist per ~10 Wikipedia pages crawled, because most pages have no cited influence sentence. So +10k artists needs ~100k pages, and the crawl does about 9k pages an hour.
+- Web research lane: Brave's HTML search page returns 429 to every request (blocked). It needs a real search API key (Brave Search API) before it can run. The YouTube lane works but is slow, at ~1 claim per 10 artists.
+- Hand research: `data/manual.json`. Cigarettes After Sex now has Mazzy Star, Neil Young and the Paris Sisters (Grammy.com, WNXP; Tier A), plus Red House Painters and Radiohead (Remezcla; Tier B).
+- Forces panel: `.forces{display:grid}` overrode `[hidden]`, so the panel never closed. Fixed, and it now has a minimise button, closes on Esc, and remembers its open/closed state (closed by default).
+
 ## Sources now in use (2026-11-20)
 1. **Wikipedia sentences that carry a citation** (crawl.mjs/extract.mjs) give Tier C, with the cited article shown.
 2. **Wikidata P737 statements that carry a reference** (wikidata.mjs): ~1,200 links, referencing YouTube interviews, Rolling Stone, AllMusic, Pitchfork, artist sites and others. References that point back to Wikipedia are excluded.
