@@ -3,6 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const st = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache/crawl.json"), "utf8"));
+import { conceptDesc } from "./extract.mjs";
+// album articles (scripts/albums.mjs): same claim shape and the same reference rule as the artist crawl
+{ const af = path.join(ROOT, "data/cache/albums.json"); if (fs.existsSync(af)) { try { const al = JSON.parse(fs.readFileSync(af, "utf8")); for (const [t, a] of Object.entries(al.artists || {})) if (!st.artists[t]) st.artists[t] = a; st.claims.push(...(al.claims || [])); } catch (e) { console.log("albums.json unreadable, skipped"); } } }
+for (const [t, a] of Object.entries(st.artists)) if (a.isArtist && conceptDesc(a.shortDesc || "")) delete st.artists[t]; // concept pages caught after the fact
 const today = new Date().toISOString().slice(0, 10);
 const curation = fs.existsSync(path.join(ROOT, "data/curation.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/curation.json"), "utf8")) : { rejectEdges: [], rejectArtists: [] };
 const rejE = new Set(curation.rejectEdges), rejA = new Set(curation.rejectArtists);

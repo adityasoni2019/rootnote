@@ -3097,24 +3097,6 @@
   }
  },
  {
-  "id": "african-american-music",
-  "name": "African-American music",
-  "wikiTitle": "African-American music",
-  "kind": "person",
-  "description": "Musical traditions of Black African American Slaves people",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q388207"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "afrika-bambaataa",
   "name": "Afrika Bambaataa",
   "wikiTitle": "Afrika Bambaataa",
@@ -11069,24 +11051,6 @@
   }
  },
  {
-  "id": "appoggiatura",
-  "name": "Appoggiatura",
-  "wikiTitle": "Appoggiatura",
-  "kind": "person",
-  "description": "Musical ornament",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1757335"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "april-smith-and-the-great-picture-show",
   "name": "April Smith and the Great Picture Show",
   "wikiTitle": "April Smith and the Great Picture Show",
@@ -11886,24 +11850,6 @@
   ],
   "ids": {
    "wikidata": "Q107465892"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "arrangement",
-  "name": "Arrangement",
-  "wikiTitle": "Arrangement",
-  "kind": "person",
-  "description": "Musical adaptation of a previous work",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q379755"
   },
   "isSeed": false,
   "research": {
@@ -15515,24 +15461,6 @@
   ],
   "ids": {
    "wikidata": "Q2037019"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "band-rock-and-pop",
-  "name": "Band (rock and pop)",
-  "wikiTitle": "Band (rock and pop)",
-  "kind": "group",
-  "description": "Musical ensemble",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q127334927"
   },
   "isSeed": false,
   "research": {
@@ -20110,28 +20038,6 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "bill-haley",
-  "name": "Bill Haley",
-  "wikiTitle": "Bill Haley",
-  "kind": "person",
-  "description": "American rock and roll music pioneer (1925–1981)",
-  "origin": "Boothwyn, Pennsylvania, U.S.",
-  "activeFrom": 1946,
-  "genres": [
-   "Rock and roll",
-   "rockabilly",
-   "Western swing"
-  ],
-  "ids": {
-   "wikidata": "Q202319"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "leaf",
-   "lastResearched": null
   }
  },
  {
@@ -24837,24 +24743,6 @@
   ],
   "ids": {
    "wikidata": "Q707967"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "boogie",
-  "name": "Boogie",
-  "wikiTitle": "Boogie",
-  "kind": "person",
-  "description": "Musical style",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q3263753"
   },
   "isSeed": false,
   "research": {
@@ -34870,24 +34758,6 @@
   }
  },
  {
-  "id": "chicago-musical",
-  "name": "Chicago (musical)",
-  "wikiTitle": "Chicago (musical)",
-  "kind": "person",
-  "description": "1975 musical by John Kander and Fred Ebb",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q656285"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "chicane",
   "name": "Chicane",
   "wikiTitle": "Chicane (musician)",
@@ -38143,24 +38013,6 @@
   }
  },
  {
-  "id": "clef",
-  "name": "Clef",
-  "wikiTitle": "Clef",
-  "kind": "person",
-  "description": "Musical symbol used to indicate the written pitches of notes",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q181040"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "cleo-brown",
   "name": "Cleo Brown",
   "wikiTitle": "Cleo Brown",
@@ -39987,24 +39839,6 @@
   }
  },
  {
-  "id": "conjunto",
-  "name": "Conjunto",
-  "wikiTitle": "Conjunto",
-  "kind": "person",
-  "description": "Musical ensembles popular in Cuba and Mexico",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q4797"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "connee-boswell",
   "name": "Connee Boswell",
   "wikiTitle": "Connee Boswell",
@@ -41770,24 +41604,6 @@
   }
  },
  {
-  "id": "crossover-music",
-  "name": "Crossover music",
-  "wikiTitle": "Crossover music",
-  "kind": "person",
-  "description": "Musical works that appeal to different types of audiences",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q504635"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "crowbar",
   "name": "Crowbar",
   "wikiTitle": "Crowbar (American band)",
@@ -42354,24 +42170,6 @@
   ],
   "ids": {
    "wikidata": "Q50037"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "cumbia",
-  "name": "Cumbia",
-  "wikiTitle": "Cumbia",
-  "kind": "person",
-  "description": "Musical rhythms and folk dance traditions of Latin America",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q107740285"
   },
   "isSeed": false,
   "research": {
@@ -50167,28 +49965,6 @@
   }
  },
  {
-  "id": "deux",
-  "name": "Deux",
-  "wikiTitle": "Deux (band)",
-  "kind": "group",
-  "description": "South Korean musical duo (1993–1995)",
-  "origin": "South Korea",
-  "activeFrom": null,
-  "genres": [
-   "K-pop",
-   "new jack swing",
-   "hip-hop"
-  ],
-  "ids": {
-   "wikidata": "Q626227"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "devendra-banhart",
   "name": "Devendra Banhart",
   "wikiTitle": "Devendra Banhart",
@@ -55986,24 +55762,6 @@
   }
  },
  {
-  "id": "duet",
-  "name": "Duet",
-  "wikiTitle": "Duet",
-  "kind": "person",
-  "description": "Musical composition or arrangement for two performers",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q109940"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "duke-ellington",
   "name": "Duke Ellington",
   "wikiTitle": "Duke Ellington",
@@ -57312,28 +57070,6 @@
   ],
   "ids": {
    "wikidata": "Q330273"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "ed-hale",
-  "name": "Ed Hale",
-  "wikiTitle": "Ed Hale",
-  "kind": "person",
-  "description": "American singer-songwriter",
-  "origin": "Paris, France",
-  "activeFrom": 1992,
-  "genres": [
-   "Power pop",
-   "modern rock",
-   "world music"
-  ],
-  "ids": {
-   "wikidata": "Q5334896"
   },
   "isSeed": false,
   "research": {
@@ -61781,28 +61517,6 @@
   }
  },
  {
-  "id": "erling-wold",
-  "name": "Erling Wold",
-  "wikiTitle": "Erling Wold",
-  "kind": "person",
-  "description": null,
-  "origin": "Burbank, California, United States",
-  "activeFrom": 1976,
-  "genres": [
-   "Postminimalism",
-   "Classical",
-   "Contemporary classical"
-  ],
-  "ids": {
-   "wikidata": "Q5389846"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "ernest",
   "name": "Ernest",
   "wikiTitle": "Ernest (singer)",
@@ -63082,24 +62796,6 @@
   ],
   "ids": {
    "wikidata": "Q1382461"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "evita-musical",
-  "name": "Evita (musical)",
-  "wikiTitle": "Evita (musical)",
-  "kind": "person",
-  "description": "1978 musical by Lloyd Webber and Rice",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q830549"
   },
   "isSeed": false,
   "research": {
@@ -65469,24 +65165,6 @@
   ],
   "ids": {
    "wikidata": "Q664789"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "fiddler-on-the-roof",
-  "name": "Fiddler on the Roof",
-  "wikiTitle": "Fiddler on the Roof",
-  "kind": "person",
-  "description": "1964 musical",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q487330"
   },
   "isSeed": false,
   "research": {
@@ -76756,24 +76434,6 @@
   }
  },
  {
-  "id": "grease-musical",
-  "name": "Grease (musical)",
-  "wikiTitle": "Grease (musical)",
-  "kind": "person",
-  "description": "1972 musical",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q611626"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "great-gable",
   "name": "Great Gable",
   "wikiTitle": "Great Gable (band)",
@@ -77495,24 +77155,6 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "griot",
-  "name": "Griot",
-  "wikiTitle": "Griot",
-  "kind": "person",
-  "description": "Storyteller, singer, or musician of oral tradition in West Africa",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q511054"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "leaf",
-   "lastResearched": null
   }
  },
  {
@@ -82765,24 +82407,6 @@
   }
  },
  {
-  "id": "hook",
-  "name": "Hook",
-  "wikiTitle": "Hook (music)",
-  "kind": "person",
-  "description": "Musical idea used to add appeal",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q127124"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "hookworms",
   "name": "Hookworms",
   "wikiTitle": "Hookworms (band)",
@@ -84168,24 +83792,6 @@
   ],
   "ids": {
    "wikidata": "Q44176608"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "hymn-tune",
-  "name": "Hymn tune",
-  "wikiTitle": "Hymn tune",
-  "kind": "person",
-  "description": "Musical melody of a Christian hymn",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q5956785"
   },
   "isSeed": false,
   "research": {
@@ -85995,26 +85601,6 @@
   }
  },
  {
-  "id": "in-c",
-  "name": "In C",
-  "wikiTitle": "In C",
-  "kind": "person",
-  "description": "1964 musical composition by Terry Riley",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [
-   "Minimalism"
-  ],
-  "ids": {
-   "wikidata": "Q1500990"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "in-embrace",
   "name": "In Embrace",
   "wikiTitle": "In Embrace",
@@ -86846,24 +86432,6 @@
   ],
   "ids": {
    "wikidata": "Q500492"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "instrumentation",
-  "name": "Instrumentation",
-  "wikiTitle": "Instrumentation (music)",
-  "kind": "person",
-  "description": "Particular combination of musical instruments employed in a composition",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q617028"
   },
   "isSeed": false,
   "research": {
@@ -101671,24 +101239,6 @@
   }
  },
  {
-  "id": "joseph-and-the-amazing-technicolor-dreamcoat",
-  "name": "Joseph and the Amazing Technicolor Dreamcoat",
-  "wikiTitle": "Joseph and the Amazing Technicolor Dreamcoat",
-  "kind": "person",
-  "description": "Musical by Tim Rice and Andrew Lloyd Webber",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1146264"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "joseph-byrd",
   "name": "Joseph Byrd",
   "wikiTitle": "Joseph Byrd",
@@ -103719,24 +103269,6 @@
   ],
   "ids": {
    "wikidata": "Q1399598"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "just-intonation",
-  "name": "Just intonation",
-  "wikiTitle": "Just intonation",
-  "kind": "person",
-  "description": "Musical tuning based on pure intervals",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q752518"
   },
   "isSeed": false,
   "research": {
@@ -112301,26 +111833,6 @@
   }
  },
  {
-  "id": "lafayette-afro-rock-band",
-  "name": "Lafayette Afro Rock Band",
-  "wikiTitle": "Lafayette Afro Rock Band",
-  "kind": "group",
-  "description": "Funk Rock band",
-  "origin": "Paris, France",
-  "activeFrom": 1970,
-  "genres": [
-   "Funk"
-  ],
-  "ids": {
-   "wikidata": "Q6471332"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "lafayette-thomas",
   "name": "Lafayette Thomas",
   "wikiTitle": "Lafayette Thomas",
@@ -114030,24 +113542,6 @@
   ],
   "ids": {
    "wikidata": "Q314310"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "lead-guitar",
-  "name": "Lead guitar",
-  "wikiTitle": "Lead guitar",
-  "kind": "person",
-  "description": "Musical part for a guitar",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q61046048"
   },
   "isSeed": false,
   "research": {
@@ -130309,24 +129803,6 @@
   }
  },
  {
-  "id": "melody",
-  "name": "Melody",
-  "wikiTitle": "Melody",
-  "kind": "person",
-  "description": "Linear succession of tones in the foreground of a musical work",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q170412"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "melody-day",
   "name": "Melody Day",
   "wikiTitle": "Melody Day (group)",
@@ -133173,29 +132649,6 @@
   }
  },
  {
-  "id": "mike-mattison",
-  "name": "Mike Mattison",
-  "wikiTitle": "Mike Mattison",
-  "kind": "person",
-  "description": "American musician and vocalist",
-  "origin": "Minneapolis, Minnesota",
-  "activeFrom": 1987,
-  "genres": [
-   "Blues",
-   "blues rock",
-   "world music",
-   "R&B"
-  ],
-  "ids": {
-   "wikidata": "Q15435204"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "mike-mccready",
   "name": "Mike McCready",
   "wikiTitle": "Mike McCready",
@@ -135404,24 +134857,6 @@
   }
  },
  {
-  "id": "modernism",
-  "name": "Modernism",
-  "wikiTitle": "Modernism (music)",
-  "kind": "person",
-  "description": "Changes in musical form during the early 20th century",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q2426218"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "modest-mouse",
   "name": "Modest Mouse",
   "wikiTitle": "Modest Mouse",
@@ -137550,24 +136985,6 @@
   }
  },
  {
-  "id": "music-of-the-african-diaspora",
-  "name": "Music of the African diaspora",
-  "wikiTitle": "Music of the African diaspora",
-  "kind": "person",
-  "description": "Musical traditions of the African diaspora",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q6942343"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "music-sequencer",
   "name": "Music sequencer",
   "wikiTitle": "Music sequencer",
@@ -137578,24 +136995,6 @@
   "genres": [],
   "ids": {
    "wikidata": "Q646683"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "musical-improvisation",
-  "name": "Musical improvisation",
-  "wikiTitle": "Musical improvisation",
-  "kind": "person",
-  "description": "Spontaneous musical composition or performance",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1049625"
   },
   "isSeed": false,
   "research": {
@@ -143070,24 +142469,6 @@
   ],
   "ids": {
    "wikidata": "Q516031"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "nocturnes-debussy",
-  "name": "Nocturnes (Debussy)",
-  "wikiTitle": "Nocturnes (Debussy)",
-  "kind": "person",
-  "description": "1899 musical work by Claude Debussy",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q2454977"
   },
   "isSeed": false,
   "research": {
@@ -157354,24 +156735,6 @@
   }
  },
  {
-  "id": "ramon-chunky-sanchez",
-  "name": "Ramón \"Chunky\" Sánchez",
-  "wikiTitle": "Ramón \"Chunky\" Sánchez",
-  "kind": "person",
-  "description": "Chicano musician and activist (1951–2016)",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q128708399"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "ramona-andra-langley",
   "name": "Ramona Andra Langley",
   "wikiTitle": "Ramona Andra Langley",
@@ -160912,26 +160275,6 @@
   ],
   "ids": {
    "wikidata": "Q4048296"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "richie-beirach",
-  "name": "Richie Beirach",
-  "wikiTitle": "Richie Beirach",
-  "kind": "person",
-  "description": "American jazz pianist and composer (1947–2026)",
-  "origin": "New York City, U.S.",
-  "activeFrom": 1972,
-  "genres": [
-   "Jazz"
-  ],
-  "ids": {
-   "wikidata": "Q464855"
   },
   "isSeed": false,
   "research": {
@@ -164829,24 +164172,6 @@
   ],
   "ids": {
    "wikidata": "Q7366513"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "roots-revival",
-  "name": "Roots revival",
-  "wikiTitle": "Roots revival",
-  "kind": "person",
-  "description": "Musical trend",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q7366666"
   },
   "isSeed": false,
   "research": {
@@ -173213,28 +172538,6 @@
   }
  },
  {
-  "id": "show-of-hands",
-  "name": "Show of Hands",
-  "wikiTitle": "Show of Hands",
-  "kind": "group",
-  "description": "English acoustic roots/folk duo",
-  "origin": "Devon, England",
-  "activeFrom": 1987,
-  "genres": [
-   "Roots",
-   "folk",
-   "acoustic"
-  ],
-  "ids": {
-   "wikidata": "Q3959759"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "shpongle",
   "name": "Shpongle",
   "wikiTitle": "Shpongle",
@@ -173968,24 +173271,6 @@
   }
  },
  {
-  "id": "silvertone-brand",
-  "name": "Silvertone (brand)",
-  "wikiTitle": "Silvertone (brand)",
-  "kind": "person",
-  "description": "Brand of electronics and musical instruments",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q4380966"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "silvio-rodriguez",
   "name": "Silvio Rodríguez",
   "wikiTitle": "Silvio Rodríguez",
@@ -174339,24 +173624,6 @@
   ],
   "ids": {
    "wikidata": "Q193982"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "sinfonia-berio",
-  "name": "Sinfonia (Berio)",
-  "wikiTitle": "Sinfonia (Berio)",
-  "kind": "person",
-  "description": "Musical work; symphony in five movements composed by Luciano Berio",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q3131658"
   },
   "isSeed": false,
   "research": {
@@ -177252,24 +176519,6 @@
   }
  },
  {
-  "id": "sonata-form",
-  "name": "Sonata form",
-  "wikiTitle": "Sonata form",
-  "kind": "person",
-  "description": "Musical structure of three main sections",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q212044"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "songster",
   "name": "Songster",
   "wikiTitle": "Songster",
@@ -178650,24 +177899,6 @@
   ],
   "ids": {
    "wikidata": "Q7575150"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "spectral-music",
-  "name": "Spectral music",
-  "wikiTitle": "Spectral music",
-  "kind": "person",
-  "description": "Musical composition practice",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1245902"
   },
   "isSeed": false,
   "research": {
@@ -182320,24 +181551,6 @@
   }
  },
  {
-  "id": "string-instrument",
-  "name": "String instrument",
-  "wikiTitle": "String instrument",
-  "kind": "person",
-  "description": "Class of musical instruments with vibrating strings",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1798603"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "stromae",
   "name": "Stromae",
   "wikiTitle": "Stromae",
@@ -182670,29 +181883,6 @@
   "genres": [],
   "ids": {
    "wikidata": "Q7632767"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "suchmos",
-  "name": "Suchmos",
-  "wikiTitle": "Suchmos",
-  "kind": "group",
-  "description": "Japanese rock band",
-  "origin": "Kanagawa, Japan",
-  "activeFrom": 2013,
-  "genres": [
-   "Rock",
-   "jazz",
-   "Acid jazz",
-   "hip hop"
-  ],
-  "ids": {
-   "wikidata": "Q22129264"
   },
   "isSeed": false,
   "research": {
@@ -185429,24 +184619,6 @@
   }
  },
  {
-  "id": "talking-blues",
-  "name": "Talking blues",
-  "wikiTitle": "Talking blues",
-  "kind": "person",
-  "description": "Musical form",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q3980452"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "leaf",
-   "lastResearched": null
-  }
- },
- {
   "id": "talking-heads",
   "name": "Talking Heads",
   "wikiTitle": "Talking Heads",
@@ -187424,24 +186596,6 @@
   }
  },
  {
-  "id": "texture",
-  "name": "Texture",
-  "wikiTitle": "Texture (music)",
-  "kind": "person",
-  "description": "Way in which tempo, melody, and harmony are combined in a musical composition",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q325944"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "textures",
   "name": "Textures",
   "wikiTitle": "Textures (band)",
@@ -188113,7 +187267,7 @@
   }
  },
  {
-  "id": "the-angels-australian-band",
+  "id": "the-angels",
   "name": "The Angels",
   "wikiTitle": "The Angels (Australian band)",
   "kind": "group",
@@ -188131,24 +187285,6 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "the-angels",
-  "name": "The Angels",
-  "wikiTitle": "The Angels (American group)",
-  "kind": "group",
-  "description": "American girl group",
-  "origin": "New Jersey, U.S.",
-  "activeFrom": 1958,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1760073"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "leaf",
-   "lastResearched": null
   }
  },
  {
@@ -188738,24 +187874,6 @@
   ],
   "ids": {
    "wikidata": "Q1757677"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "the-best-little-whorehouse-in-texas",
-  "name": "The Best Little Whorehouse in Texas",
-  "wikiTitle": "The Best Little Whorehouse in Texas",
-  "kind": "person",
-  "description": "Musical play",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q11704376"
   },
   "isSeed": false,
   "research": {
@@ -195380,24 +194498,6 @@
   }
  },
  {
-  "id": "the-lion-king-musical",
-  "name": "The Lion King (musical)",
-  "wikiTitle": "The Lion King (musical)",
-  "kind": "person",
-  "description": "Musical by Roger Allers and Irene Mecchi",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1195106"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "the-living-end",
   "name": "The Living End",
   "wikiTitle": "The Living End",
@@ -199469,24 +198569,6 @@
   }
  },
  {
-  "id": "the-song-of-hiawatha-coleridge-taylor",
-  "name": "The Song of Hiawatha (Coleridge-Taylor)",
-  "wikiTitle": "The Song of Hiawatha (Coleridge-Taylor)",
-  "kind": "person",
-  "description": "Musical work by Samuel Coleridge-Taylor",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q7765233"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "the-sonics",
   "name": "The Sonics",
   "wikiTitle": "The Sonics",
@@ -199542,24 +198624,6 @@
   ],
   "ids": {
    "wikidata": "Q732151"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "the-sound-of-music",
-  "name": "The Sound of Music",
-  "wikiTitle": "The Sound of Music",
-  "kind": "person",
-  "description": "Musical by Rodgers and Hammerstein, premiered in 1959",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q1022513"
   },
   "isSeed": false,
   "research": {
@@ -204654,27 +203718,6 @@
   }
  },
  {
-  "id": "tish-hinojosa",
-  "name": "Tish Hinojosa",
-  "wikiTitle": "Tish Hinojosa",
-  "kind": "person",
-  "description": "American singer-songwriter (born 1955)",
-  "origin": "San Antonio, Texas, US",
-  "activeFrom": 1969,
-  "genres": [
-   "Country",
-   "Folk"
-  ],
-  "ids": {
-   "wikidata": "Q541137"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "title-fight",
   "name": "Title Fight",
   "wikiTitle": "Title Fight",
@@ -208731,24 +207774,6 @@
   ],
   "ids": {
    "wikidata": "Q3539289"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "trio-for-strings",
-  "name": "Trio for Strings",
-  "wikiTitle": "Trio for Strings",
-  "kind": "person",
-  "description": "Musical composition by La Monte Young",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q3539343"
   },
   "isSeed": false,
   "research": {
@@ -215626,24 +214651,6 @@
   }
  },
  {
-  "id": "west-side-story",
-  "name": "West Side Story",
-  "wikiTitle": "West Side Story",
-  "kind": "person",
-  "description": "Musical by Leonard Bernstein and Stephen Sondheim",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q669010"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
   "id": "westbam",
   "name": "WestBam",
   "wikiTitle": "WestBam",
@@ -217458,24 +216465,6 @@
   ],
   "ids": {
    "wikidata": "Q141619449"
-  },
-  "isSeed": false,
-  "research": {
-   "status": "done",
-   "lastResearched": "2026-11-19"
-  }
- },
- {
-  "id": "wind-instrument",
-  "name": "Wind instrument",
-  "wikiTitle": "Wind instrument",
-  "kind": "person",
-  "description": "Class of musical instruments with air resonator",
-  "origin": null,
-  "activeFrom": null,
-  "genres": [],
-  "ids": {
-   "wikidata": "Q173453"
   },
   "isSeed": false,
   "research": {

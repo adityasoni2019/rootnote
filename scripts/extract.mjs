@@ -46,6 +46,9 @@ export function infobox(wt) {
   return { type: m[1].trim().toLowerCase(), field };
 }
 
+// short descriptions of concept/work pages that the music-word test lets through ("Musical ornament", "Musical by Rodgers and Hammerstein")
+export const conceptDesc = sd => /^(?:musical|music)\b|^(?:a |the )?(?:form|technique|composition|style|term|genre|type|practice|method|class|brand|way|linear succession|particular combination|spontaneous|changes in)\b|\b(?:musical|music) (?:form|composition|work|technique|term|instrument|instruments|ornament|symbol|tuning|structure|style|trend|tradition|traditions|rhythms|idea|part|adaptation|melody|play)\b|^\d{4} musical\b/i.test(sd)
+  && !/\b(band|group|duo|trio|quartet|artist|singer|musician|rapper|composer|producer|orchestra|act|project|collective|performer|family|ensemble|collaboration|DJ|songwriter)\b/i.test(sd);
 export function artistMeta(page) {
   const wt = stripComments(page.wikitext);
   const sd = (wt.match(/\{\{\s*short description\s*\|([^}]*)\}\}/i) || [])[1]?.trim() || "";
@@ -57,6 +60,7 @@ export function artistMeta(page) {
   if (/album|song|single|film|television|genre|music genre|record label|company|festival|instrument/.test(ibType)) isArtist = false;
   if (/\b(television|film|theatre|theater|stage|record|music|talent|tv)\s+(producer|executive|presenter|host)\b|\bcomedian|\bactor\b|\bactress\b|\bpolitician|\bjournalist|\bwriter\b|\bcritic\b/i.test(sd) && !/\b(singer|musician|rapper|band|songwriter|composer|guitarist|drummer|dj)\b/i.test(sd)) isArtist = false;
   if (page.disambig || /^(list of|lists of)/i.test(page.title)) isArtist = false;
+  if (conceptDesc(sd)) isArtist = false;
   if (/\(album\)|\(song\)|\(film\)|\(EP\)|\(soundtrack\)/i.test(page.title)) isArtist = false;
   if (/genre|style of music|record label|album|song/i.test(sd) && !/(band|singer|musician|rapper|group|duo|composer|producer)/i.test(sd)) isArtist = false;
   const plain = v => v ? removeTemplates(v.replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, ""), true).replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/<br\s*\/?>/gi, ", ").replace(/<[^>]+>/g, "").replace(/''+/g, "").replace(/\s+/g, " ").replace(/^[\s,*]+|[\s,*]+$/g, "").trim() : "";
@@ -139,7 +143,7 @@ function plainWithLinks(raw) {
 }
 
 /** Returns candidate claims: {target, dir:'fwd'|'rev', sentence, section, refs:[cite], refInferred} */
-export function influenceCandidates(page) {
+export function influenceCandidates(page, opts = {}) {
   const { sents, refs } = sentencesOf(page.wikitext);
   const subj = page.title.replace(/\s*\(.*\)$/, ""), subjShort = subj.replace(/^The\s+/i, "");
   const out = [];
@@ -192,7 +196,7 @@ export function influenceCandidates(page) {
           if (/\bthan\b|\bnot\b|\brather\b|\bunlike\b/i.test(between)) continue;
           if (/[;:]|\s[–—]\s/.test(between)) continue;
           if (new RegExp("\\b" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(between)) dir = dir === "fwd" ? "rev" : "fwd";
-          if (h.passive) { const pre = plain.slice(Math.max(0, h.at - 90), h.at); const clause = pre.split(/[;:]|\.\s/).pop(); if (/\b(film|video|album|song|single|title|name|cover|artwork|track|record|EP|lyrics|tour|logo|design|book|show|documentary|music video|stage|outfit|costume|image|aesthetic|photo|poster|sleeve|play|musical|novel|series|episode|label|venue|club|festival|game)s?\b/i.test(clause)) continue; }
+          if (h.passive) { const pre = plain.slice(Math.max(0, h.at - 90), h.at); const clause = pre.split(/[;:]|\.\s/).pop(); if ((opts.album ? /\b(film|video|title|name|cover|artwork|tour|logo|design|book|show|documentary|music video|stage|outfit|costume|image|photo|poster|sleeve|play|musical|novel|series|episode|label|venue|club|festival|game)s?\b/i : /\b(film|video|album|song|single|title|name|cover|artwork|track|record|EP|lyrics|tour|logo|design|book|show|documentary|music video|stage|outfit|costume|image|aesthetic|photo|poster|sleeve|play|musical|novel|series|episode|label|venue|club|festival|game)s?\b/i).test(clause)) continue; } // album pages: "the album was influenced by X" is the point
         }
       } else {
         // link precedes every trigger: "X and Y were influenced by <subject>" / "X cited <subject> as an influence"
