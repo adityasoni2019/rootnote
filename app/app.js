@@ -287,7 +287,7 @@
     ["center", "Centre pull", 0, 0.12, 0.002, v => v === 0 ? "off" : Math.round(v / 0.012 * 100) + "%"],
     ["spacing", "Node spacing", 0, 60, 1, v => v + " px"]];
   const fp = $("forces");
-  fp.innerHTML = `<div class="fh"><b>Forces</b><button class="btn" id="freset">Reset</button></div>` + SL.map(([k, lab, mn, mx, st]) =>
+  fp.innerHTML = `<div class="fh"><b>Forces</b><span class="fha"><button class="btn" id="freset">Reset</button><button class="fmin" id="fmin" aria-label="Minimise forces panel" title="Minimise (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button></span></div>` + SL.map(([k, lab, mn, mx, st]) =>
     `<label class="fr" for="f-${k}"><span>${lab}</span><output id="o-${k}"></output></label><input type="range" id="f-${k}" min="${mn}" max="${mx}" step="${st}" value="${F[k]}">`).join("") +
     `<div class="fpre"><button class="btn" data-pre="tight">Dense</button><button class="btn" data-pre="def">Balanced</button><button class="btn" data-pre="loose">Airy</button></div>`;
   const PRE = { tight: { distance: 0.6, repel: 0.6, elastic: 0.6, center: 0.03, spacing: 4 }, def: FDEF, loose: { distance: 1.9, repel: 2.4, elastic: 0.2, center: 0.006, spacing: 22 } };
@@ -296,7 +296,11 @@
   SL.forEach(([k]) => $("f-" + k).addEventListener("input", ev => setF({ [k]: +ev.target.value })));
   $("freset").onclick = () => setF({ ...FDEF });
   fp.querySelectorAll("[data-pre]").forEach(b => b.onclick = () => setF({ ...PRE[b.dataset.pre] }));
-  $("ftog").onclick = () => { fp.hidden = !fp.hidden; $("ftog").setAttribute("aria-expanded", !fp.hidden); };
+  function showF(open) { fp.hidden = !open; $("ftog").setAttribute("aria-expanded", open); try { localStorage.setItem("rootnote-forces-open", open ? "1" : ""); } catch (e) {} }
+  $("ftog").onclick = () => showF(fp.hidden);
+  $("fmin").onclick = () => { showF(false); $("ftog").focus(); };
+  addEventListener("keydown", ev => { if (ev.key === "Escape" && !fp.hidden && fp.contains(document.activeElement)) { showF(false); $("ftog").focus(); } });
+  try { showF(localStorage.getItem("rootnote-forces-open") === "1"); } catch (e) { showF(false); }
   syncF();
 
   // ---------- boot
