@@ -1229,6 +1229,29 @@
   }
  },
  {
+  "id": "a-lin",
+  "name": "A-Lin",
+  "wikiTitle": "A-Lin",
+  "kind": "person",
+  "description": "Taiwanese singer and songwriter",
+  "origin": "Lingya, Kaohsiung, Taiwan",
+  "activeFrom": 2005,
+  "genres": [
+   "Mandopop",
+   "pop",
+   "rock",
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q703112"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "a-j-croce",
   "name": "A. J. Croce",
   "wikiTitle": "A. J. Croce",
@@ -2964,6 +2987,28 @@
   }
  },
  {
+  "id": "adriano-celentano",
+  "name": "Adriano Celentano",
+  "wikiTitle": "Adriano Celentano",
+  "kind": "person",
+  "description": "Italian musician and actor (born 1938)",
+  "origin": "Greco, Milan, Kingdom of Italy",
+  "activeFrom": 1957,
+  "genres": [
+   "Pop",
+   "disco",
+   "rock and roll"
+  ],
+  "ids": {
+   "wikidata": "Q199943"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "advent",
   "name": "Advent",
   "wikiTitle": "Advent (band)",
@@ -3306,6 +3351,29 @@
   ],
   "ids": {
    "wikidata": "Q173144"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "agnez-mo",
+  "name": "Agnez Mo",
+  "wikiTitle": "Agnez Mo",
+  "kind": "person",
+  "description": "Indonesian singer and actress (born 1986)",
+  "origin": "Jakarta, Indonesia",
+  "activeFrom": 1992,
+  "genres": [
+   "R&B",
+   "pop",
+   "hip-hop",
+   "Soul"
+  ],
+  "ids": {
+   "wikidata": "Q1362169"
   },
   "isSeed": false,
   "research": {
@@ -3772,6 +3840,26 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "aizat-amdan",
+  "name": "Aizat Amdan",
+  "wikiTitle": "Aizat Amdan",
+  "kind": "person",
+  "description": "Malaysian singer-songwriter",
+  "origin": "Kuala Lumpur, Malaysia",
+  "activeFrom": 2007,
+  "genres": [
+   "Folk"
+  ],
+  "ids": {
+   "wikidata": "Q4699421"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -5355,6 +5443,24 @@
   }
  },
  {
+  "id": "alexander-spendiaryan",
+  "name": "Alexander Spendiaryan",
+  "wikiTitle": "Alexander Spendiaryan",
+  "kind": "person",
+  "description": "Russian composer of Armenian descent",
+  "origin": "Kakhovka, Taurida Governorate, Russian Empire",
+  "activeFrom": 1889,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q969702"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "alexander-von-zemlinsky",
   "name": "Alexander von Zemlinsky",
   "wikiTitle": "Alexander von Zemlinsky",
@@ -6324,8 +6430,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -7314,6 +7420,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "ammar-el-sherei",
+  "name": "Ammar El Sherei",
+  "wikiTitle": "Ammar El Sherei",
+  "kind": "person",
+  "description": "Egyptian musical artist (1948–2012)",
+  "origin": "Samalut, Minya, Kingdom of Egypt",
+  "activeFrom": 1970,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q2118574"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -9225,6 +9349,29 @@
   }
  },
  {
+  "id": "anggun",
+  "name": "Anggun",
+  "wikiTitle": "Anggun",
+  "kind": "person",
+  "description": "Indonesian-French singer and actress (born 1974)",
+  "origin": "Jakarta, Indonesia",
+  "activeFrom": 1983,
+  "genres": [
+   "Pop",
+   "rock",
+   "world",
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q221310"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "angie-fisher",
   "name": "Angie Fisher",
   "wikiTitle": "Angie Fisher",
@@ -10238,6 +10385,24 @@
   }
  },
  {
+  "id": "anthony-burgess",
+  "name": "Anthony Burgess",
+  "wikiTitle": "Anthony Burgess",
+  "kind": "person",
+  "description": "English writer and composer (1917–1993)",
+  "origin": "Harpurhey, Manchester, England",
+  "activeFrom": 1935,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q217619"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "anthony-hamilton",
   "name": "Anthony Hamilton",
   "wikiTitle": "Anthony Hamilton (singer)",
@@ -10605,6 +10770,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "anton-diabelli",
+  "name": "Anton Diabelli",
+  "wikiTitle": "Anton Diabelli",
+  "kind": "person",
+  "description": "Austrian music publisher, editor and composer",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q160061"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -11083,6 +11266,24 @@
   ],
   "ids": {
    "wikidata": "Q2632762"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "aram-khachaturian",
+  "name": "Aram Khachaturian",
+  "wikiTitle": "Aram Khachaturian",
+  "kind": "person",
+  "description": "Soviet Armenian composer (1903–1978)",
+  "origin": "Tiflis or Kojori, Russian Empire",
+  "activeFrom": 1926,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q152293"
   },
   "isSeed": false,
   "research": {
@@ -12215,6 +12416,24 @@
   ],
   "ids": {
    "wikidata": "Q543545"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "arthur-rubinstein",
+  "name": "Arthur Rubinstein",
+  "wikiTitle": "Arthur Rubinstein",
+  "kind": "person",
+  "description": "Polish pianist (1887–1982)",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q183182"
   },
   "isSeed": false,
   "research": {
@@ -15401,6 +15620,24 @@
   }
  },
  {
+  "id": "baligh-hamdi",
+  "name": "Baligh Hamdi",
+  "wikiTitle": "Baligh Hamdi",
+  "kind": "person",
+  "description": "Egyptian composer (1931–1993)",
+  "origin": null,
+  "activeFrom": 1949,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q2880876"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "ballyhoo",
   "name": "Ballyhoo!",
   "wikiTitle": "Ballyhoo!",
@@ -18310,8 +18547,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -30883,6 +31120,24 @@
   }
  },
  {
+  "id": "carl-maria-von-weber",
+  "name": "Carl Maria von Weber",
+  "wikiTitle": "Carl Maria von Weber",
+  "kind": "person",
+  "description": "German composer (1786–1826)",
+  "origin": "Eutin, Prince-Bishopric of Lübeck, Holy Roman Empire",
+  "activeFrom": 1804,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q154812"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "carl-mcvoy",
   "name": "Carl McVoy",
   "wikiTitle": "Carl McVoy",
@@ -30953,6 +31208,24 @@
   ],
   "ids": {
    "wikidata": "Q310339"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "carl-philipp-emanuel-bach",
+  "name": "Carl Philipp Emanuel Bach",
+  "wikiTitle": "Carl Philipp Emanuel Bach",
+  "kind": "person",
+  "description": "German composer (1714–1788)",
+  "origin": "Weimar",
+  "activeFrom": 1732,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q76428"
   },
   "isSeed": false,
   "research": {
@@ -32905,6 +33178,28 @@
   }
  },
  {
+  "id": "cesaria-evora",
+  "name": "Cesária Évora",
+  "wikiTitle": "Cesária Évora",
+  "kind": "person",
+  "description": "Cape Verdean singer-songwriter (1941–2011)",
+  "origin": "Mindelo, Portuguese Cape Verde",
+  "activeFrom": 1959,
+  "genres": [
+   "Coladeira",
+   "folk",
+   "morna"
+  ],
+  "ids": {
+   "wikidata": "Q103759"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "cevin-key",
   "name": "CEvin Key",
   "wikiTitle": "CEvin Key",
@@ -33350,8 +33645,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -42611,6 +42906,27 @@
   }
  },
  {
+  "id": "cyndi-wang",
+  "name": "Cyndi Wang",
+  "wikiTitle": "Cyndi Wang",
+  "kind": "person",
+  "description": "Taiwanese actress and singer (born 1982)",
+  "origin": "Hsinchu, Taiwan",
+  "activeFrom": 2003,
+  "genres": [
+   "Mandopop",
+   "bubblegum pop"
+  ],
+  "ids": {
+   "wikidata": "Q696991"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "cyne",
   "name": "Cyne",
   "wikiTitle": "Cyne",
@@ -46438,6 +46754,29 @@
   "genres": [],
   "ids": {
    "wikidata": "Q3018002"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "david-guetta",
+  "name": "David Guetta",
+  "wikiTitle": "David Guetta",
+  "kind": "person",
+  "description": "French DJ (born 1967)",
+  "origin": "Paris, France",
+  "activeFrom": 1984,
+  "genres": [
+   "EDM",
+   "house",
+   "progressive house",
+   "dance-pop"
+  ],
+  "ids": {
+   "wikidata": "Q8298"
   },
   "isSeed": false,
   "research": {
@@ -51168,6 +51507,28 @@
   ],
   "ids": {
    "wikidata": "Q330020"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "dima-bilan",
+  "name": "Dima Bilan",
+  "wikiTitle": "Dima Bilan",
+  "kind": "person",
+  "description": "Russian singer and model (born 1981)",
+  "origin": "Maysky, Kabardino-Balkaria, Russia",
+  "activeFrom": 2000,
+  "genres": [
+   "Pop",
+   "R&B",
+   "soul"
+  ],
+  "ids": {
+   "wikidata": "Q42904"
   },
   "isSeed": false,
   "research": {
@@ -57587,6 +57948,29 @@
   }
  },
  {
+  "id": "eddie-murphy",
+  "name": "Eddie Murphy",
+  "wikiTitle": "Eddie Murphy",
+  "kind": "person",
+  "description": "American comedian, actor, and singer (born 1961)",
+  "origin": "New York City, U.S.",
+  "activeFrom": 1976,
+  "genres": [
+   "Observational comedy",
+   "musical comedy",
+   "blue comedy",
+   "black comedy"
+  ],
+  "ids": {
+   "wikidata": "Q43874"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "eddie-vedder",
   "name": "Eddie Vedder",
   "wikiTitle": "Eddie Vedder",
@@ -58016,6 +58400,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "edvard-mirzoyan",
+  "name": "Edvard Mirzoyan",
+  "wikiTitle": "Edvard Mirzoyan",
+  "kind": "person",
+  "description": "Armenian composer",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1289335"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -60802,6 +61204,27 @@
   }
  },
  {
+  "id": "enzo-jannacci",
+  "name": "Enzo Jannacci",
+  "wikiTitle": "Enzo Jannacci",
+  "kind": "person",
+  "description": "Italian singer-songwriter, pianist and actor",
+  "origin": "Milan, Kingdom of Italy",
+  "activeFrom": 1956,
+  "genres": [
+   "Folk music",
+   "pop music"
+  ],
+  "ids": {
+   "wikidata": "Q1046038"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "ephraim-lewis",
   "name": "Ephraim Lewis",
   "wikiTitle": "Ephraim Lewis",
@@ -61717,6 +62140,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "ernst-wilhelm-wolf",
+  "name": "Ernst Wilhelm Wolf",
+  "wikiTitle": "Ernst Wilhelm Wolf",
+  "kind": "person",
+  "description": "German composer (1735–1792)",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q506027"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -62673,6 +63114,29 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "eve-ai",
+  "name": "Eve Ai",
+  "wikiTitle": "Eve Ai",
+  "kind": "person",
+  "description": "Taiwanese singer-songwriter (born 1987)",
+  "origin": "Taiwan",
+  "activeFrom": 2010,
+  "genres": [
+   "Mandopop",
+   "Jazz",
+   "Soul",
+   "Reggae"
+  ],
+  "ids": {
+   "wikidata": "Q9330801"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -64778,8 +65242,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -67711,6 +68175,24 @@
   }
  },
  {
+  "id": "fox-the-fox",
+  "name": "Fox the Fox",
+  "wikiTitle": "Fox the Fox",
+  "kind": "group",
+  "description": "Dutch synth-pop band",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1440195"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "foxes",
   "name": "Foxes",
   "wikiTitle": "Foxes (singer)",
@@ -68656,6 +69138,24 @@
   }
  },
  {
+  "id": "franz-von-suppe",
+  "name": "Franz von Suppé",
+  "wikiTitle": "Franz von Suppé",
+  "kind": "person",
+  "description": "Austrian composer (1819–1895)",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q310431"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "franz-xaver-dressler",
   "name": "Franz Xaver Dressler",
   "wikiTitle": null,
@@ -68731,8 +69231,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -69293,6 +69793,24 @@
   "genres": [],
   "ids": {
    "wikidata": "Q9358"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "friedrich-wilhelm-rust",
+  "name": "Friedrich Wilhelm Rust",
+  "wikiTitle": "Friedrich Wilhelm Rust",
+  "kind": "person",
+  "description": "German violinist, pianist and composer (1739–1796)",
+  "origin": "Wörlitz, Anhalt-Dessau, Holy Roman Empire",
+  "activeFrom": 1757,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q315207"
   },
   "isSeed": false,
   "research": {
@@ -70463,6 +70981,24 @@
   ],
   "ids": {
    "wikidata": "Q44606"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "gaetano-donizetti",
+  "name": "Gaetano Donizetti",
+  "wikiTitle": "Gaetano Donizetti",
+  "kind": "person",
+  "description": "Italian opera composer (1797–1848)",
+  "origin": "Bergamo, Cisalpine Republic",
+  "activeFrom": 1815,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q101698"
   },
   "isSeed": false,
   "research": {
@@ -72248,6 +72784,24 @@
   }
  },
  {
+  "id": "georg-benda",
+  "name": "Georg Benda",
+  "wikiTitle": "Georg Benda",
+  "kind": "person",
+  "description": "Czech composer and violinist (1722–1795)",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q213535"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "georg-bohm",
   "name": "Georg Böhm",
   "wikiTitle": "Georg Böhm",
@@ -73979,6 +74533,24 @@
   }
  },
  {
+  "id": "giorgio-gaber",
+  "name": "Giorgio Gaber",
+  "wikiTitle": "Giorgio Gaber",
+  "kind": "person",
+  "description": null,
+  "origin": "Milan, Lombardy, Kingdom of Italy",
+  "activeFrom": 1958,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1010602"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "giorgio-moroder",
   "name": "Giorgio Moroder",
   "wikiTitle": "Giorgio Moroder",
@@ -74400,6 +74972,24 @@
   "genres": [],
   "ids": {
    "wikidata": "Q207532"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "giuseppe-verdi",
+  "name": "Giuseppe Verdi",
+  "wikiTitle": "Giuseppe Verdi",
+  "kind": "person",
+  "description": "Italian composer (1813–1901)",
+  "origin": "Le Roncole, French Empire",
+  "activeFrom": 1831,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q7317"
   },
   "isSeed": false,
   "research": {
@@ -78805,6 +79395,26 @@
   }
  },
  {
+  "id": "hande-yener",
+  "name": "Hande Yener",
+  "wikiTitle": "Hande Yener",
+  "kind": "person",
+  "description": "Turkish singer and songwriter (born 1973)",
+  "origin": "Kadıköy, Istanbul, Turkey",
+  "activeFrom": 1994,
+  "genres": [
+   "electropop"
+  ],
+  "ids": {
+   "wikidata": "Q82199"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "hank-ballard",
   "name": "Hank Ballard",
   "wikiTitle": "Hank Ballard",
@@ -81987,8 +82597,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -88748,6 +89358,24 @@
   }
  },
  {
+  "id": "jacques-offenbach",
+  "name": "Jacques Offenbach",
+  "wikiTitle": "Jacques Offenbach",
+  "kind": "person",
+  "description": "German-born French composer (1819–1880)",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q41555"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "jacquie-lee",
   "name": "Jacquie Lee",
   "wikiTitle": "Jacquie Lee",
@@ -92187,6 +92815,24 @@
   }
  },
  {
+  "id": "jean-philippe-rameau",
+  "name": "Jean-Philippe Rameau",
+  "wikiTitle": "Jean-Philippe Rameau",
+  "kind": "person",
+  "description": "French composer and music theorist (1683–1764)",
+  "origin": "Dijon, Kingdom of France",
+  "activeFrom": 1701,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1145"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "jeanette",
   "name": "Jeanette",
   "wikiTitle": "Jeanette (Spanish singer)",
@@ -92778,8 +93424,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -95638,6 +96284,29 @@
   }
  },
  {
+  "id": "jisoo",
+  "name": "Jisoo",
+  "wikiTitle": "Jisoo",
+  "kind": "person",
+  "description": "South Korean singer and actress (born 1995)",
+  "origin": "Gunpo, South Korea",
+  "activeFrom": 2016,
+  "genres": [
+   "K-pop",
+   "dance-pop",
+   "hip hop",
+   "trap"
+  ],
+  "ids": {
+   "wikidata": "Q27655361"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "jitters",
   "name": "Jitters",
   "wikiTitle": "Jitters (band)",
@@ -97305,6 +97974,24 @@
   }
  },
  {
+  "id": "johann-gottfried-muthel",
+  "name": "Johann Gottfried Müthel",
+  "wikiTitle": "Johann Gottfried Müthel",
+  "kind": "person",
+  "description": "German composer, organist and harpsichordist (1728 - 1788)",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q215995"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "johann-hermann-schein",
   "name": "Johann Hermann Schein",
   "wikiTitle": "Johann Hermann Schein",
@@ -97320,6 +98007,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "johann-nepomuk-hummel",
+  "name": "Johann Nepomuk Hummel",
+  "wikiTitle": "Johann Nepomuk Hummel",
+  "kind": "person",
+  "description": "Austrian composer and pianist (1778–1837)",
+  "origin": "Pressburg, Kingdom of Hungary, (now Bratislava, Slovakia)",
+  "activeFrom": 1796,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q151953"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -99733,6 +100438,28 @@
   }
  },
  {
+  "id": "johnny-hallyday",
+  "name": "Johnny Hallyday",
+  "wikiTitle": "Johnny Hallyday",
+  "kind": "person",
+  "description": "French musician and actor (1943–2017)",
+  "origin": "Paris, France",
+  "activeFrom": 1955,
+  "genres": [
+   "Rock and roll",
+   "pop",
+   "yé-yé"
+  ],
+  "ids": {
+   "wikidata": "Q212015"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "johnny-hartman",
   "name": "Johnny Hartman",
   "wikiTitle": "Johnny Hartman",
@@ -99967,6 +100694,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "johnny-mercer",
+  "name": "Johnny Mercer",
+  "wikiTitle": "Johnny Mercer",
+  "kind": "person",
+  "description": "American lyricist, songwriter, singer (1909–1976)",
+  "origin": "Savannah, Georgia, U.S.",
+  "activeFrom": 1930,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q363698"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -100360,6 +101105,27 @@
   ],
   "ids": {
    "wikidata": "Q24174947"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "jolin-tsai",
+  "name": "Jolin Tsai",
+  "wikiTitle": "Jolin Tsai",
+  "kind": "person",
+  "description": "Taiwanese singer, songwriter, and actress (born 1980)",
+  "origin": "Taipei, Taiwan",
+  "activeFrom": 1999,
+  "genres": [
+   "Pop",
+   "dance"
+  ],
+  "ids": {
+   "wikidata": "Q51101"
   },
   "isSeed": false,
   "research": {
@@ -109824,6 +110590,24 @@
   }
  },
  {
+  "id": "komitas",
+  "name": "Komitas",
+  "wikiTitle": "Komitas",
+  "kind": "person",
+  "description": "Armenian composer and priest (1869–1935)",
+  "origin": "Kütahya, Ottoman Empire",
+  "activeFrom": 1891,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q351670"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "kommunity-fk",
   "name": "Kommunity FK",
   "wikiTitle": "Kommunity FK",
@@ -109843,6 +110627,29 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "konstantin-meladze",
+  "name": "Konstantin Meladze",
+  "wikiTitle": "Konstantin Meladze",
+  "kind": "person",
+  "description": "Georgian-born Ukrainian and Russian composer and producer (born 1963)",
+  "origin": null,
+  "activeFrom": 1981,
+  "genres": [
+   "Pop",
+   "art rock",
+   "Eurodance",
+   "Europop"
+  ],
+  "ids": {
+   "wikidata": "Q1990094"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -110705,6 +111512,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "kurt-weill",
+  "name": "Kurt Weill",
+  "wikiTitle": "Kurt Weill",
+  "kind": "person",
+  "description": "German composer (1900–1950)",
+  "origin": "Dessau, Saxony",
+  "activeFrom": 1918,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q55004"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -112051,6 +112876,26 @@
   }
  },
  {
+  "id": "lala-hsu",
+  "name": "Lala Hsu",
+  "wikiTitle": "Lala Hsu",
+  "kind": "person",
+  "description": "Taiwanese singer-songwriter (born 1984)",
+  "origin": "Hualien County, Taiwan",
+  "activeFrom": 2008,
+  "genres": [
+   "Mandopop"
+  ],
+  "ids": {
+   "wikidata": "Q4120795"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "lalah-hathaway",
   "name": "Lalah Hathaway",
   "wikiTitle": "Lalah Hathaway",
@@ -112973,6 +113818,28 @@
   }
  },
  {
+  "id": "laura-pausini",
+  "name": "Laura Pausini",
+  "wikiTitle": "Laura Pausini",
+  "kind": "person",
+  "description": "Italian singer (born 1974)",
+  "origin": "Faenza, Emilia-Romagna, Italy",
+  "activeFrom": 1993,
+  "genres": [
+   "Pop",
+   "Latin pop",
+   "pop rock"
+  ],
+  "ids": {
+   "wikidata": "Q170697"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "lauren-anderson",
   "name": "Lauren Anderson",
   "wikiTitle": "Lauren Anderson (musician)",
@@ -113337,6 +114204,28 @@
   ],
   "ids": {
    "wikidata": "Q124031645"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "layal-abboud",
+  "name": "Layal Abboud",
+  "wikiTitle": "Layal Abboud",
+  "kind": "person",
+  "description": "Lebanese pop singer (born 1982)",
+  "origin": null,
+  "activeFrom": 2007,
+  "genres": [
+   "Arabic pop",
+   "Lebanese folk",
+   "dance"
+  ],
+  "ids": {
+   "wikidata": "Q12237722"
   },
   "isSeed": false,
   "research": {
@@ -117167,6 +118056,29 @@
   }
  },
  {
+  "id": "lisa-gerrard",
+  "name": "Lisa Gerrard",
+  "wikiTitle": "Lisa Gerrard",
+  "kind": "person",
+  "description": "Australian musician, singer and composer (born 1961)",
+  "origin": "Melbourne, Victoria, Australia",
+  "activeFrom": 1980,
+  "genres": [
+   "Avant-garde",
+   "neoclassical dark wave",
+   "new-age",
+   "ethereal wave"
+  ],
+  "ids": {
+   "wikidata": "Q40580"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "lisa-heller",
   "name": "Lisa Heller",
   "wikiTitle": "Lisa Heller",
@@ -118839,6 +119751,28 @@
   }
  },
  {
+  "id": "lordi",
+  "name": "Lordi",
+  "wikiTitle": "Lordi",
+  "kind": "group",
+  "description": "Finnish rock band",
+  "origin": "Rovaniemi, Finland",
+  "activeFrom": 1992,
+  "genres": [
+   "Hard rock",
+   "heavy metal",
+   "shock rock"
+  ],
+  "ids": {
+   "wikidata": "Q23471"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "lorenzo-hierrezuelo",
   "name": "Lorenzo Hierrezuelo",
   "wikiTitle": "Lorenzo Hierrezuelo",
@@ -119633,6 +120567,26 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "louis-marchand",
+  "name": "Louis Marchand",
+  "wikiTitle": "Louis Marchand",
+  "kind": "person",
+  "description": null,
+  "origin": "France",
+  "activeFrom": 1687,
+  "genres": [
+   "Baroque"
+  ],
+  "ids": {
+   "wikidata": "Q448822"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -122538,6 +123492,24 @@
   }
  },
  {
+  "id": "maia-lee",
+  "name": "Maia Lee",
+  "wikiTitle": "Maia Lee",
+  "kind": "person",
+  "description": "Singaporean singer (born 1983)",
+  "origin": "Singapore",
+  "activeFrom": 2004,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q6735222"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "maire-nic-dhonnchadha",
   "name": "Máire Nic Dhonnchadha",
   "wikiTitle": null,
@@ -124846,8 +125818,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -133285,6 +134257,24 @@
   }
  },
  {
+  "id": "mikhail-boyarsky",
+  "name": "Mikhail Boyarsky",
+  "wikiTitle": "Mikhail Boyarsky",
+  "kind": "person",
+  "description": "Russian actor and singer (born 1949)",
+  "origin": "Leningrad, RSFSR, Soviet Union",
+  "activeFrom": 1973,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q544641"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "mikhail-glinka",
   "name": "Mikhail Glinka",
   "wikiTitle": "Mikhail Glinka",
@@ -134138,6 +135128,28 @@
   }
  },
  {
+  "id": "misha-omar",
+  "name": "Misha Omar",
+  "wikiTitle": "Misha Omar",
+  "kind": "person",
+  "description": "Malaysian singer, songwriter and actress (born 1982)",
+  "origin": "Kota Bharu, Kelantan, Malaysia",
+  "activeFrom": 2002,
+  "genres": [
+   "Pop",
+   "R&B",
+   "pop rock"
+  ],
+  "ids": {
+   "wikidata": "Q9033634"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "misono",
   "name": "Misono",
   "wikiTitle": "Misono",
@@ -134961,6 +135973,29 @@
   ],
   "ids": {
    "wikidata": "Q3859954"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "modern-talking",
+  "name": "Modern Talking",
+  "wikiTitle": "Modern Talking",
+  "kind": "group",
+  "description": "German pop duo",
+  "origin": "West Berlin",
+  "activeFrom": null,
+  "genres": [
+   "Europop",
+   "synth-pop",
+   "dance-pop",
+   "Eurodisco"
+  ],
+  "ids": {
+   "wikidata": "Q27417"
   },
   "isSeed": false,
   "research": {
@@ -137112,6 +138147,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "musical-ensemble",
+  "name": "Musical ensemble",
+  "wikiTitle": "Musical ensemble",
+  "kind": "group",
+  "description": "Instrumental and/or vocal music group",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q2088357"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -140676,6 +141729,26 @@
   }
  },
  {
+  "id": "nicholas-teo",
+  "name": "Nicholas Teo",
+  "wikiTitle": "Nicholas Teo",
+  "kind": "person",
+  "description": "Malaysian Chinese singer (born 1981)",
+  "origin": "Malaysia",
+  "activeFrom": 2004,
+  "genres": [
+   "Mandopop"
+  ],
+  "ids": {
+   "wikidata": "Q707157"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "nick-barker-drummer",
   "name": "Nick Barker (drummer)",
   "wikiTitle": "Nick Barker (drummer)",
@@ -142928,6 +144001,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "norman-lear",
+  "name": "Norman Lear",
+  "wikiTitle": "Norman Lear",
+  "kind": "person",
+  "description": "American screenwriter and producer (1922–2023)",
+  "origin": "New Haven, Connecticut, U.S.",
+  "activeFrom": 1946,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1270283"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -154486,6 +155577,27 @@
   }
  },
  {
+  "id": "psy",
+  "name": "Psy",
+  "wikiTitle": "Psy",
+  "kind": "person",
+  "description": "South Korean singer (born 1977)",
+  "origin": "Seoul, South Korea",
+  "activeFrom": 1999,
+  "genres": [
+   "K-pop",
+   "hip-hop"
+  ],
+  "ids": {
+   "wikidata": "Q20150"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "psychedelic-porn-crumpets",
   "name": "Psychedelic Porn Crumpets",
   "wikiTitle": "Psychedelic Porn Crumpets",
@@ -154980,6 +156092,29 @@
   ],
   "ids": {
    "wikidata": "Q2712704"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "pussy-riot",
+  "name": "Pussy Riot",
+  "wikiTitle": "Pussy Riot",
+  "kind": "person",
+  "description": "Russian punk-rock collective",
+  "origin": "Moscow, Russia (currently in exile)",
+  "activeFrom": 2011,
+  "genres": [
+   "Protest music",
+   "pop",
+   "punk rock",
+   "hardcore punk"
+  ],
+  "ids": {
+   "wikidata": "Q7551"
   },
   "isSeed": false,
   "research": {
@@ -155821,8 +156956,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -156499,6 +157634,26 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "rainie-yang",
+  "name": "Rainie Yang",
+  "wikiTitle": "Rainie Yang",
+  "kind": "person",
+  "description": "Taiwanese actress and singer (born 1984)",
+  "origin": "Taipei, Taiwan",
+  "activeFrom": 2000,
+  "genres": [
+   "Mandopop"
+  ],
+  "ids": {
+   "wikidata": "Q253702"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -162225,8 +163380,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -163659,6 +164814,24 @@
   }
  },
  {
+  "id": "romanos-melikian",
+  "name": "Romanos Melikian",
+  "wikiTitle": "Romanos Melikian",
+  "kind": "person",
+  "description": "Armenian composer",
+  "origin": "Kizlyar, Russian Empire",
+  "activeFrom": 1901,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q2082805"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "romanthony",
   "name": "Romanthony",
   "wikiTitle": "Romanthony",
@@ -164472,6 +165645,28 @@
   ],
   "ids": {
    "wikidata": "Q7367531"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "rose",
+  "name": "Rosé",
+  "wikiTitle": "Rosé (singer)",
+  "kind": "person",
+  "description": "New Zealand and South Korean singer (born 1997)",
+  "origin": "Seoul, South Korea",
+  "activeFrom": 2015,
+  "genres": [
+   "Pop",
+   "pop-punk",
+   "K-pop"
+  ],
+  "ids": {
+   "wikidata": "Q27655344"
   },
   "isSeed": false,
   "research": {
@@ -166180,6 +167375,28 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "sabah",
+  "name": "Sabah",
+  "wikiTitle": "Sabah (singer)",
+  "kind": "person",
+  "description": "Lebanese singer and actress (1927–2014)",
+  "origin": "Bdadoun, Mount Lebanon, Lebanon",
+  "activeFrom": 1945,
+  "genres": [
+   "Mawwal",
+   "shaabi",
+   "pop"
+  ],
+  "ids": {
+   "wikidata": "Q2600118"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -168287,8 +169504,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -170775,6 +171992,29 @@
   }
  },
  {
+  "id": "seth-macfarlane",
+  "name": "Seth MacFarlane",
+  "wikiTitle": "Seth MacFarlane",
+  "kind": "person",
+  "description": "American actor, animator, filmmaker, and singer (born 1973)",
+  "origin": "Kent, Connecticut, U.S.",
+  "activeFrom": 1995,
+  "genres": [
+   "Traditional pop",
+   "easy listening",
+   "jazz",
+   "show tune"
+  ],
+  "ids": {
+   "wikidata": "Q188492"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
   "id": "seulgi",
   "name": "Seulgi",
   "wikiTitle": "Seulgi",
@@ -171974,6 +173214,29 @@
   ],
   "ids": {
    "wikidata": "Q2277708"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "sheila-chandra",
+  "name": "Sheila Chandra",
+  "wikiTitle": "Sheila Chandra",
+  "kind": "person",
+  "description": "English pop singer",
+  "origin": "Waterloo, London, England",
+  "activeFrom": 1981,
+  "genres": [
+   "Pop",
+   "world fusion",
+   "world beat",
+   "house"
+  ],
+  "ids": {
+   "wikidata": "Q458961"
   },
   "isSeed": false,
   "research": {
@@ -174074,6 +175337,29 @@
   ],
   "ids": {
    "wikidata": "Q26702498"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "siti-nurhaliza",
+  "name": "Siti Nurhaliza",
+  "wikiTitle": "Siti Nurhaliza",
+  "kind": "person",
+  "description": "Malaysian singer-songwriter and actress (born 1979)",
+  "origin": "Kampung Awah, Pahang, Malaysia",
+  "activeFrom": 1995,
+  "genres": [
+   "Pop",
+   "Irama Malaysia",
+   "R&B",
+   "rock"
+  ],
+  "ids": {
+   "wikidata": "Q2725555"
   },
   "isSeed": false,
   "research": {
@@ -177004,6 +178290,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "soo-wincci",
+  "name": "Soo Wincci",
+  "wikiTitle": "Soo Wincci",
+  "kind": "person",
+  "description": "Malaysian singer, actress and model (born 1985)",
+  "origin": "Petaling Jaya, Selangor, Malaysia",
+  "activeFrom": 2004,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q7562632"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -182044,6 +183348,26 @@
   }
  },
  {
+  "id": "sudirman",
+  "name": "Sudirman",
+  "wikiTitle": "Sudirman (singer)",
+  "kind": "person",
+  "description": "Malaysian singer and songwriter (1954–1992)",
+  "origin": "Temerloh, Pahang, Federation of Malaya (now Malaysia)",
+  "activeFrom": 1976,
+  "genres": [
+   "Malaysian Pop"
+  ],
+  "ids": {
+   "wikidata": "Q7633880"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "suede",
   "name": "Suede",
   "wikiTitle": "Suede (band)",
@@ -182591,6 +183915,27 @@
   }
  },
  {
+  "id": "sun-sheng-xi",
+  "name": "Sun Sheng Xi",
+  "wikiTitle": "Sun Sheng Xi",
+  "kind": "person",
+  "description": "Taiwanese-South Korean singer, songwriter and record producer",
+  "origin": "Gangneung, Gangwon-do, South Korea",
+  "activeFrom": 2013,
+  "genres": [
+   "Pop",
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q15933025"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "sunn-o",
   "name": "Sunn O)))",
   "wikiTitle": "Sunn O)))",
@@ -183058,8 +184403,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -201668,8 +203013,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -209493,8 +210838,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
@@ -210821,6 +212166,27 @@
   }
  },
  {
+  "id": "valery-meladze",
+  "name": "Valery Meladze",
+  "wikiTitle": "Valery Meladze",
+  "kind": "person",
+  "description": "Russian singer (born 1965)",
+  "origin": "Batumi, Georgian SSR, Soviet Union (now Georgia)",
+  "activeFrom": 1989,
+  "genres": [
+   "art rock",
+   "pop rock"
+  ],
+  "ids": {
+   "wikidata": "Q2086086"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "valley-lodge",
   "name": "Valley Lodge",
   "wikiTitle": "Valley Lodge (band)",
@@ -212128,6 +213494,29 @@
   ],
   "ids": {
    "wikidata": "Q3558267"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-19"
+  }
+ },
+ {
+  "id": "viktor-tsoi",
+  "name": "Viktor Tsoi",
+  "wikiTitle": "Viktor Tsoi",
+  "kind": "person",
+  "description": "Soviet musician and actor (1962–1990)",
+  "origin": "Leningrad, Russian SFSR, Soviet Union",
+  "activeFrom": 1978,
+  "genres": [
+   "Rock",
+   "pop",
+   "post-punk",
+   "new wave"
+  ],
+  "ids": {
+   "wikidata": "Q487125"
   },
   "isSeed": false,
   "research": {
@@ -216248,8 +217637,8 @@
   },
   "isSeed": false,
   "research": {
-   "status": "leaf",
-   "lastResearched": null
+   "status": "done",
+   "lastResearched": "2026-11-19"
   }
  },
  {
