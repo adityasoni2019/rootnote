@@ -372997,13 +372997,93 @@
   "addedOn": "2026-11-19"
  },
  {
+  "id": "inf-cher--john-frusciante",
+  "from": "cher",
+  "to": "john-frusciante",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sx"
+  ],
+  "verified": [
+   {
+    "excerpt": "we might have oboz on it too or bassoons yeah yeah yeah there's really cool Orchestra stuff yeah yeah that was inspired by uh sunny and Cher right from",
+    "url": "https://www.youtube.com/watch?v=RSM6P7YYwMg&t=1076s",
+    "outlet": "Broken Record Podcast · John Frusciante of the Red Hot Chili Peppers Returns, Part 4 | Broken Record (Hosted by Rick Rubin)",
+    "tier": "A",
+    "citedUrl": "https://www.youtube.com/watch?v=RSM6P7YYwMg&t=1076s"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-fairport-convention--neurosis",
+  "from": "fairport-convention",
+  "to": "neurosis",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sy"
+  ],
+  "verified": [
+   {
+    "excerpt": "British folk Revival that was happening in the' 60s and early 70s one of my favorite bands of that was Fairport convention their kind of quintessential",
+    "url": "https://www.youtube.com/watch?v=-BbHhYiofXY&t=506s",
+    "outlet": "REVOLVER · 11 Great Non-Metal Albums for Metalheads | Neurosis Singer Steve Von Till's Picks",
+    "tier": "A",
+    "citedUrl": "https://www.youtube.com/watch?v=-BbHhYiofXY&t=506s"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-bob-marley--shakira",
+  "from": "bob-marley",
+  "to": "shakira",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6sz"
+  ],
+  "verified": [
+   {
+    "excerpt": "-Yeah. I originally started going to the Bahamas because of this legendary studio where some of my favorite bands used to record, like Zeppelin and The Cure and Bob Marley, as well.",
+    "url": "https://www.youtube.com/watch?v=6ApMW9yr9hI&t=97s",
+    "outlet": "The Tonight Show Starring Jimmy Fallon · Shakira on Starting Out as a Rock Singer | Fallon Flashback (Late Night with Jimmy Fallon)",
+    "tier": "A",
+    "citedUrl": "https://www.youtube.com/watch?v=6ApMW9yr9hI&t=97s"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-sonny-rollins--billy-sheehan",
+  "from": "sonny-rollins",
+  "to": "billy-sheehan",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6t0"
+  ],
+  "verified": [
+   {
+    "excerpt": "course but sax - I was a big fan of a lot of Sonny Rollins Eddie Harris guys like to have I love very much so I tried",
+    "url": "https://www.youtube.com/watch?v=eIwReufMv-w&t=1155s",
+    "outlet": "The Sessions Panel · BILLY SHEEHAN - Bassist, Singer, Songwriter (David Lee Roth, Mr. Big, Niacin, Steve Vai)",
+    "tier": "A",
+    "citedUrl": "https://www.youtube.com/watch?v=eIwReufMv-w&t=1155s"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
   "id": "inf-bjork--mitski",
   "from": "bjork",
   "to": "mitski",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sx"
+   "src-6t1"
   ],
   "verified": [
    {
@@ -373023,7 +373103,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6sy"
+   "src-6t2"
   ],
   "verified": [
    {
@@ -373043,7 +373123,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6sz"
+   "src-6t3"
   ],
   "verified": [
    {
@@ -373063,7 +373143,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t0"
+   "src-6t4"
   ],
   "verified": [
    {
@@ -373083,7 +373163,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t1"
+   "src-6t5"
   ],
   "verified": [
    {
@@ -373103,7 +373183,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t2"
+   "src-6t6"
   ],
   "verified": [
    {
@@ -373123,7 +373203,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t3"
+   "src-6t7"
   ],
   "verified": [
    {
@@ -373143,7 +373223,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t4"
+   "src-6t8"
   ],
   "verified": [
    {
@@ -373163,7 +373243,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t5"
+   "src-6t9"
   ],
   "verified": [
    {
@@ -373183,7 +373263,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t6"
+   "src-6ta"
   ],
   "verified": [
    {
@@ -373203,7 +373283,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t7"
+   "src-6tb"
   ],
   "verified": [
    {
@@ -373223,7 +373303,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t8"
+   "src-6tc"
   ],
   "verified": [
    {
@@ -373243,8 +373323,8 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t9",
-   "src-6tc"
+   "src-6td",
+   "src-6tg"
   ],
   "verified": [
    {
@@ -373271,7 +373351,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6ta"
+   "src-6te"
   ],
   "verified": [
    {
@@ -373291,7 +373371,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6tb"
+   "src-6tf"
   ],
   "verified": [
    {
@@ -373311,7 +373391,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6td"
+   "src-6th"
   ],
   "verified": [
    {
@@ -373331,7 +373411,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6te"
+   "src-6ti"
   ],
   "verified": [
    {

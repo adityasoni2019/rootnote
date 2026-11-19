@@ -277380,6 +277380,102 @@
  },
  {
   "id": "src-6sx",
+  "type": "video",
+  "outlet": "Broken Record Podcast",
+  "title": "John Frusciante of the Red Hot Chili Peppers Returns, Part 4 | Broken Record (Hosted by Rick Rubin)",
+  "section": null,
+  "url": "https://www.youtube.com/watch?v=RSM6P7YYwMg&t=1076s",
+  "excerpt": "we might have oboz on it too or bassoons yeah yeah yeah there's really cool Orchestra stuff yeah yeah that was inspired by uh sunny and Cher right from",
+  "cites": [
+   {
+    "url": "https://www.youtube.com/watch?v=RSM6P7YYwMg&t=1076s",
+    "title": "John Frusciante of the Red Hot Chili Peppers Returns, Part 4 | Broken Record (Hosted by Rick Rubin)",
+    "outlet": "Broken Record Podcast",
+    "date": "accessed 2026-11-19",
+    "author": null,
+    "archiveUrl": null,
+    "note": null
+   }
+  ],
+  "citeAttached": "self",
+  "tier": "A",
+  "kind": "yt",
+  "accessedOn": "2026-11-19"
+ },
+ {
+  "id": "src-6sy",
+  "type": "video",
+  "outlet": "REVOLVER",
+  "title": "11 Great Non-Metal Albums for Metalheads | Neurosis Singer Steve Von Till's Picks",
+  "section": null,
+  "url": "https://www.youtube.com/watch?v=-BbHhYiofXY&t=506s",
+  "excerpt": "British folk Revival that was happening in the' 60s and early 70s one of my favorite bands of that was Fairport convention their kind of quintessential",
+  "cites": [
+   {
+    "url": "https://www.youtube.com/watch?v=-BbHhYiofXY&t=506s",
+    "title": "11 Great Non-Metal Albums for Metalheads | Neurosis Singer Steve Von Till's Picks",
+    "outlet": "REVOLVER",
+    "date": "accessed 2026-11-19",
+    "author": null,
+    "archiveUrl": null,
+    "note": null
+   }
+  ],
+  "citeAttached": "self",
+  "tier": "A",
+  "kind": "yt",
+  "accessedOn": "2026-11-19"
+ },
+ {
+  "id": "src-6sz",
+  "type": "video",
+  "outlet": "The Tonight Show Starring Jimmy Fallon",
+  "title": "Shakira on Starting Out as a Rock Singer | Fallon Flashback (Late Night with Jimmy Fallon)",
+  "section": null,
+  "url": "https://www.youtube.com/watch?v=6ApMW9yr9hI&t=97s",
+  "excerpt": "-Yeah. I originally started going to the Bahamas because of this legendary studio where some of my favorite bands used to record, like Zeppelin and The Cure and Bob Marley, as well.",
+  "cites": [
+   {
+    "url": "https://www.youtube.com/watch?v=6ApMW9yr9hI&t=97s",
+    "title": "Shakira on Starting Out as a Rock Singer | Fallon Flashback (Late Night with Jimmy Fallon)",
+    "outlet": "The Tonight Show Starring Jimmy Fallon",
+    "date": "accessed 2026-11-19",
+    "author": null,
+    "archiveUrl": null,
+    "note": null
+   }
+  ],
+  "citeAttached": "self",
+  "tier": "A",
+  "kind": "yt",
+  "accessedOn": "2026-11-19"
+ },
+ {
+  "id": "src-6t0",
+  "type": "video",
+  "outlet": "The Sessions Panel",
+  "title": "BILLY SHEEHAN - Bassist, Singer, Songwriter (David Lee Roth, Mr. Big, Niacin, Steve Vai)",
+  "section": null,
+  "url": "https://www.youtube.com/watch?v=eIwReufMv-w&t=1155s",
+  "excerpt": "course but sax - I was a big fan of a lot of Sonny Rollins Eddie Harris guys like to have I love very much so I tried",
+  "cites": [
+   {
+    "url": "https://www.youtube.com/watch?v=eIwReufMv-w&t=1155s",
+    "title": "BILLY SHEEHAN - Bassist, Singer, Songwriter (David Lee Roth, Mr. Big, Niacin, Steve Vai)",
+    "outlet": "The Sessions Panel",
+    "date": "accessed 2026-11-19",
+    "author": null,
+    "archiveUrl": null,
+    "note": null
+   }
+  ],
+  "citeAttached": "self",
+  "tier": "A",
+  "kind": "yt",
+  "accessedOn": "2026-11-19"
+ },
+ {
+  "id": "src-6t1",
   "type": "article",
   "outlet": "The Skinny",
   "title": "Peripheral Vision: Mitski Interviewed",
@@ -277403,7 +277499,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6sy",
+  "id": "src-6t2",
   "type": "article",
   "outlet": "Far Out",
   "title": "The artists who inspire Mitski",
@@ -277427,7 +277523,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6sz",
+  "id": "src-6t3",
   "type": "article",
   "outlet": "Far Out",
   "title": "The artists who inspire Mitski",
@@ -277451,7 +277547,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t0",
+  "id": "src-6t4",
   "type": "article",
   "outlet": "Far Out",
   "title": "The artists who inspired Mitski to greatness",
@@ -277475,7 +277571,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t1",
+  "id": "src-6t5",
   "type": "article",
   "outlet": "Far Out",
   "title": "“Iggy Pop is one of my heroes”: How punk inspired Mitski",
@@ -277499,7 +277595,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t2",
+  "id": "src-6t6",
   "type": "article",
   "outlet": "The Line of Best Fit",
   "title": "\"Cool sounding music for losers\": Best Fit speaks to Tame Impala",
@@ -277523,7 +277619,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t3",
+  "id": "src-6t7",
   "type": "article",
   "outlet": "Louder",
   "title": "Tame Impala Talk Influences, Labels and Kylie Minogue!",
@@ -277547,7 +277643,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t4",
+  "id": "src-6t8",
   "type": "article",
   "outlet": "Far Out",
   "title": "The album that made Kevin Parker want to make music",
@@ -277571,7 +277667,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t5",
+  "id": "src-6t9",
   "type": "article",
   "outlet": "Far Out",
   "title": "Justin Vernon's favourite songwriters of all time",
@@ -277595,7 +277691,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t6",
+  "id": "src-6ta",
   "type": "article",
   "outlet": "Far Out",
   "title": "Justin Vernon's favourite songwriters of all time",
@@ -277619,7 +277715,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t7",
+  "id": "src-6tb",
   "type": "article",
   "outlet": "Far Out",
   "title": "Justin Vernon's favourite songwriters of all time",
@@ -277643,7 +277739,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t8",
+  "id": "src-6tc",
   "type": "article",
   "outlet": "Mixmag",
   "title": "How Fred again.. hit the big time by turning his life into a symphony",
@@ -277667,7 +277763,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6t9",
+  "id": "src-6td",
   "type": "article",
   "outlet": "Grammy.com",
   "title": "X’s Mark The Spot: How Cigarettes After Sex Turn Difficult Memories Into Dreamy Nostalgia",
@@ -277691,7 +277787,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6ta",
+  "id": "src-6te",
   "type": "article",
   "outlet": "Grammy.com",
   "title": "X’s Mark The Spot: How Cigarettes After Sex Turn Difficult Memories Into Dreamy Nostalgia",
@@ -277715,7 +277811,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6tb",
+  "id": "src-6tf",
   "type": "article",
   "outlet": "Grammy.com",
   "title": "X’s Mark The Spot: How Cigarettes After Sex Turn Difficult Memories Into Dreamy Nostalgia",
@@ -277739,7 +277835,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6tc",
+  "id": "src-6tg",
   "type": "article",
   "outlet": "WNXP 91.1 FM",
   "title": "How Cigarettes After Sex went from a metal band to making cinematic music",
@@ -277763,7 +277859,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6td",
+  "id": "src-6th",
   "type": "article",
   "outlet": "Remezcla",
   "title": "Meet Cigarettes After Sex, Shoegaze Romantics From El Paso",
@@ -277787,7 +277883,7 @@
   "accessedOn": "2026-11-20"
  },
  {
-  "id": "src-6te",
+  "id": "src-6ti",
   "type": "article",
   "outlet": "Remezcla",
   "title": "Meet Cigarettes After Sex, Shoegaze Romantics From El Paso",
