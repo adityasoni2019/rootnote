@@ -61,6 +61,7 @@ if (fs.existsSync(wdFile)) {
 }
 // ---- merge open-web research (research.mjs lanes): YouTube transcripts, interviews, articles, podcasts
 const webVer = {}; let webEdges = 0, webArtists = 0;
+const REV = fs.existsSync(path.join(ROOT, "data/reviews.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/reviews.json"), "utf8")).verdicts : {};
 for (const lane of ["yt", "web"]) {
   const f = path.join(ROOT, `data/cache/research-${lane}.json`); if (!fs.existsSync(f)) continue;
   let R; try { R = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { continue; }
@@ -69,7 +70,7 @@ for (const lane of ["yt", "web"]) {
   const titleOfId = {}; for (const a of JSON.parse(fs.readFileSync(path.join(ROOT, "data/artists.json"), "utf8"))) titleOfId[a.id] = a.wikiTitle || a.name;
   for (const n of Object.values(R.newArtists || {})) titleOfId[n.id] = n.title;
   for (const c of R.claims || []) {
-    if (lane === "web" && c.review !== "ok") continue; // web-lane claims need a passed review (scripts/review.mjs) before they can become edges
+    if (REV[c.from + ">" + c.to + ">" + c.url]?.v !== "ok") continue; // open-web and YouTube claims need an "ok" verdict in data/reviews.json before they can become edges
     const from = titleOfId[c.from], to = titleOfId[c.to]; if (!from || !to || from === to || !st.artists[from] || !st.artists[to]) continue;
     const ek = from + "→" + to; if (rejE.has(ek) || rejA.has(from) || rejA.has(to)) continue;
     const k = "web§" + c.url + "§" + c.excerpt.slice(0, 80);

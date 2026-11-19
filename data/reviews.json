@@ -1,0 +1,305 @@
+{
+ "note": "Human/Claude review verdicts for open-web and YouTube claims (research.mjs). Only \"ok\" claims become edges. Key: from>to>url.",
+ "verdicts": {
+  "miles-davis>radiohead>https://autre.love/this-and-that-main/2016/5/19/friday-playlist-tracking-radioheads-influences-album-by-album": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "king-tubby>radiohead>https://autre.love/this-and-that-main/2016/5/19/friday-playlist-tracking-radioheads-influences-album-by-album": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "augustus-pablo>radiohead>https://autre.love/this-and-that-main/2016/5/19/friday-playlist-tracking-radioheads-influences-album-by-album": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "brad-mehldau>radiohead>https://stereogum.com/1786148/meredith-graves-interviews-her-dad-about-radiohead/columns/theme-week/radiohead-week": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "charles-mingus>radiohead>https://stereogum.com/1786148/meredith-graves-interviews-her-dad-about-radiohead/columns/theme-week/radiohead-week": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "miles-davis>radiohead>https://stereogum.com/1786148/meredith-graves-interviews-her-dad-about-radiohead/columns/theme-week/radiohead-week": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "radiohead>alt-j>https://www.radiox.co.uk/artists/radiohead/what-artists-have-they-inspired": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "metallica>deftones>https://www.youtube.com/watch?v=j-t-Qjs2PiM&t=62s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "morrissey>deftones>https://www.youtube.com/watch?v=j-t-Qjs2PiM&t=198s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "will-haven>deftones>https://www.kerrang.com/13-bands-who-wouldnt-be-here-without-deftones": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>lana-del-rey>https://www.songsommelier.com/lana-del-rey-influences": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "del-rey>lana-del-rey>https://www.cnbc.com/2018/11/30/lana-del-rey-worked-odd-jobs-on-craigslist-before-becoming-successful.html": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "cat-power>lana-del-rey>https://musicdatablog.com.ar/en/influences/lana-del-rey-music-style": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-weeknd>lana-del-rey>https://musicdatablog.com.ar/en/influences/lana-del-rey-music-style": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "cat-power>lana-del-rey>https://musicdatablog.com.ar?p=5716": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-weeknd>lana-del-rey>https://musicdatablog.com.ar?p=5716": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "elvis-presley>lana-del-rey>https://wers.org/womens-history-month-spotlight-lana-del-ray": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "joni-mitchell>lana-del-rey>https://wers.org/womens-history-month-spotlight-lana-del-ray": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-velvet-underground>lana-del-rey>https://wers.org/womens-history-month-spotlight-lana-del-ray": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "arthur-lee>bjork>https://thethankslist.com/brant-bjork": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "jimi-hendrix>bjork>https://thethankslist.com/brant-bjork": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-velvet-underground>arctic-monkeys>https://www.austinunderground.org/post/the-ideas-behind-the-artist-arctic-monkeys": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "nick-cave>arctic-monkeys>https://www.austinunderground.org/post/the-ideas-behind-the-artist-arctic-monkeys": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "radiohead>arctic-monkeys>https://artificial-monkeys.com/arctic-monkeys-influence-on-modern-music.php": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "alex-turner>arctic-monkeys>https://artificial-monkeys.com/arctic-monkeys-influence-on-modern-music.php": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "matty-healy>billie-eilish>https://www.billboard.com/music/pop/billie-eilish-musical-inspirations-9391977": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "snoop-dogg>kendrick-lamar>https://worldofcreatives.com/notes/kendrick-lamars-keys-of-creativity": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "jay-z>kendrick-lamar>https://worldofcreatives.com/notes/kendrick-lamars-keys-of-creativity": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "erik-satie>aphex-twin>https://www.classicalwcrb.org/blog/2025-06-13/aphex-twin-intelligent-dance-and-the-classical-connection": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "kraftwerk>aphex-twin>https://www.classicalwcrb.org/blog/2025-06-13/aphex-twin-intelligent-dance-and-the-classical-connection": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "philip-glass>aphex-twin>https://www.classicalwcrb.org/blog/2025-06-13/aphex-twin-intelligent-dance-and-the-classical-connection": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "brian-eno>aphex-twin>https://lifeofadustbinblog.wordpress.com/2016/03/15/how-aphex-twin-brian-eno-and-ambient-music-influenced-my-life": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "john-frusciante>aphex-twin>https://lifeofadustbinblog.wordpress.com/2016/03/15/how-aphex-twin-brian-eno-and-ambient-music-influenced-my-life": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-velvet-underground>daft-punk>https://www.npr.org/sections/allsongs/2013/06/14/191706647/guest-dj-daft-punk-on-the-music-that-inspired-random-access-memories": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "daft-punk>skrillex>https://duclarion.com/2021/03/a-look-at-daft-punks-near-three-decade-influence": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "vader>daft-punk>https://www.youtube.com/watch?v=Etl79iuZxaU&t=713s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "aphex-twin>slowdive>https://www.youtube.com/watch?v=fV3tg3KeGo0&t=1465s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>slayer>https://www.youtube.com/watch?v=EjdaW5ufzbg&t=242s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "ritchie-blackmore>deep-purple>https://www.youtube.com/watch?v=cuexAeauTBc&t=862s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "butthole-surfers>nirvana>https://www.youtube.com/watch?v=mUNFl0eOr8I&t=4802s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "link-wray>fugazi>https://www.youtube.com/watch?v=yv_fR57qNoY&t=533s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "overkill>testament>https://www.youtube.com/watch?v=aZ_f0FfY44c&t=298s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "bruce-springsteen>lady-gaga>https://www.youtube.com/watch?v=yodoncZ7t5M&t=23s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "jaco-pastorius>rage-against-the-machine>https://www.youtube.com/watch?v=vJpyBGuZLYI&t=20s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "john-bonham>rage-against-the-machine>https://www.youtube.com/watch?v=Cqqp_ohh2GY&t=153s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "fugees>lauryn-hill>https://www.youtube.com/watch?v=g7FemWggfkk&t=3011s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "ozzy-osbourne>my-chemical-romance>https://www.youtube.com/watch?v=SfZVBl0pWYU&t=67s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "bob-marley>killswitch-engage>https://www.youtube.com/watch?v=DVx0T6OqGH8&t=767s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "edith-piaf>joni-mitchell>https://www.youtube.com/watch?v=X9Y-iJg_jS0&t=60s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "miles-davis>joni-mitchell>https://www.youtube.com/watch?v=X9Y-iJg_jS0&t=60s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "motorhead>cro-mags>https://www.youtube.com/watch?v=ujJIlCuPqsk&t=348s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "pat-metheny>cro-mags>https://www.youtube.com/watch?v=dA-An6xYo64&t=5074s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "radiohead>pulled-apart-by-horses>https://www.youtube.com/watch?v=g7FOTlh2Th0&t=130s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "at-the-drive-in>pulled-apart-by-horses>https://www.youtube.com/watch?v=g7FOTlh2Th0&t=130s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "metallica>chino-moreno>https://www.youtube.com/watch?v=j-t-Qjs2PiM&t=62s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "morrissey>chino-moreno>https://www.youtube.com/watch?v=j-t-Qjs2PiM&t=198s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "motorhead>amebix>https://www.youtube.com/watch?v=fRMsZ1OMo2k&t=1520s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "chuck-schuldiner>morbid-angel>https://www.youtube.com/watch?v=XCZcDWmZJZ4&t=2150s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "van-halen>morbid-angel>https://www.youtube.com/watch?v=TF2QAz1Kuy0&t=734s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "paul-mccartney>metz>https://www.youtube.com/watch?v=ONQFChfHRwE&t=192s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>weezer>https://www.youtube.com/watch?v=1aybRcuCFko&t=110s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "kurt-cobain>weezer>https://www.youtube.com/watch?v=1aybRcuCFko&t=649s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "van-halen>kittie>https://www.youtube.com/watch?v=aOE6WFsX9vA&t=288s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "touche-amore>glassjaw>https://www.youtube.com/watch?v=k77U98qsR1E&t=635s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "miles-davis>melvins>https://www.youtube.com/watch?v=01PTnUL9uU8&t=947s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "throbbing-gristle>melvins>https://www.youtube.com/watch?v=bMSUm0HJl7o&t=2447s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "salem>grimes>https://www.youtube.com/watch?v=2zecAEna0WQ&t=1746s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "bob-marley>helmet>https://www.youtube.com/watch?v=6GKt7SvgOYg&t=351s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "fucked-up>mayhem>https://www.youtube.com/watch?v=DDXdhLeFV-g&t=211s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "nina-hagen>doja-cat>https://www.youtube.com/watch?v=laRNY9e-u80&t=328s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "women>doja-cat>https://www.youtube.com/watch?v=laRNY9e-u80&t=328s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "cher>john-frusciante>https://www.youtube.com/watch?v=RSM6P7YYwMg&t=1076s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "fairport-convention>neurosis>https://www.youtube.com/watch?v=-BbHhYiofXY&t=506s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "bob-marley>shakira>https://www.youtube.com/watch?v=6ApMW9yr9hI&t=97s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "sonny-rollins>billy-sheehan>https://www.youtube.com/watch?v=eIwReufMv-w&t=1155s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  }
+ }
+}

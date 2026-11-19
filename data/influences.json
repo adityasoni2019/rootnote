@@ -361,24 +361,50 @@
   "id": "inf-miles-davis--radiohead",
   "from": "miles-davis",
   "to": "radiohead",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-a"
+   "src-a",
+   "src-6sn",
+   "src-6so"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Yorke cited ‘Bitches Brew,’ Miles Davis’ 1970 experimental fusion album, as an important influence on Radiohead’s songwriting process for OK Computer.",
+    "url": "https://autre.love/this-and-that-main/2016/5/19/friday-playlist-tracking-radioheads-influences-album-by-album",
+    "outlet": "autre.love",
+    "tier": "B",
+    "citedUrl": "https://autre.love/this-and-that-main/2016/5/19/friday-playlist-tracking-radioheads-influences-album-by-album"
+   },
+   {
+    "excerpt": "Who Radiohead cites as influences, especially around OK Computer , were guys like Charles Mingus and Miles Davis.",
+    "url": "https://stereogum.com/1786148/meredith-graves-interviews-her-dad-about-radiohead/columns/theme-week/radiohead-week",
+    "outlet": "stereogum.com",
+    "tier": "B",
+    "citedUrl": "https://stereogum.com/1786148/meredith-graves-interviews-her-dad-about-radiohead/columns/theme-week/radiohead-week"
+   }
+  ],
   "addedOn": "2026-11-19"
  },
  {
   "id": "inf-charles-mingus--radiohead",
   "from": "charles-mingus",
   "to": "radiohead",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-a"
+   "src-a",
+   "src-6so"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Who Radiohead cites as influences, especially around OK Computer , were guys like Charles Mingus and Miles Davis.",
+    "url": "https://stereogum.com/1786148/meredith-graves-interviews-her-dad-about-radiohead/columns/theme-week/radiohead-week",
+    "outlet": "stereogum.com",
+    "tier": "B",
+    "citedUrl": "https://stereogum.com/1786148/meredith-graves-interviews-her-dad-about-radiohead/columns/theme-week/radiohead-week"
+   }
+  ],
   "addedOn": "2026-11-19"
  },
  {
@@ -600,12 +626,21 @@
   "id": "inf-nick-cave--arctic-monkeys",
   "from": "nick-cave",
   "to": "arctic-monkeys",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-h"
+   "src-h",
+   "src-6sr"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Inspired by The Velvet Underground, Nick Cave, and Hendrix’s Band of Gypsys, Arctic Monkeys adopted a sultry and mysterious sound defined by prog-rock solos, oblique lyrics, and a rounded-out rhythm section.",
+    "url": "https://www.austinunderground.org/post/the-ideas-behind-the-artist-arctic-monkeys",
+    "outlet": "austinunderground.org",
+    "tier": "B",
+    "citedUrl": "https://www.austinunderground.org/post/the-ideas-behind-the-artist-arctic-monkeys"
+   }
+  ],
   "addedOn": "2026-11-19"
  },
  {
@@ -50491,7 +50526,7 @@
   "tier": "A",
   "sourceIds": [
    "src-nh",
-   "src-6s9"
+   "src-6s5"
   ],
   "verified": [
    {
@@ -102480,7 +102515,7 @@
   "tier": "A",
   "sourceIds": [
    "src-18z",
-   "src-6st"
+   "src-6sj"
   ],
   "verified": [
    {
@@ -134211,7 +134246,7 @@
   "tier": "A",
   "sourceIds": [
    "src-1ph",
-   "src-6sg"
+   "src-6sb"
   ],
   "verified": [
    {
@@ -372337,33 +372372,13 @@
   "addedOn": "2026-11-19"
  },
  {
-  "id": "inf-vader--daft-punk",
-  "from": "vader",
-  "to": "daft-punk",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6s2"
-  ],
-  "verified": [
-   {
-    "excerpt": "you have that robot, then obviously you have it in uh George Lucas' Star Wars with C-3PO, which is very inspired by Metropolis, and Darth Vader, which",
-    "url": "https://www.youtube.com/watch?v=Etl79iuZxaU&t=713s",
-    "outlet": "CHANEL · Daft Punk’s Thomas Bangalter on Life After the Helmet | CHANEL Connects",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=Etl79iuZxaU&t=713s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
   "id": "inf-aphex-twin--slowdive",
   "from": "aphex-twin",
   "to": "slowdive",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6s3"
+   "src-6s2"
   ],
   "verified": [
    {
@@ -372383,7 +372398,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6s4"
+   "src-6s3"
   ],
   "verified": [
    {
@@ -372397,33 +372412,13 @@
   "addedOn": "2026-11-19"
  },
  {
-  "id": "inf-ritchie-blackmore--deep-purple",
-  "from": "ritchie-blackmore",
-  "to": "deep-purple",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6s5"
-  ],
-  "verified": [
-   {
-    "excerpt": "These classical influences are really really obvious from Ritchie Blackmore and here you can hear the jazz influences of Ian Paice, the bluesy influences of of Ian Gillan and Roger",
-    "url": "https://www.youtube.com/watch?v=cuexAeauTBc&t=862s",
-    "outlet": "Rock Records Reviewed · Deep Purple  - Top 10 Albums",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=cuexAeauTBc&t=862s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
   "id": "inf-butthole-surfers--nirvana",
   "from": "butthole-surfers",
   "to": "nirvana",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6s6"
+   "src-6s4"
   ],
   "verified": [
    {
@@ -372437,53 +372432,13 @@
   "addedOn": "2026-11-19"
  },
  {
-  "id": "inf-link-wray--fugazi",
-  "from": "link-wray",
-  "to": "fugazi",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6s7"
-  ],
-  "verified": [
-   {
-    "excerpt": "While in the instrumental stage these tracks would have working titles inspired by pop culture whatever, for example “Link Wray” and “Runaway Train”. The Argument track “Epic Problem” was",
-    "url": "https://www.youtube.com/watch?v=yv_fR57qNoY&t=533s",
-    "outlet": "Trash Theory · Fugazi: The Path of Most Resistance",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=yv_fR57qNoY&t=533s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-overkill--testament",
-  "from": "overkill",
-  "to": "testament",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6s8"
-  ],
-  "verified": [
-   {
-    "excerpt": "&gt;&gt; So, if that album was influenced by grunge and alternative, this one is very clearly influenced by the rise of the groove metal sound of like Overkill and",
-    "url": "https://www.youtube.com/watch?v=aZ_f0FfY44c&t=298s",
-    "outlet": "Metal Trenches · TESTAMENT Albums RANKED",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=aZ_f0FfY44c&t=298s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
   "id": "inf-jaco-pastorius--rage-against-the-machine",
   "from": "jaco-pastorius",
   "to": "rage-against-the-machine",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sa"
+   "src-6s6"
   ],
   "verified": [
    {
@@ -372503,7 +372458,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sb"
+   "src-6s7"
   ],
   "verified": [
    {
@@ -372517,33 +372472,13 @@
   "addedOn": "2026-11-19"
  },
  {
-  "id": "inf-fugees--lauryn-hill",
-  "from": "fugees",
-  "to": "lauryn-hill",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sc"
-  ],
-  "verified": [
-   {
-    "excerpt": "occasion of Lauryn Hill I was a big fan of Roman Hill when she's in the Fugees anyway and that was like a record I grew",
-    "url": "https://www.youtube.com/watch?v=g7FemWggfkk&t=3011s",
-    "outlet": "Empressive · Ms Lauryn Hill's Unsung Music Story: Battle with the Music Industry and Her Legacy",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=g7FemWggfkk&t=3011s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
   "id": "inf-ozzy-osbourne--my-chemical-romance",
   "from": "ozzy-osbourne",
   "to": "my-chemical-romance",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sd"
+   "src-6s8"
   ],
   "verified": [
    {
@@ -372563,7 +372498,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6se"
+   "src-6s9"
   ],
   "verified": [
    {
@@ -372583,7 +372518,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sf"
+   "src-6sa"
   ],
   "verified": [
    {
@@ -372603,7 +372538,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sf"
+   "src-6sa"
   ],
   "verified": [
    {
@@ -372623,7 +372558,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sh"
+   "src-6sc"
   ],
   "verified": [
    {
@@ -372643,7 +372578,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6si"
+   "src-6sd"
   ],
   "verified": [
    {
@@ -372663,7 +372598,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6si"
+   "src-6sd"
   ],
   "verified": [
    {
@@ -372723,7 +372658,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sj"
+   "src-6se"
   ],
   "verified": [
    {
@@ -372737,73 +372672,13 @@
   "addedOn": "2026-11-19"
  },
  {
-  "id": "inf-chuck-schuldiner--morbid-angel",
-  "from": "chuck-schuldiner",
-  "to": "morbid-angel",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sk"
-  ],
-  "verified": [
-   {
-    "excerpt": "extreme music of all time. And as a massive fan of Death and Chuck Schuldiner myself, I do not make these statements lightly. Morbid Angel are",
-    "url": "https://www.youtube.com/watch?v=XCZcDWmZJZ4&t=2150s",
-    "outlet": "RAWMUSICTV · God of Emptiness - The Story of Morbid Angel┃Documentary",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=XCZcDWmZJZ4&t=2150s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-van-halen--morbid-angel",
-  "from": "van-halen",
-  "to": "morbid-angel",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sl"
-  ],
-  "verified": [
-   {
-    "excerpt": "so you would have to know that he was inspired by Van Halen to pick that up now I was just listening to Covenant on my way here and I got two things out of",
-    "url": "https://www.youtube.com/watch?v=TF2QAz1Kuy0&t=734s",
-    "outlet": "Metal Maniacs · 39: Metal Maniacs Podcast: Unveiling the Dark History of Morbid Angel",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=TF2QAz1Kuy0&t=734s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-paul-mccartney--metz",
-  "from": "paul-mccartney",
-  "to": "metz",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sm"
-  ],
-  "verified": [
-   {
-    "excerpt": "&gt;&gt; I did not. Bro this guy. This guy. Um, yeah, they're a really great uh Irish rock band inspired by a lot of uh a lot of Paul McCartney.",
-    "url": "https://www.youtube.com/watch?v=ONQFChfHRwE&t=192s",
-    "outlet": "False Fountains · False Fountains Interview Ep. 1: Gareth Metz - The Tomorrow Album Interview",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=ONQFChfHRwE&t=192s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
   "id": "inf-the-beatles--weezer",
   "from": "the-beatles",
   "to": "weezer",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sn"
+   "src-6sf"
   ],
   "verified": [
    {
@@ -372823,7 +372698,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6so"
+   "src-6sg"
   ],
   "verified": [
    {
@@ -372843,7 +372718,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sp"
+   "src-6sh"
   ],
   "verified": [
    {
@@ -372857,53 +372732,13 @@
   "addedOn": "2026-11-19"
  },
  {
-  "id": "inf-touche-amore--glassjaw",
-  "from": "touche-amore",
-  "to": "glassjaw",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sq"
-  ],
-  "verified": [
-   {
-    "excerpt": "events were influenced by glassjaw like Let Live touche Amore FAN FM every time I die Funeral For A Friend and Bring Me The Horizon their first two albums also became the",
-    "url": "https://www.youtube.com/watch?v=k77U98qsR1E&t=635s",
-    "outlet": "ALB · The Impact of Glassjaw",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=k77U98qsR1E&t=635s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-miles-davis--melvins",
-  "from": "miles-davis",
-  "to": "melvins",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sr"
-  ],
-  "verified": [
-   {
-    "excerpt": "tend to name drop when they use the word influence and they oh I'm influenced by Stockhousen and Miles Davis and then you go to their house and it's all Mothah",
-    "url": "https://www.youtube.com/watch?v=01PTnUL9uU8&t=947s",
-    "outlet": "Consequence · Two for the Road: Melvins' Buzz Osborne & Tomahawk's Duane Denison Talk Summer Tour, Influence, More",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=01PTnUL9uU8&t=947s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
   "id": "inf-throbbing-gristle--melvins",
   "from": "throbbing-gristle",
   "to": "melvins",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6ss"
+   "src-6si"
   ],
   "verified": [
    {
@@ -372923,7 +372758,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6su"
+   "src-6sk"
   ],
   "verified": [
    {
@@ -372937,33 +372772,13 @@
   "addedOn": "2026-11-19"
  },
  {
-  "id": "inf-fucked-up--mayhem",
-  "from": "fucked-up",
-  "to": "mayhem",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sv"
-  ],
-  "verified": [
-   {
-    "excerpt": "Plus they get inspired by being fucked up on drugs.",
-    "url": "https://www.youtube.com/watch?v=DDXdhLeFV-g&t=211s",
-    "outlet": "Amoeba · Mayhem's \"What's In My Bag?\" | Amoeba Music",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=DDXdhLeFV-g&t=211s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
   "id": "inf-nina-hagen--doja-cat",
   "from": "nina-hagen",
   "to": "doja-cat",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6sw"
+   "src-6sl"
   ],
   "verified": [
    {
@@ -372972,86 +372787,6 @@
     "outlet": "Vogue · Doja Cat: 6 Hours Before My Show | Vogue",
     "tier": "A",
     "citedUrl": "https://www.youtube.com/watch?v=laRNY9e-u80&t=328s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-women--doja-cat",
-  "from": "women",
-  "to": "doja-cat",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sw"
-  ],
-  "verified": [
-   {
-    "excerpt": "I'm really inspired by Nina Hagen, Grace Jones, and those are the two main women of the Eighties.",
-    "url": "https://www.youtube.com/watch?v=laRNY9e-u80&t=328s",
-    "outlet": "Vogue · Doja Cat: 6 Hours Before My Show | Vogue",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=laRNY9e-u80&t=328s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-cher--john-frusciante",
-  "from": "cher",
-  "to": "john-frusciante",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sx"
-  ],
-  "verified": [
-   {
-    "excerpt": "we might have oboz on it too or bassoons yeah yeah yeah there's really cool Orchestra stuff yeah yeah that was inspired by uh sunny and Cher right from",
-    "url": "https://www.youtube.com/watch?v=RSM6P7YYwMg&t=1076s",
-    "outlet": "Broken Record Podcast · John Frusciante of the Red Hot Chili Peppers Returns, Part 4 | Broken Record (Hosted by Rick Rubin)",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=RSM6P7YYwMg&t=1076s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-fairport-convention--neurosis",
-  "from": "fairport-convention",
-  "to": "neurosis",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sy"
-  ],
-  "verified": [
-   {
-    "excerpt": "British folk Revival that was happening in the' 60s and early 70s one of my favorite bands of that was Fairport convention their kind of quintessential",
-    "url": "https://www.youtube.com/watch?v=-BbHhYiofXY&t=506s",
-    "outlet": "REVOLVER · 11 Great Non-Metal Albums for Metalheads | Neurosis Singer Steve Von Till's Picks",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=-BbHhYiofXY&t=506s"
-   }
-  ],
-  "addedOn": "2026-11-19"
- },
- {
-  "id": "inf-bob-marley--shakira",
-  "from": "bob-marley",
-  "to": "shakira",
-  "claimType": "self-stated",
-  "tier": "A",
-  "sourceIds": [
-   "src-6sz"
-  ],
-  "verified": [
-   {
-    "excerpt": "-Yeah. I originally started going to the Bahamas because of this legendary studio where some of my favorite bands used to record, like Zeppelin and The Cure and Bob Marley, as well.",
-    "url": "https://www.youtube.com/watch?v=6ApMW9yr9hI&t=97s",
-    "outlet": "The Tonight Show Starring Jimmy Fallon · Shakira on Starting Out as a Rock Singer | Fallon Flashback (Late Night with Jimmy Fallon)",
-    "tier": "A",
-    "citedUrl": "https://www.youtube.com/watch?v=6ApMW9yr9hI&t=97s"
    }
   ],
   "addedOn": "2026-11-19"
@@ -373063,7 +372798,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t0"
+   "src-6sm"
   ],
   "verified": [
    {
@@ -373077,13 +372812,213 @@
   "addedOn": "2026-11-19"
  },
  {
+  "id": "inf-radiohead--alt-j",
+  "from": "radiohead",
+  "to": "alt-j",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sp"
+  ],
+  "verified": [
+   {
+    "excerpt": "Alt-J has been directly inspired by Radiohead, drawinfg particular influence from albums like In Rainbows and The Bends .",
+    "url": "https://www.radiox.co.uk/artists/radiohead/what-artists-have-they-inspired",
+    "outlet": "radiox.co.uk",
+    "tier": "B",
+    "citedUrl": "https://www.radiox.co.uk/artists/radiohead/what-artists-have-they-inspired"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-elvis-presley--lana-del-rey",
+  "from": "elvis-presley",
+  "to": "lana-del-rey",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sq"
+  ],
+  "verified": [
+   {
+    "excerpt": "A large portion of Lana Del Rey’s music and persona is heavily influenced by 1960s culture as well as 1960s musicians such as Elvis Presley, Joni Mitchell, and The Velvet Underground & Nico.",
+    "url": "https://wers.org/womens-history-month-spotlight-lana-del-ray",
+    "outlet": "wers.org",
+    "tier": "B",
+    "citedUrl": "https://wers.org/womens-history-month-spotlight-lana-del-ray"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-joni-mitchell--lana-del-rey",
+  "from": "joni-mitchell",
+  "to": "lana-del-rey",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sq"
+  ],
+  "verified": [
+   {
+    "excerpt": "A large portion of Lana Del Rey’s music and persona is heavily influenced by 1960s culture as well as 1960s musicians such as Elvis Presley, Joni Mitchell, and The Velvet Underground & Nico.",
+    "url": "https://wers.org/womens-history-month-spotlight-lana-del-ray",
+    "outlet": "wers.org",
+    "tier": "B",
+    "citedUrl": "https://wers.org/womens-history-month-spotlight-lana-del-ray"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-velvet-underground--lana-del-rey",
+  "from": "the-velvet-underground",
+  "to": "lana-del-rey",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sq"
+  ],
+  "verified": [
+   {
+    "excerpt": "A large portion of Lana Del Rey’s music and persona is heavily influenced by 1960s culture as well as 1960s musicians such as Elvis Presley, Joni Mitchell, and The Velvet Underground & Nico.",
+    "url": "https://wers.org/womens-history-month-spotlight-lana-del-ray",
+    "outlet": "wers.org",
+    "tier": "B",
+    "citedUrl": "https://wers.org/womens-history-month-spotlight-lana-del-ray"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-velvet-underground--arctic-monkeys",
+  "from": "the-velvet-underground",
+  "to": "arctic-monkeys",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6sr"
+  ],
+  "verified": [
+   {
+    "excerpt": "Inspired by The Velvet Underground, Nick Cave, and Hendrix’s Band of Gypsys, Arctic Monkeys adopted a sultry and mysterious sound defined by prog-rock solos, oblique lyrics, and a rounded-out rhythm section.",
+    "url": "https://www.austinunderground.org/post/the-ideas-behind-the-artist-arctic-monkeys",
+    "outlet": "austinunderground.org",
+    "tier": "B",
+    "citedUrl": "https://www.austinunderground.org/post/the-ideas-behind-the-artist-arctic-monkeys"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-snoop-dogg--kendrick-lamar",
+  "from": "snoop-dogg",
+  "to": "kendrick-lamar",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6ss"
+  ],
+  "verified": [
+   {
+    "excerpt": "Young Kendrick listened to rappers such as Snoop Dogg and Jay-Z.",
+    "url": "https://worldofcreatives.com/notes/kendrick-lamars-keys-of-creativity",
+    "outlet": "worldofcreatives.com",
+    "tier": "B",
+    "citedUrl": "https://worldofcreatives.com/notes/kendrick-lamars-keys-of-creativity"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-jay-z--kendrick-lamar",
+  "from": "jay-z",
+  "to": "kendrick-lamar",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6ss"
+  ],
+  "verified": [
+   {
+    "excerpt": "Young Kendrick listened to rappers such as Snoop Dogg and Jay-Z.",
+    "url": "https://worldofcreatives.com/notes/kendrick-lamars-keys-of-creativity",
+    "outlet": "worldofcreatives.com",
+    "tier": "B",
+    "citedUrl": "https://worldofcreatives.com/notes/kendrick-lamars-keys-of-creativity"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-erik-satie--aphex-twin",
+  "from": "erik-satie",
+  "to": "aphex-twin",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6st"
+  ],
+  "verified": [
+   {
+    "excerpt": "With an eclectic style and influences ranging from Erik Satie to Kraftwerk, Aphex Twin is entwined with contemporary classical music thanks to Philip Glass, Alarm Will Sound, and others.",
+    "url": "https://www.classicalwcrb.org/blog/2025-06-13/aphex-twin-intelligent-dance-and-the-classical-connection",
+    "outlet": "classicalwcrb.org",
+    "tier": "B",
+    "citedUrl": "https://www.classicalwcrb.org/blog/2025-06-13/aphex-twin-intelligent-dance-and-the-classical-connection"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-kraftwerk--aphex-twin",
+  "from": "kraftwerk",
+  "to": "aphex-twin",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-6st"
+  ],
+  "verified": [
+   {
+    "excerpt": "With an eclectic style and influences ranging from Erik Satie to Kraftwerk, Aphex Twin is entwined with contemporary classical music thanks to Philip Glass, Alarm Will Sound, and others.",
+    "url": "https://www.classicalwcrb.org/blog/2025-06-13/aphex-twin-intelligent-dance-and-the-classical-connection",
+    "outlet": "classicalwcrb.org",
+    "tier": "B",
+    "citedUrl": "https://www.classicalwcrb.org/blog/2025-06-13/aphex-twin-intelligent-dance-and-the-classical-connection"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
+  "id": "inf-the-velvet-underground--daft-punk",
+  "from": "the-velvet-underground",
+  "to": "daft-punk",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-6su"
+  ],
+  "verified": [
+   {
+    "excerpt": "Julian and The Strokes to me are... meeting Thomas when we were 12 or 13, we were huge fans of The Velvet Underground, and the New York punk scene in the '70s has been influential on what we do, even if you don't notice.",
+    "url": "https://www.npr.org/sections/allsongs/2013/06/14/191706647/guest-dj-daft-punk-on-the-music-that-inspired-random-access-memories",
+    "outlet": "npr.org",
+    "tier": "A",
+    "citedUrl": "https://www.npr.org/sections/allsongs/2013/06/14/191706647/guest-dj-daft-punk-on-the-music-that-inspired-random-access-memories"
+   }
+  ],
+  "addedOn": "2026-11-19"
+ },
+ {
   "id": "inf-bjork--mitski",
   "from": "bjork",
   "to": "mitski",
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t1"
+   "src-6sv"
   ],
   "verified": [
    {
@@ -373103,7 +373038,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t2"
+   "src-6sw"
   ],
   "verified": [
    {
@@ -373123,7 +373058,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t3"
+   "src-6sx"
   ],
   "verified": [
    {
@@ -373143,7 +373078,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t4"
+   "src-6sy"
   ],
   "verified": [
    {
@@ -373163,7 +373098,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t5"
+   "src-6sz"
   ],
   "verified": [
    {
@@ -373183,7 +373118,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t6"
+   "src-6t0"
   ],
   "verified": [
    {
@@ -373203,7 +373138,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t7"
+   "src-6t1"
   ],
   "verified": [
    {
@@ -373223,7 +373158,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6t8"
+   "src-6t2"
   ],
   "verified": [
    {
@@ -373243,7 +373178,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6t9"
+   "src-6t3"
   ],
   "verified": [
    {
@@ -373263,7 +373198,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6ta"
+   "src-6t4"
   ],
   "verified": [
    {
@@ -373283,7 +373218,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6tb"
+   "src-6t5"
   ],
   "verified": [
    {
@@ -373303,7 +373238,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6tc"
+   "src-6t6"
   ],
   "verified": [
    {
@@ -373323,8 +373258,8 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6td",
-   "src-6tg"
+   "src-6t7",
+   "src-6ta"
   ],
   "verified": [
    {
@@ -373351,7 +373286,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6te"
+   "src-6t8"
   ],
   "verified": [
    {
@@ -373371,7 +373306,7 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-6tf"
+   "src-6t9"
   ],
   "verified": [
    {
@@ -373391,7 +373326,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6th"
+   "src-6tb"
   ],
   "verified": [
    {
@@ -373411,7 +373346,7 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-6ti"
+   "src-6tc"
   ],
   "verified": [
    {
