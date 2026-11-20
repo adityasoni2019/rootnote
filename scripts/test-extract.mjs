@@ -22,6 +22,8 @@ const cases = [
   ["Radiohead", "Yorke named [[Neil Young]] as an influence." /* no ref: must be dropped */, { "Neil Young": null }],
   // audit 2026-11-20: "the biggest influence on him ... is X" is X -> subject, not subject -> X
   ["Marko Hietala", "Hietala has stated that the biggest influence on him as a bassist is [[Geezer Butler]] and [[Bob Daisley]]." + R, { "Geezer Butler": "fwd", "Bob Daisley": "fwd" }],
+  // audit 2026-11-20: "hip hop-influenced artists such as X" is a description, not the subject influencing X
+  ["Lorde", "Lorde was also inspired by hip hop-influenced artists such as [[Jay-Z]] and [[Kanye West]]." + R, { "Jay-Z": "fwd", "Kanye West": "fwd" }],
   // audit 2026-11-20: a link in a later clause where the subject does something else is not an influence
   ["Adriano Celentano", "Heavily influenced by [[Elvis Presley]] and the 1950s rock scene, Celentano started playing in a rock and roll band with [[Giorgio Gaber]] and [[Enzo Jannacci]]." + R, { "Elvis Presley": "fwd", "Giorgio Gaber": null, "Enzo Jannacci": null }],
 ];

@@ -156,7 +156,7 @@ export function influenceCandidates(page, opts = {}) {
     if (/\binspired by (?:the |his |her |their )?(?:death|passing|loss|murder|suicide|illness|breakup|divorce|birth|life|relationship|romance|marriage|funeral)\b/i.test(plain)) continue;
     // find trigger positions
     const hits = [];
-    for (const tr of TRIG) { tr.re.lastIndex = 0; let m; while ((m = tr.re.exec(plain))) hits.push({ at: m.index, end: m.index + m[0].length, dir: tr.dir, passive: tr.passive, txt: m[0] }); }
+    for (const tr of TRIG) { tr.re.lastIndex = 0; let m; while ((m = tr.re.exec(plain))) if (plain[m.index - 1] !== "-") hits.push({ at: m.index, end: m.index + m[0].length, dir: tr.dir, passive: tr.passive, txt: m[0] }); }
     if (!hits.length) continue;
     hits.sort((a, b) => a.at - b.at || b.end - a.end);
     // a trigger contained inside a longer, more specific trigger is dropped
