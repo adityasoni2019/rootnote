@@ -7121,6 +7121,29 @@
   }
  },
  {
+  "id": "adam-hambrick",
+  "name": "Adam Hambrick",
+  "wikiTitle": "Adam Hambrick",
+  "kind": "person",
+  "description": "American country singer-songwriter (born 1985)",
+  "origin": "Conway, Arkansas, Nashville, Tennessee",
+  "activeFrom": 2008,
+  "genres": [
+   "Country",
+   "southern rock",
+   "Southern soul",
+   "country rock"
+  ],
+  "ids": {
+   "wikidata": "Q84169024"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "adam-harasiewicz",
   "name": "Adam Harasiewicz",
   "wikiTitle": "Adam Harasiewicz",
@@ -10803,6 +10826,28 @@
   }
  },
  {
+  "id": "ahmet-ertegun",
+  "name": "Ahmet Ertegun",
+  "wikiTitle": "Ahmet Ertegun",
+  "kind": "person",
+  "description": "Turkish-American businessman (1923–2006)",
+  "origin": "Washington, D.C., U.S.",
+  "activeFrom": 1944,
+  "genres": [
+   "Blues",
+   "rhythm and blues",
+   "rock and roll"
+  ],
+  "ids": {
+   "wikidata": "Q352760"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "ahn-byeong-woong",
   "name": "Ahn Byeong-woong",
   "wikiTitle": "Ahn Byeong-woong",
@@ -12402,6 +12447,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "aksak",
+  "name": "Aksak",
+  "wikiTitle": "Aksak",
+  "kind": "person",
+  "description": "Rhythmic system in Ottoman musical theory",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q2829148"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -17229,6 +17292,27 @@
   ],
   "ids": {
    "wikidata": "Q621497"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "alex-gaudino",
+  "name": "Alex Gaudino",
+  "wikiTitle": "Alex Gaudino",
+  "kind": "person",
+  "description": "Italian DJ and record producer (born 1970)",
+  "origin": "Salerno, Campania, Italy",
+  "activeFrom": 1993,
+  "genres": [
+   "House",
+   "electro house"
+  ],
+  "ids": {
+   "wikidata": "Q428406"
   },
   "isSeed": false,
   "research": {
@@ -22540,6 +22624,27 @@
   ],
   "ids": {
    "wikidata": "Q455493"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "alisha-chinai",
+  "name": "Alisha Chinai",
+  "wikiTitle": "Alisha Chinai",
+  "kind": "person",
+  "description": "Indian singer (born 1965)",
+  "origin": "Ahmedabad, Gujarat, India",
+  "activeFrom": 1985,
+  "genres": [
+   "Indipop",
+   "playback singing"
+  ],
+  "ids": {
+   "wikidata": "Q2722967"
   },
   "isSeed": false,
   "research": {
@@ -43389,6 +43494,29 @@
   }
  },
  {
+  "id": "arlo-guthrie",
+  "name": "Arlo Guthrie",
+  "wikiTitle": "Arlo Guthrie",
+  "kind": "person",
+  "description": "American folk singer (born 1947)",
+  "origin": "Brooklyn, New York City, U.S.",
+  "activeFrom": 1965,
+  "genres": [
+   "Folk",
+   "folk rock",
+   "talking blues",
+   "protest music"
+  ],
+  "ids": {
+   "wikidata": "Q552925"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "arlo-parks",
   "name": "Arlo Parks",
   "wikiTitle": "Arlo Parks",
@@ -47249,6 +47377,26 @@
   ],
   "ids": {
    "wikidata": "Q15052901"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "asap-nast",
+  "name": "ASAP Nast",
+  "wikiTitle": "ASAP Nast",
+  "kind": "person",
+  "description": "American rapper (born 1990)",
+  "origin": "Manhattan, New York City, U.S.",
+  "activeFrom": 2011,
+  "genres": [
+   "East Coast hip-hop"
+  ],
+  "ids": {
+   "wikidata": "Q16148807"
   },
   "isSeed": false,
   "research": {
@@ -55182,7 +55330,7 @@
   }
  },
  {
-  "id": "baltimora",
+  "id": "baltimora-singer",
   "name": "Baltimora",
   "wikiTitle": "Baltimora (singer)",
   "kind": "person",
@@ -55192,6 +55340,27 @@
   "genres": [],
   "ids": {
    "wikidata": "Q110027238"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "baltimora",
+  "name": "Baltimora",
+  "wikiTitle": "Baltimora",
+  "kind": "group",
+  "description": "Italian music project",
+  "origin": "Milan, Italy",
+  "activeFrom": 1984,
+  "genres": [
+   "Italo disco",
+   "new wave"
+  ],
+  "ids": {
+   "wikidata": "Q353025"
   },
   "isSeed": false,
   "research": {
@@ -57318,6 +57487,28 @@
   ],
   "ids": {
    "wikidata": "Q4864682"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "barry-ryan",
+  "name": "Barry Ryan",
+  "wikiTitle": "Barry Ryan (singer)",
+  "kind": "person",
+  "description": "English pop singer (1948–2021)",
+  "origin": "Leeds, West Riding of Yorkshire, England",
+  "activeFrom": 1964,
+  "genres": [
+   "Rock",
+   "pop",
+   "baroque pop"
+  ],
+  "ids": {
+   "wikidata": "Q809094"
   },
   "isSeed": false,
   "research": {
@@ -59747,6 +59938,26 @@
   ],
   "ids": {
    "wikidata": "Q4879261"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "bedouine",
+  "name": "Bedouine",
+  "wikiTitle": "Bedouine",
+  "kind": "person",
+  "description": "Syrian-American musician (born 1985)",
+  "origin": null,
+  "activeFrom": 2017,
+  "genres": [
+   "folk"
+  ],
+  "ids": {
+   "wikidata": "Q65047896"
   },
   "isSeed": false,
   "research": {
@@ -65355,6 +65566,24 @@
   }
  },
  {
+  "id": "beto-o-rourke",
+  "name": "Beto O'Rourke",
+  "wikiTitle": "Beto O'Rourke",
+  "kind": "person",
+  "description": "American politician and musician (born 1972)",
+  "origin": "El Paso, Texas, U.S.",
+  "activeFrom": 1990,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q4014532"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "beto-villa",
   "name": "Beto Villa",
   "wikiTitle": "Beto Villa",
@@ -67008,6 +67237,27 @@
   ],
   "ids": {
    "wikidata": "Q4905738"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "big-in-japan",
+  "name": "Big in Japan",
+  "wikiTitle": "Big in Japan (band)",
+  "kind": "group",
+  "description": "English punk band",
+  "origin": "Liverpool, England",
+  "activeFrom": null,
+  "genres": [
+   "Punk rock",
+   "post-punk"
+  ],
+  "ids": {
+   "wikidata": "Q859552"
   },
   "isSeed": false,
   "research": {
@@ -69464,6 +69714,29 @@
   ],
   "ids": {
    "wikidata": "Q508412"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "billy-burnette",
+  "name": "Billy Burnette",
+  "wikiTitle": "Billy Burnette",
+  "kind": "person",
+  "description": "American guitarist, singer, and songwriter (born 1953)",
+  "origin": "Memphis, Tennessee, U.S.",
+  "activeFrom": 1960,
+  "genres": [
+   "Rock",
+   "pop",
+   "country",
+   "rockabilly"
+  ],
+  "ids": {
+   "wikidata": "Q375827"
   },
   "isSeed": false,
   "research": {
@@ -75162,6 +75435,29 @@
   }
  },
  {
+  "id": "blue-weaver",
+  "name": "Blue Weaver",
+  "wikiTitle": "Blue Weaver",
+  "kind": "person",
+  "description": "Welsh musician",
+  "origin": null,
+  "activeFrom": 1965,
+  "genres": [
+   "Progressive rock",
+   "disco",
+   "folk",
+   "rock"
+  ],
+  "ids": {
+   "wikidata": "Q885939"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "blues-and-lasers",
   "name": "Blues and Lasers",
   "wikiTitle": "Blues and Lasers",
@@ -80620,6 +80916,27 @@
   ],
   "ids": {
    "wikidata": "Q895841"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "boy-meets-girl",
+  "name": "Boy Meets Girl",
+  "wikiTitle": "Boy Meets Girl (band)",
+  "kind": "group",
+  "description": "American adult contemporary music band",
+  "origin": "Seattle, Washington, U.S.",
+  "activeFrom": 1982,
+  "genres": [
+   "Pop rock",
+   "adult contemporary"
+  ],
+  "ids": {
+   "wikidata": "Q895852"
   },
   "isSeed": false,
   "research": {
@@ -90739,6 +91056,29 @@
   "genres": [],
   "ids": {
    "wikidata": "Q1018612"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "byron-lee",
+  "name": "Byron Lee",
+  "wikiTitle": "Byron Lee",
+  "kind": "person",
+  "description": "Jamaican musician (1935–2008)",
+  "origin": "Christiana, Jamaica",
+  "activeFrom": 1953,
+  "genres": [
+   "Ska",
+   "rocksteady",
+   "reggae",
+   "calypso"
+  ],
+  "ids": {
+   "wikidata": "Q2645613"
   },
   "isSeed": false,
   "research": {
@@ -110066,6 +110406,27 @@
   }
  },
  {
+  "id": "chinozo",
+  "name": "Chinozo",
+  "wikiTitle": "Chinozo",
+  "kind": "person",
+  "description": "Japanese Vocaloid producer",
+  "origin": "Japan",
+  "activeFrom": 2018,
+  "genres": [
+   "J-pop",
+   "Vocaloid"
+  ],
+  "ids": {
+   "wikidata": "Q106478387"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "chiodos",
   "name": "Chiodos",
   "wikiTitle": "Chiodos",
@@ -111034,6 +111395,28 @@
   ],
   "ids": {
    "wikidata": "Q714411"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "chris-bouchillon",
+  "name": "Chris Bouchillon",
+  "wikiTitle": "Chris Bouchillon",
+  "kind": "person",
+  "description": "American singer-songwriter (1893–1968)",
+  "origin": "Oconee County, South Carolina, U.S.",
+  "activeFrom": 1911,
+  "genres": [
+   "Country",
+   "Blues",
+   "Talking blues"
+  ],
+  "ids": {
+   "wikidata": "Q5111843"
   },
   "isSeed": false,
   "research": {
@@ -112524,6 +112907,28 @@
   ],
   "ids": {
    "wikidata": "Q5108148"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "chris-stein",
+  "name": "Chris Stein",
+  "wikiTitle": "Chris Stein",
+  "kind": "person",
+  "description": "American guitarist",
+  "origin": "Brooklyn, New York, U.S.",
+  "activeFrom": 1968,
+  "genres": [
+   "New wave",
+   "pop rock",
+   "punk rock"
+  ],
+  "ids": {
+   "wikidata": "Q861227"
   },
   "isSeed": false,
   "research": {
@@ -121754,6 +122159,24 @@
   }
  },
  {
+  "id": "coda",
+  "name": "Coda",
+  "wikiTitle": "Coda (music)",
+  "kind": "person",
+  "description": "Passage that brings a musical piece to an end",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q852466"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "code-kunst",
   "name": "Code Kunst",
   "wikiTitle": "Code Kunst",
@@ -124821,6 +125244,24 @@
   "genres": [],
   "ids": {
    "wikidata": "Q15440512"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "consuelo-velazquez",
+  "name": "Consuelo Velázquez",
+  "wikiTitle": "Consuelo Velázquez",
+  "kind": "person",
+  "description": "Mexican concert pianist and composer",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q232750"
   },
   "isSeed": false,
   "research": {
@@ -132020,6 +132461,28 @@
   ],
   "ids": {
    "wikidata": "Q451088"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "dale-hawkins",
+  "name": "Dale Hawkins",
+  "wikiTitle": "Dale Hawkins",
+  "kind": "person",
+  "description": "American rockabilly singer and guitarist (1936–2010)",
+  "origin": "Goldmine Plantation",
+  "activeFrom": 2010,
+  "genres": [
+   "Rockabilly",
+   "rock and roll",
+   "swamp rock"
+  ],
+  "ids": {
+   "wikidata": "Q648563"
   },
   "isSeed": false,
   "research": {
@@ -141278,6 +141741,27 @@
   }
  },
  {
+  "id": "david-cassidy",
+  "name": "David Cassidy",
+  "wikiTitle": "David Cassidy",
+  "kind": "person",
+  "description": "American actor and musician (1950–2017)",
+  "origin": "New York City, U.S.",
+  "activeFrom": 1968,
+  "genres": [
+   "Pop",
+   "rock"
+  ],
+  "ids": {
+   "wikidata": "Q457306"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "david-chan",
   "name": "David Chan",
   "wikiTitle": "David Chan",
@@ -146382,6 +146866,29 @@
   "genres": [],
   "ids": {
    "wikidata": "Q112242589"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "dean-ween",
+  "name": "Dean Ween",
+  "wikiTitle": "Dean Ween",
+  "kind": "person",
+  "description": "American rock musician",
+  "origin": "Trenton, New Jersey, U.S.",
+  "activeFrom": 1984,
+  "genres": [
+   "Alternative rock",
+   "experimental rock",
+   "neo-psychedelia",
+   "hard rock"
+  ],
+  "ids": {
+   "wikidata": "Q5246536"
   },
   "isSeed": false,
   "research": {
@@ -151795,6 +152302,26 @@
   ],
   "ids": {
    "wikidata": "Q15059449"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "dethklok",
+  "name": "Dethklok",
+  "wikiTitle": "Dethklok",
+  "kind": "group",
+  "description": "Animated American metal band",
+  "origin": "United States, Norway, Sweden",
+  "activeFrom": 2006,
+  "genres": [
+   "Melodic death metal"
+  ],
+  "ids": {
+   "wikidata": "Q1201201"
   },
   "isSeed": false,
   "research": {
@@ -157839,6 +158366,29 @@
   ],
   "ids": {
    "wikidata": "Q458787"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "dj-koze",
+  "name": "DJ Koze",
+  "wikiTitle": "DJ Koze",
+  "kind": "person",
+  "description": "German DJ and music producer (born 1972)",
+  "origin": "Hamburg, Germany",
+  "activeFrom": 1988,
+  "genres": [
+   "Techno",
+   "house",
+   "tech house",
+   "minimal techno"
+  ],
+  "ids": {
+   "wikidata": "Q1154144"
   },
   "isSeed": false,
   "research": {
@@ -163965,6 +164515,27 @@
   }
  },
  {
+  "id": "dorsey-dixon",
+  "name": "Dorsey Dixon",
+  "wikiTitle": "Dorsey Dixon",
+  "kind": "person",
+  "description": "American songwriter and musician",
+  "origin": "Darlington, South Carolina, United States",
+  "activeFrom": 1930,
+  "genres": [
+   "Old-time music",
+   "country music"
+  ],
+  "ids": {
+   "wikidata": "Q2410905"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "dory-kahale",
   "name": "Dory Kahalé",
   "wikiTitle": "Dory Kahalé",
@@ -164617,6 +165188,29 @@
   "genres": [],
   "ids": {
    "wikidata": "Q107279057"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "doug-sahm",
+  "name": "Doug Sahm",
+  "wikiTitle": "Doug Sahm",
+  "kind": "person",
+  "description": "American musician (1941–1999)",
+  "origin": "San Antonio, Texas, U.S.",
+  "activeFrom": 1946,
+  "genres": [
+   "Tejano/Tex-Mex",
+   "Country",
+   "Rock",
+   "Blues"
+  ],
+  "ids": {
+   "wikidata": "Q327886"
   },
   "isSeed": false,
   "research": {
@@ -181712,6 +182306,24 @@
   }
  },
  {
+  "id": "emeric-pressburger",
+  "name": "Emeric Pressburger",
+  "wikiTitle": "Emeric Pressburger",
+  "kind": "person",
+  "description": "Hungarian-British screenwriter, director and producer (1902–1988)",
+  "origin": "Miskolc, Austria-Hungary, (now Hungary)",
+  "activeFrom": 1920,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q55230"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "emerik-beran",
   "name": "Emerik Beran",
   "wikiTitle": "Emerik Beran",
@@ -189917,6 +190529,29 @@
   ],
   "ids": {
    "wikidata": "Q1355807"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "errol-brown",
+  "name": "Errol Brown",
+  "wikiTitle": "Errol Brown",
+  "kind": "person",
+  "description": "British-Jamaican singer and songwriter (1943–2015)",
+  "origin": "Kingston, Colony of Jamaica",
+  "activeFrom": 1968,
+  "genres": [
+   "Funk",
+   "pop",
+   "disco",
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q1361609"
   },
   "isSeed": false,
   "research": {
@@ -198515,6 +199150,29 @@
   }
  },
  {
+  "id": "fedde-le-grand",
+  "name": "Fedde Le Grand",
+  "wikiTitle": "Fedde Le Grand",
+  "kind": "person",
+  "description": "Dutch DJ (born 1977)",
+  "origin": "Utrecht, Netherlands",
+  "activeFrom": 2002,
+  "genres": [
+   "House",
+   "Tech house",
+   "Electro house",
+   "Big room house"
+  ],
+  "ids": {
+   "wikidata": "Q375820"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "fedele-fenaroli",
   "name": "Fedele Fenaroli",
   "wikiTitle": "Fedele Fenaroli",
@@ -205714,6 +206372,24 @@
   }
  },
  {
+  "id": "ford-pier",
+  "name": "Ford Pier",
+  "wikiTitle": "Ford Pier",
+  "kind": "person",
+  "description": "Canadian singer-songwriter",
+  "origin": null,
+  "activeFrom": 1988,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q5467897"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "ford-theatre",
   "name": "Ford Theatre",
   "wikiTitle": "Ford Theatre (band)",
@@ -212819,6 +213495,27 @@
   ],
   "ids": {
    "wikidata": "Q3896133"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "fred-waring",
+  "name": "Fred Waring",
+  "wikiTitle": "Fred Waring",
+  "kind": "person",
+  "description": "American musician (1900–1984)",
+  "origin": "Tyrone, Pennsylvania, U.S.",
+  "activeFrom": 1923,
+  "genres": [
+   "Jazz",
+   "traditional pop"
+  ],
+  "ids": {
+   "wikidata": "Q1452550"
   },
   "isSeed": false,
   "research": {
@@ -221699,6 +222396,29 @@
   }
  },
  {
+  "id": "gavin-rossdale",
+  "name": "Gavin Rossdale",
+  "wikiTitle": "Gavin Rossdale",
+  "kind": "person",
+  "description": "British musician (born 1965)",
+  "origin": "London, England",
+  "activeFrom": 1983,
+  "genres": [
+   "Alternative rock",
+   "post-grunge",
+   "hard rock",
+   "grunge"
+  ],
+  "ids": {
+   "wikidata": "Q432743"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "gavin-williamson-harpsichordist",
   "name": "Gavin Williamson (harpsichordist)",
   "wikiTitle": "Gavin Williamson (harpsichordist)",
@@ -222651,6 +223371,24 @@
   ],
   "ids": {
    "wikidata": "Q48697881"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "gene-nobles",
+  "name": "Gene Nobles",
+  "wikiTitle": "Gene Nobles",
+  "kind": "person",
+  "description": null,
+  "origin": "Hot Springs, Arkansas, United States",
+  "activeFrom": 1931,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q5531368"
   },
   "isSeed": false,
   "research": {
@@ -228495,6 +229233,28 @@
   }
  },
  {
+  "id": "gerry-and-the-pacemakers",
+  "name": "Gerry and the Pacemakers",
+  "wikiTitle": "Gerry and the Pacemakers",
+  "kind": "group",
+  "description": "English band",
+  "origin": "Liverpool, England",
+  "activeFrom": 1956,
+  "genres": [
+   "Merseybeat",
+   "pop",
+   "rock and roll"
+  ],
+  "ids": {
+   "wikidata": "Q733400"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "gerry-beaudoin",
   "name": "Gerry Beaudoin",
   "wikiTitle": "Gerry Beaudoin",
@@ -231285,6 +232045,29 @@
   }
  },
  {
+  "id": "gims",
+  "name": "Gims",
+  "wikiTitle": "Gims",
+  "kind": "person",
+  "description": "Congolese singer and rapper (born 1986)",
+  "origin": "Kinshasa, DR Congo",
+  "activeFrom": 2002,
+  "genres": [
+   "Pop rap",
+   "hip hop",
+   "afropop",
+   "pop"
+  ],
+  "ids": {
+   "wikidata": "Q3303251"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "gin-blossoms",
   "name": "Gin Blossoms",
   "wikiTitle": "Gin Blossoms",
@@ -231505,6 +232288,24 @@
   }
  },
  {
+  "id": "ginger-rogers",
+  "name": "Ginger Rogers",
+  "wikiTitle": "Ginger Rogers",
+  "kind": "person",
+  "description": "American actress, singer, and dancer (1911–1995)",
+  "origin": "Independence, Missouri, U.S.",
+  "activeFrom": 1925,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q95089"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "ginger-root",
   "name": "Ginger Root",
   "wikiTitle": "Ginger Root (music project)",
@@ -231653,6 +232454,26 @@
   "genres": [],
   "ids": {
    "wikidata": "Q3764672"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "gino-paoli",
+  "name": "Gino Paoli",
+  "wikiTitle": "Gino Paoli",
+  "kind": "person",
+  "description": "Italian singer-songwriter (1934–2026)",
+  "origin": "Monfalcone, Friuli, Kingdom of Italy",
+  "activeFrom": 1959,
+  "genres": [
+   "Pop"
+  ],
+  "ids": {
+   "wikidata": "Q470554"
   },
   "isSeed": false,
   "research": {
@@ -235030,6 +235851,29 @@
   ],
   "ids": {
    "wikidata": "Q1531058"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "glenn-frey",
+  "name": "Glenn Frey",
+  "wikiTitle": "Glenn Frey",
+  "kind": "person",
+  "description": "American rock musician and songwriter (1948–2016)",
+  "origin": "Detroit, Michigan, U.S.",
+  "activeFrom": 1966,
+  "genres": [
+   "Rock",
+   "pop rock",
+   "soft rock",
+   "country rock"
+  ],
+  "ids": {
+   "wikidata": "Q472051"
   },
   "isSeed": false,
   "research": {
@@ -245610,6 +246454,27 @@
   }
  },
  {
+  "id": "gyllene-tider",
+  "name": "Gyllene Tider",
+  "wikiTitle": "Gyllene Tider",
+  "kind": "group",
+  "description": "Swedish pop group",
+  "origin": "Halmstad, Sweden",
+  "activeFrom": 1976,
+  "genres": [
+   "Pop",
+   "rock"
+  ],
+  "ids": {
+   "wikidata": "Q764073"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "gym-class-heroes",
   "name": "Gym Class Heroes",
   "wikiTitle": "Gym Class Heroes",
@@ -253736,6 +254601,24 @@
   }
  },
  {
+  "id": "hayley-aitken",
+  "name": "Hayley Aitken",
+  "wikiTitle": "Hayley Aitken",
+  "kind": "person",
+  "description": "Australian pop singer-songwriter|bot=PearBOT 5",
+  "origin": "Drouin, Victoria, Australia",
+  "activeFrom": 2001,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q5686808"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "hayley-williams",
   "name": "Hayley Williams",
   "wikiTitle": "Hayley Williams",
@@ -261073,6 +261956,27 @@
   }
  },
  {
+  "id": "hermes-house-band",
+  "name": "Hermes House Band",
+  "wikiTitle": "Hermes House Band",
+  "kind": "group",
+  "description": "Dutch pop band",
+  "origin": "Rotterdam, Netherlands",
+  "activeFrom": 1984,
+  "genres": [
+   "Dance-pop",
+   "Eurodance"
+  ],
+  "ids": {
+   "wikidata": "Q1613549"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "hermetica",
   "name": "Hermética",
   "wikiTitle": "Hermética",
@@ -264444,6 +265348,29 @@
   ],
   "ids": {
    "wikidata": "Q17155755"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "holy-ghost",
+  "name": "Holy Ghost!",
+  "wikiTitle": "Holy Ghost!",
+  "kind": "group",
+  "description": "American synthpop duo",
+  "origin": "Brooklyn, New York, U.S.",
+  "activeFrom": 2007,
+  "genres": [
+   "Synthpop",
+   "nu-disco",
+   "indietronica",
+   "alternative dance"
+  ],
+  "ids": {
+   "wikidata": "Q4040718"
   },
   "isSeed": false,
   "research": {
@@ -268105,6 +269032,26 @@
   ],
   "ids": {
    "wikidata": "Q19603724"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "huh-yunjin",
+  "name": "Huh Yunjin",
+  "wikiTitle": "Huh Yunjin",
+  "kind": "person",
+  "description": "American singer (born 2001)",
+  "origin": "South Korea",
+  "activeFrom": 2019,
+  "genres": [
+   "K-pop"
+  ],
+  "ids": {
+   "wikidata": "Q111537648"
   },
   "isSeed": false,
   "research": {
@@ -283153,6 +284100,24 @@
   }
  },
  {
+  "id": "jacques-levy",
+  "name": "Jacques Levy",
+  "wikiTitle": "Jacques Levy",
+  "kind": "person",
+  "description": "Musical artist (1935–2004)",
+  "origin": "New York City, U.S.",
+  "activeFrom": 1953,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1675635"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "jacques-offenbach",
   "name": "Jacques Offenbach",
   "wikiTitle": "Jacques Offenbach",
@@ -284375,6 +285340,26 @@
   "genres": [],
   "ids": {
    "wikidata": "Q1378415"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "jake-holmes",
+  "name": "Jake Holmes",
+  "wikiTitle": "Jake Holmes",
+  "kind": "person",
+  "description": "American singer-songwriter (b. 1939)",
+  "origin": "San Francisco, California, United States",
+  "activeFrom": 1963,
+  "genres": [
+   "folk"
+  ],
+  "ids": {
+   "wikidata": "Q328665"
   },
   "isSeed": false,
   "research": {
@@ -289389,6 +290374,29 @@
   "genres": [],
   "ids": {
    "wikidata": "Q15434484"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "jane-wiedlin",
+  "name": "Jane Wiedlin",
+  "wikiTitle": "Jane Wiedlin",
+  "kind": "person",
+  "description": "American musician and actress (born 1958)",
+  "origin": "Oconomowoc, Wisconsin, U.S.",
+  "activeFrom": 1978,
+  "genres": [
+   "New wave",
+   "pop rock",
+   "power pop",
+   "punk"
+  ],
+  "ids": {
+   "wikidata": "Q440668"
   },
   "isSeed": false,
   "research": {
@@ -306257,6 +307265,24 @@
   }
  },
  {
+  "id": "joao-borsch",
+  "name": "João Borsch",
+  "wikiTitle": "João Borsch",
+  "kind": "person",
+  "description": "Portuguese singer and musician (born 2000)",
+  "origin": "Funchal, Portugal",
+  "activeFrom": 2018,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q124312120"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "joao-bosco",
   "name": "João Bosco",
   "wikiTitle": "João Bosco",
@@ -306948,6 +307974,24 @@
   ],
   "ids": {
    "wikidata": "Q1691443"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "joe-allison",
+  "name": "Joe Allison",
+  "wikiTitle": "Joe Allison",
+  "kind": "person",
+  "description": "American songwriter, radio and television personality, record producer and businessman",
+  "origin": null,
+  "activeFrom": 1942,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q6208334"
   },
   "isSeed": false,
   "research": {
@@ -320965,6 +322009,28 @@
   }
  },
  {
+  "id": "jon-mclaughlin",
+  "name": "Jon McLaughlin",
+  "wikiTitle": "Jon McLaughlin (musician)",
+  "kind": "person",
+  "description": "American singer-songwriter",
+  "origin": "Anderson, Indiana, U.S.",
+  "activeFrom": 2003,
+  "genres": [
+   "Pop",
+   "CCM",
+   "pop rock"
+  ],
+  "ids": {
+   "wikidata": "Q773246"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "jon-nakamatsu",
   "name": "Jon Nakamatsu",
   "wikiTitle": "Jon Nakamatsu",
@@ -322316,6 +323382,29 @@
   }
  },
  {
+  "id": "joost-klein",
+  "name": "Joost Klein",
+  "wikiTitle": "Joost Klein",
+  "kind": "person",
+  "description": "Dutch musician (born 1997)",
+  "origin": null,
+  "activeFrom": 2016,
+  "genres": [
+   "Hip-hop",
+   "electronic",
+   "indie rock",
+   "gabber"
+  ],
+  "ids": {
+   "wikidata": "Q42909787"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "jordan-adetunji",
   "name": "Jordan Adetunji",
   "wikiTitle": "Jordan Adetunji",
@@ -322463,6 +323552,29 @@
   ],
   "ids": {
    "wikidata": "Q175102"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "jordan-stephens",
+  "name": "Jordan Stephens",
+  "wikiTitle": "Jordan Stephens",
+  "kind": "person",
+  "description": "British musician (born 1992)",
+  "origin": "Neasden, London, England",
+  "activeFrom": 2008,
+  "genres": [
+   "British hip-hop",
+   "alternative hip-hop",
+   "pop rap",
+   "UK garage"
+  ],
+  "ids": {
+   "wikidata": "Q28039568"
   },
   "isSeed": false,
   "research": {
@@ -323615,6 +324727,26 @@
   "genres": [],
   "ids": {
    "wikidata": "Q67604068"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "jose-luis-perales",
+  "name": "José Luis Perales",
+  "wikiTitle": "José Luis Perales",
+  "kind": "person",
+  "description": "Spanish singer (born 1945)",
+  "origin": "Castejón, Cuenca, Spain",
+  "activeFrom": 1973,
+  "genres": [
+   "Latin pop"
+  ],
+  "ids": {
+   "wikidata": "Q2707438"
   },
   "isSeed": false,
   "research": {
@@ -330345,6 +331477,24 @@
   }
  },
  {
+  "id": "julia-lennon",
+  "name": "Julia Lennon",
+  "wikiTitle": "Julia Lennon",
+  "kind": "person",
+  "description": "Mother of English musician John Lennon (1914–1958)",
+  "origin": "Toxteth, Liverpool, England",
+  "activeFrom": 1932,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q2982766"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "julia-martin",
   "name": "Julia Martín",
   "wikiTitle": "Julia Martín",
@@ -331319,6 +332469,24 @@
   "genres": [],
   "ids": {
    "wikidata": "Q124340497"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "julie-grant",
+  "name": "Julie Grant",
+  "wikiTitle": "Julie Grant",
+  "kind": "person",
+  "description": "English pop music singer (born 1946)",
+  "origin": "Blackpool, Lancashire, England",
+  "activeFrom": 1964,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q6308211"
   },
   "isSeed": false,
   "research": {
@@ -333046,6 +334214,29 @@
   ],
   "ids": {
    "wikidata": "Q301066"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "junior-giscombe",
+  "name": "Junior Giscombe",
+  "wikiTitle": "Junior Giscombe",
+  "kind": "person",
+  "description": "British singer",
+  "origin": "London, England",
+  "activeFrom": 1971,
+  "genres": [
+   "R&B",
+   "soul",
+   "funk",
+   "disco"
+  ],
+  "ids": {
+   "wikidata": "Q3190054"
   },
   "isSeed": false,
   "research": {
@@ -334944,6 +336135,29 @@
   }
  },
  {
+  "id": "kaarija",
+  "name": "Käärijä",
+  "wikiTitle": "Käärijä",
+  "kind": "person",
+  "description": "Finnish musician (born 1993)",
+  "origin": "Vantaa, Finland",
+  "activeFrom": 2016,
+  "genres": [
+   "Pop rap",
+   "electronic",
+   "synth-pop",
+   "rap metal"
+  ],
+  "ids": {
+   "wikidata": "Q57943893"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "kaash-paige",
   "name": "Kaash Paige",
   "wikiTitle": "Kaash Paige",
@@ -335666,6 +336880,27 @@
   }
  },
  {
+  "id": "kaj",
+  "name": "KAJ",
+  "wikiTitle": "KAJ (group)",
+  "kind": "group",
+  "description": "Musical trio from Finland",
+  "origin": "Vörå, Finland",
+  "activeFrom": null,
+  "genres": [
+   "Comedy",
+   "dance-pop"
+  ],
+  "ids": {
+   "wikidata": "Q28153804"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "kajagoogoo",
   "name": "Kajagoogoo",
   "wikiTitle": "Kajagoogoo",
@@ -335838,6 +337073,28 @@
   ],
   "ids": {
    "wikidata": "Q122925175"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "kaleidoscope",
+  "name": "Kaleidoscope",
+  "wikiTitle": "Kaleidoscope (British band)",
+  "kind": "group",
+  "description": "English psychedelic rock band",
+  "origin": "London, England",
+  "activeFrom": 1967,
+  "genres": [
+   "Psychedelic rock",
+   "psychedelic pop",
+   "art rock"
+  ],
+  "ids": {
+   "wikidata": "Q751502"
   },
   "isSeed": false,
   "research": {
@@ -339658,6 +340915,28 @@
   ],
   "ids": {
    "wikidata": "Q55003643"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "kassidy",
+  "name": "Kassidy",
+  "wikiTitle": "Kassidy",
+  "kind": "group",
+  "description": "Scottish alternative folk rock band",
+  "origin": "Glasgow, Scotland",
+  "activeFrom": 2009,
+  "genres": [
+   "Folk rock",
+   "indie rock",
+   "alternative rock"
+  ],
+  "ids": {
+   "wikidata": "Q6374744"
   },
   "isSeed": false,
   "research": {
@@ -346779,6 +348058,26 @@
   }
  },
  {
+  "id": "kevon-edmonds",
+  "name": "Kevon Edmonds",
+  "wikiTitle": "Kevon Edmonds",
+  "kind": "person",
+  "description": "American contemporary R&B singer (born 1957)",
+  "origin": "Indianapolis, Indiana, U.S.",
+  "activeFrom": 1987,
+  "genres": [
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q6397835"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "kevvo",
   "name": "Kevvo",
   "wikiTitle": "Kevvo",
@@ -350629,6 +351928,29 @@
   ],
   "ids": {
    "wikidata": "Q22912313"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "kirsty-maccoll",
+  "name": "Kirsty MacColl",
+  "wikiTitle": "Kirsty MacColl",
+  "kind": "person",
+  "description": "British singer and songwriter (1959–2000)",
+  "origin": "Croydon, Surrey, England",
+  "activeFrom": 1978,
+  "genres": [
+   "New wave",
+   "country",
+   "folk",
+   "alternative rock"
+  ],
+  "ids": {
+   "wikidata": "Q444671"
   },
   "isSeed": false,
   "research": {
@@ -365809,6 +367131,29 @@
   }
  },
  {
+  "id": "legendary-stardust-cowboy",
+  "name": "Legendary Stardust Cowboy",
+  "wikiTitle": "Legendary Stardust Cowboy",
+  "kind": "person",
+  "description": "US musician; pioneered psychobilly genre (born 1947)",
+  "origin": "United States",
+  "activeFrom": 1968,
+  "genres": [
+   "Psychobilly",
+   "rockabilly",
+   "outsider music",
+   "country rock"
+  ],
+  "ids": {
+   "wikidata": "Q6517856"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "legiao-urbana",
   "name": "Legião Urbana",
   "wikiTitle": "Legião Urbana",
@@ -366109,6 +367454,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "leitmotif",
+  "name": "Leitmotif",
+  "wikiTitle": "Leitmotif",
+  "kind": "person",
+  "description": "Short, constantly recurring musical phrase",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q221117"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -369839,6 +371202,27 @@
   }
  },
  {
+  "id": "les-pattinson",
+  "name": "Les Pattinson",
+  "wikiTitle": "Les Pattinson",
+  "kind": "person",
+  "description": "English musician (born 1958)",
+  "origin": "Ormskirk, Lancashire, England",
+  "activeFrom": 1976,
+  "genres": [
+   "Post-punk",
+   "alternative rock"
+  ],
+  "ids": {
+   "wikidata": "Q6529847"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "les-paul-and-mary-ford",
   "name": "Les Paul and Mary Ford",
   "wikiTitle": "Les Paul and Mary Ford",
@@ -373109,6 +374493,26 @@
   }
  },
  {
+  "id": "lil-mo",
+  "name": "Lil' Mo",
+  "wikiTitle": "Lil' Mo",
+  "kind": "person",
+  "description": "American singer (born 1978)",
+  "origin": "Baltimore, Maryland, U.S., Manhattan, New York City, U.S.",
+  "activeFrom": 1998,
+  "genres": [
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q444254"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "lil-o",
   "name": "Lil' O",
   "wikiTitle": "Lil' O",
@@ -376143,6 +377547,28 @@
   }
  },
  {
+  "id": "little-eva",
+  "name": "Little Eva",
+  "wikiTitle": "Little Eva",
+  "kind": "person",
+  "description": "American singer (1943–2003)",
+  "origin": null,
+  "activeFrom": 1961,
+  "genres": [
+   "Doo-wop",
+   "pop",
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q450080"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "little-feat",
   "name": "Little Feat",
   "wikiTitle": "Little Feat",
@@ -376546,6 +377972,27 @@
   ],
   "ids": {
    "wikidata": "Q6547427"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "little-sister",
+  "name": "Little Sister",
+  "wikiTitle": "Little Sister (band)",
+  "kind": "group",
+  "description": "American vocal harmony group",
+  "origin": "United States",
+  "activeFrom": null,
+  "genres": [
+   "Funk",
+   "psychedelic soul"
+  ],
+  "ids": {
+   "wikidata": "Q6651945"
   },
   "isSeed": false,
   "research": {
@@ -380789,6 +382236,29 @@
   ],
   "ids": {
    "wikidata": "Q131703707"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "los-saicos",
+  "name": "Los Saicos",
+  "wikiTitle": "Los Saicos",
+  "kind": "group",
+  "description": "Peruvian rock band",
+  "origin": "Lince, Lima, Peru",
+  "activeFrom": 1964,
+  "genres": [
+   "Proto-punk",
+   "garage rock",
+   "Latin beat",
+   "surf"
+  ],
+  "ids": {
+   "wikidata": "Q1539252"
   },
   "isSeed": false,
   "research": {
@@ -418246,6 +419716,26 @@
   }
  },
  {
+  "id": "megan-moroney",
+  "name": "Megan Moroney",
+  "wikiTitle": "Megan Moroney",
+  "kind": "person",
+  "description": "American country singer (born 1997)",
+  "origin": "Savannah, Georgia, U.S.",
+  "activeFrom": 2018,
+  "genres": [
+   "Country"
+  ],
+  "ids": {
+   "wikidata": "Q116786312"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "megan-thee-stallion",
   "name": "Megan Thee Stallion",
   "wikiTitle": "Megan Thee Stallion",
@@ -420611,6 +422101,26 @@
   ],
   "ids": {
    "wikidata": "Q183092"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "merle-kilgore",
+  "name": "Merle Kilgore",
+  "wikiTitle": "Merle Kilgore",
+  "kind": "person",
+  "description": "American singer-songwriter",
+  "origin": null,
+  "activeFrom": 1948,
+  "genres": [
+   "Country"
+  ],
+  "ids": {
+   "wikidata": "Q326196"
   },
   "isSeed": false,
   "research": {
@@ -424472,6 +425982,27 @@
   }
  },
  {
+  "id": "michael-starr",
+  "name": "Michael Starr",
+  "wikiTitle": "Michael Starr (singer)",
+  "kind": "person",
+  "description": "American singer (born 1965)",
+  "origin": "Los Angeles, California, U.S.",
+  "activeFrom": 1983,
+  "genres": [
+   "Glam metal",
+   "hard rock"
+  ],
+  "ids": {
+   "wikidata": "Q3030346"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "michael-steele",
   "name": "Michael Steele",
   "wikiTitle": "Michael Steele (musician)",
@@ -426037,6 +427568,27 @@
   "genres": [],
   "ids": {
    "wikidata": "Q2698275"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "mick-avory",
+  "name": "Mick Avory",
+  "wikiTitle": "Mick Avory",
+  "kind": "person",
+  "description": "English musician (born 1944)",
+  "origin": "East Molesey, Surrey, England",
+  "activeFrom": 1962,
+  "genres": [
+   "Rock",
+   "pop"
+  ],
+  "ids": {
+   "wikidata": "Q2099882"
   },
   "isSeed": false,
   "research": {
@@ -431204,6 +432756,29 @@
   ],
   "ids": {
    "wikidata": "Q491411"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "milt-holland",
+  "name": "Milt Holland",
+  "wikiTitle": "Milt Holland",
+  "kind": "person",
+  "description": "American drummer (1917–2005)",
+  "origin": null,
+  "activeFrom": 1935,
+  "genres": [
+   "Jazz",
+   "rock",
+   "pop",
+   "R&B"
+  ],
+  "ids": {
+   "wikidata": "Q6860801"
   },
   "isSeed": false,
   "research": {
@@ -441518,6 +443093,24 @@
   }
  },
  {
+  "id": "music-rehearsal-space",
+  "name": "Music rehearsal space",
+  "wikiTitle": "Music rehearsal space",
+  "kind": "person",
+  "description": "Room used for rehearsal purposes and recording of musical pieces",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1420179"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "music-sequencer",
   "name": "Music sequencer",
   "wikiTitle": "Music sequencer",
@@ -447018,6 +448611,29 @@
   }
  },
  {
+  "id": "nate-smith-drummer",
+  "name": "Nate Smith (drummer)",
+  "wikiTitle": "Nate Smith (drummer)",
+  "kind": "person",
+  "description": "American drummer (born 1974)",
+  "origin": "Chesapeake, Virginia, United States",
+  "activeFrom": 1992,
+  "genres": [
+   "Jazz",
+   "funk",
+   "R&B",
+   "hip-hop"
+  ],
+  "ids": {
+   "wikidata": "Q20020632"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "nate-wood",
   "name": "Nate Wood",
   "wikiTitle": "Nate Wood",
@@ -450058,6 +451674,27 @@
   }
  },
  {
+  "id": "nemo-singer",
+  "name": "Nemo",
+  "wikiTitle": "Nemo (singer)",
+  "kind": "person",
+  "description": "Swiss singer (born 1999)",
+  "origin": "Biel, Canton of Bern, Switzerland",
+  "activeFrom": 2017,
+  "genres": [
+   "Hip hop",
+   "pop"
+  ],
+  "ids": {
+   "wikidata": "Q28113670"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "nemophila",
   "name": "Nemophila",
   "wikiTitle": "Nemophila (band)",
@@ -452229,6 +453866,24 @@
   }
  },
  {
+  "id": "nick-cordero",
+  "name": "Nick Cordero",
+  "wikiTitle": "Nick Cordero",
+  "kind": "person",
+  "description": "Canadian actor and singer (1978–2020)",
+  "origin": "Hamilton, Ontario, Canada",
+  "activeFrom": 2005,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q16847056"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "nick-d-virgilio",
   "name": "Nick D'Virgilio",
   "wikiTitle": "Nick D'Virgilio",
@@ -452519,6 +454174,27 @@
   ],
   "ids": {
    "wikidata": "Q201656"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "nick-kamen",
+  "name": "Nick Kamen",
+  "wikiTitle": "Nick Kamen",
+  "kind": "person",
+  "description": "British singer-songwriter and model (1962–2021)",
+  "origin": "Harlow, Essex, England",
+  "activeFrom": 1980,
+  "genres": [
+   "Pop",
+   "rock"
+  ],
+  "ids": {
+   "wikidata": "Q958683"
   },
   "isSeed": false,
   "research": {
@@ -466976,6 +468652,29 @@
   }
  },
  {
+  "id": "orange-range",
+  "name": "Orange Range",
+  "wikiTitle": "Orange Range",
+  "kind": "group",
+  "description": "Japanese rock band",
+  "origin": "Okinawa, Japan",
+  "activeFrom": 2001,
+  "genres": [
+   "Alternative rock",
+   "rap rock",
+   "pop punk",
+   "power pop"
+  ],
+  "ids": {
+   "wikidata": "Q249623"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "orange-sector",
   "name": "Orange Sector",
   "wikiTitle": "Orange Sector",
@@ -471763,6 +473462,29 @@
   }
  },
  {
+  "id": "page-and-plant",
+  "name": "Page and Plant",
+  "wikiTitle": "Page and Plant",
+  "kind": "group",
+  "description": "1990s English rock band",
+  "origin": "London, England",
+  "activeFrom": 1994,
+  "genres": [
+   "Hard rock",
+   "folk rock",
+   "symphonic rock",
+   "world music"
+  ],
+  "ids": {
+   "wikidata": "Q1516315"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "page-hamilton",
   "name": "Page Hamilton",
   "wikiTitle": "Page Hamilton",
@@ -473295,6 +475017,27 @@
   }
  },
  {
+  "id": "papoose",
+  "name": "Papoose",
+  "wikiTitle": "Papoose (rapper)",
+  "kind": "person",
+  "description": "American rapper (born 1978)",
+  "origin": "Brooklyn, New York City, U.S.",
+  "activeFrom": 1998,
+  "genres": [
+   "Hip-hop",
+   "freestyle rap"
+  ],
+  "ids": {
+   "wikidata": "Q1971181"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "pappy-kojo",
   "name": "Pappy Kojo",
   "wikiTitle": "Pappy Kojo",
@@ -473707,6 +475450,26 @@
   ],
   "ids": {
    "wikidata": "Q28456749"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "parg",
+  "name": "Parg",
+  "wikiTitle": "Parg (musician)",
+  "kind": "person",
+  "description": "Armenian singer-songwriter (born 1996)",
+  "origin": "Hayravank, Armenia",
+  "activeFrom": 2020,
+  "genres": [
+   "Pop"
+  ],
+  "ids": {
+   "wikidata": "Q123819429"
   },
   "isSeed": false,
   "research": {
@@ -475644,6 +477407,24 @@
   }
  },
  {
+  "id": "patrick-sky",
+  "name": "Patrick Sky",
+  "wikiTitle": "Patrick Sky",
+  "kind": "person",
+  "description": "American musician and record producer (1940–2021)",
+  "origin": null,
+  "activeFrom": 1958,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q15460775"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "patrick-stump",
   "name": "Patrick Stump",
   "wikiTitle": "Patrick Stump",
@@ -476144,6 +477925,28 @@
   "genres": [],
   "ids": {
    "wikidata": "Q9056991"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "paul-bonehead-arthurs",
+  "name": "Paul \"Bonehead\" Arthurs",
+  "wikiTitle": "Paul \"Bonehead\" Arthurs",
+  "kind": "person",
+  "description": "English musician (born 1965)",
+  "origin": "Manchester, England",
+  "activeFrom": 1991,
+  "genres": [
+   "Alternative rock",
+   "Britpop",
+   "pop rock"
+  ],
+  "ids": {
+   "wikidata": "Q1195785"
   },
   "isSeed": false,
   "research": {
@@ -477388,6 +479191,29 @@
   "genres": [],
   "ids": {
    "wikidata": "Q7151121"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "paul-hardcastle",
+  "name": "Paul Hardcastle",
+  "wikiTitle": "Paul Hardcastle",
+  "kind": "person",
+  "description": "English musician and radio presenter",
+  "origin": "Kensington, London, England",
+  "activeFrom": 1981,
+  "genres": [
+   "Synth-pop",
+   "freestyle",
+   "electronic",
+   "ambient"
+  ],
+  "ids": {
+   "wikidata": "Q938029"
   },
   "isSeed": false,
   "research": {
@@ -482177,6 +484003,24 @@
   "genres": [],
   "ids": {
    "wikidata": "Q7167267"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "percy-faith",
+  "name": "Percy Faith",
+  "wikiTitle": "Percy Faith",
+  "kind": "person",
+  "description": "Canadian-American bandleader, orchestrator and composer (1908–1976)",
+  "origin": "Toronto, Ontario, Canada",
+  "activeFrom": 1926,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q712683"
   },
   "isSeed": false,
   "research": {
@@ -501662,6 +503506,29 @@
   }
  },
  {
+  "id": "raf",
+  "name": "Raf",
+  "wikiTitle": "Raf (singer)",
+  "kind": "person",
+  "description": "Italian singer-songwriter (born 1959)",
+  "origin": "Margherita di Savoia, Apulia, Italy",
+  "activeFrom": 1983,
+  "genres": [
+   "Pop rock",
+   "soft rock",
+   "new&nbsp;wave",
+   "Italo disco"
+  ],
+  "ids": {
+   "wikidata": "Q733379"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "raf-camora",
   "name": "RAF Camora",
   "wikiTitle": "RAF Camora",
@@ -501739,6 +503606,24 @@
   "genres": [],
   "ids": {
    "wikidata": "Q7282038"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "rafael-calleja-gomez",
+  "name": "Rafael Calleja Gómez",
+  "wikiTitle": "Rafael Calleja Gómez",
+  "kind": "person",
+  "description": "Spanish composer",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q3817390"
   },
   "isSeed": false,
   "research": {
@@ -503975,6 +505860,24 @@
   }
  },
  {
+  "id": "ramin-djawadi",
+  "name": "Ramin Djawadi",
+  "wikiTitle": "Ramin Djawadi",
+  "kind": "person",
+  "description": "German composer (born 1974)",
+  "origin": "Duisburg, North Rhine-Westphalia, West Germany",
+  "activeFrom": 1998,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q57577"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "ramiro-cortes",
   "name": "Ramiro Cortés",
   "wikiTitle": "Ramiro Cortés",
@@ -504953,6 +506856,28 @@
   ],
   "ids": {
    "wikidata": "Q1469850"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "raphael",
+  "name": "Raphael",
+  "wikiTitle": "Raphael (singer)",
+  "kind": "person",
+  "description": "Spanish singer and actor (born 1943)",
+  "origin": "Linares, Jaén, Spain",
+  "activeFrom": 1959,
+  "genres": [
+   "Latin ballad",
+   "pop",
+   "folk"
+  ],
+  "ids": {
+   "wikidata": "Q561205"
   },
   "isSeed": false,
   "research": {
@@ -507829,6 +509754,28 @@
   ],
   "ids": {
    "wikidata": "Q67905052"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "rebecca-moore",
+  "name": "Rebecca Moore",
+  "wikiTitle": "Rebecca Moore (singer-songwriter)",
+  "kind": "person",
+  "description": "American singer-songwriter (born 1968)",
+  "origin": "New York City, U.S.",
+  "activeFrom": 1984,
+  "genres": [
+   "Alternative",
+   "experimental",
+   "ambient"
+  ],
+  "ids": {
+   "wikidata": "Q3421717"
   },
   "isSeed": false,
   "research": {
@@ -510913,6 +512860,26 @@
   }
  },
  {
+  "id": "reparata-and-the-delrons",
+  "name": "Reparata and the Delrons",
+  "wikiTitle": "Reparata and the Delrons",
+  "kind": "group",
+  "description": "American girl group (1962–2000)",
+  "origin": "New York City, United States",
+  "activeFrom": 1962,
+  "genres": [
+   "Pop"
+  ],
+  "ids": {
+   "wikidata": "Q690465"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "reptar",
   "name": "Reptar",
   "wikiTitle": "Reptar (band)",
@@ -512983,6 +514950,24 @@
   }
  },
  {
+  "id": "richard-addinsell",
+  "name": "Richard Addinsell",
+  "wikiTitle": "Richard Addinsell",
+  "kind": "person",
+  "description": "English composer (1904–1977)",
+  "origin": "Woburn Square London, England",
+  "activeFrom": 1922,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q435177"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "richard-allen-drummer",
   "name": "Richard Allen (drummer)",
   "wikiTitle": "Richard Allen (drummer)",
@@ -513927,6 +515912,24 @@
   "genres": [],
   "ids": {
    "wikidata": "Q15485148"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "richard-harris",
+  "name": "Richard Harris",
+  "wikiTitle": "Richard Harris",
+  "kind": "person",
+  "description": "Irish actor and singer (1930–2002)",
+  "origin": "Limerick, Ireland",
+  "activeFrom": 1947,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q106775"
   },
   "isSeed": false,
   "research": {
@@ -518839,6 +520842,29 @@
   }
  },
  {
+  "id": "rob-hirst",
+  "name": "Rob Hirst",
+  "wikiTitle": "Rob Hirst",
+  "kind": "person",
+  "description": "Australian musician (1955–2026)",
+  "origin": "Camden, New South Wales, Australia",
+  "activeFrom": 1971,
+  "genres": [
+   "Rock",
+   "alternative rock",
+   "blues",
+   "delta blues"
+  ],
+  "ids": {
+   "wikidata": "Q3434186"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "rob-hubbard",
   "name": "Rob Hubbard",
   "wikiTitle": "Rob Hubbard",
@@ -519453,6 +521479,29 @@
   ],
   "ids": {
    "wikidata": "Q311900"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "robert-kool-bell",
+  "name": "Robert \"Kool\" Bell",
+  "wikiTitle": "Robert \"Kool\" Bell",
+  "kind": "person",
+  "description": "American musician, founding member of Kool & the Gang",
+  "origin": "Youngstown, Ohio, U.S.",
+  "activeFrom": 1964,
+  "genres": [
+   "Jazz",
+   "R&B",
+   "soul",
+   "funk"
+  ],
+  "ids": {
+   "wikidata": "Q3113271"
   },
   "isSeed": false,
   "research": {
@@ -553748,6 +555797,29 @@
   }
  },
  {
+  "id": "shel-talmy",
+  "name": "Shel Talmy",
+  "wikiTitle": "Shel Talmy",
+  "kind": "person",
+  "description": "American record producer, songwriter and arranger (1937–2024)",
+  "origin": "Chicago, Illinois, U.S.",
+  "activeFrom": 1959,
+  "genres": [
+   "Rock",
+   "folk",
+   "folk rock",
+   "pop"
+  ],
+  "ids": {
+   "wikidata": "Q2117420"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "shelby-lynne",
   "name": "Shelby Lynne",
   "wikiTitle": "Shelby Lynne",
@@ -569255,6 +571327,24 @@
   }
  },
  {
+  "id": "south-pacific-musical",
+  "name": "South Pacific (musical)",
+  "wikiTitle": "South Pacific (musical)",
+  "kind": "person",
+  "description": "1949 Broadway musical",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1535240"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "south-summit",
   "name": "South Summit",
   "wikiTitle": "South Summit (band)",
@@ -569476,6 +571566,29 @@
   ],
   "ids": {
    "wikidata": "Q7572217"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "space-cowboy",
+  "name": "Space Cowboy",
+  "wikiTitle": "Space Cowboy (musician)",
+  "kind": "person",
+  "description": "French-British singer",
+  "origin": "London, England",
+  "activeFrom": 1992,
+  "genres": [
+   "Electronic",
+   "house",
+   "big beat",
+   "hip-hop"
+  ],
+  "ids": {
+   "wikidata": "Q463207"
   },
   "isSeed": false,
   "research": {
@@ -573426,6 +575539,29 @@
   }
  },
  {
+  "id": "steel-panther",
+  "name": "Steel Panther",
+  "wikiTitle": "Steel Panther",
+  "kind": "group",
+  "description": "American rock band",
+  "origin": "Los Angeles, California, U.S.",
+  "activeFrom": 1997,
+  "genres": [
+   "Glam metal",
+   "comedy rock",
+   "heavy metal",
+   "hard rock"
+  ],
+  "ids": {
+   "wikidata": "Q179652"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "steel-pulse",
   "name": "Steel Pulse",
   "wikiTitle": "Steel Pulse",
@@ -573977,6 +576113,28 @@
   }
  },
  {
+  "id": "stefy",
+  "name": "Stefy",
+  "wikiTitle": "Stefy",
+  "kind": "group",
+  "description": null,
+  "origin": "Orange County, California, U.S.",
+  "activeFrom": 2002,
+  "genres": [
+   "Pop rock",
+   "synthpop",
+   "electronic"
+  ],
+  "ids": {
+   "wikidata": "Q696078"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "stein-erik-olsen",
   "name": "Stein-Erik Olsen",
   "wikiTitle": "Stein-Erik Olsen",
@@ -574072,6 +576230,27 @@
   ],
   "ids": {
    "wikidata": "Q137106185"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "stella-lefty",
+  "name": "Stella Lefty",
+  "wikiTitle": "Stella Lefty",
+  "kind": "person",
+  "description": "American singer-songwriter (born 2002)",
+  "origin": "Los Angeles, California, U.S.",
+  "activeFrom": 2024,
+  "genres": [
+   "Country pop",
+   "indie folk"
+  ],
+  "ids": {
+   "wikidata": "Q139917009"
   },
   "isSeed": false,
   "research": {
@@ -576163,6 +578342,24 @@
   }
  },
  {
+  "id": "steve-douglas",
+  "name": "Steve Douglas",
+  "wikiTitle": "Steve Douglas (musician)",
+  "kind": "person",
+  "description": "American saxophonist and flautist (1938–1993)",
+  "origin": null,
+  "activeFrom": 1956,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q2346940"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "steve-duke",
   "name": "Steve Duke",
   "wikiTitle": "Steve Duke",
@@ -576675,6 +578872,29 @@
   ],
   "ids": {
    "wikidata": "Q18920"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "steve-jansen",
+  "name": "Steve Jansen",
+  "wikiTitle": "Steve Jansen",
+  "kind": "person",
+  "description": "English musician, composer and producer (born 1959)",
+  "origin": "Sydenham, London, England",
+  "activeFrom": 1974,
+  "genres": [
+   "New wave",
+   "electronic rock",
+   "electropop",
+   "art pop"
+  ],
+  "ids": {
+   "wikidata": "Q957940"
   },
   "isSeed": false,
   "research": {
@@ -582365,6 +584585,28 @@
   ],
   "ids": {
    "wikidata": "Q3503801"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "sunday-service-choir",
+  "name": "Sunday Service Choir",
+  "wikiTitle": "Sunday Service Choir",
+  "kind": "group",
+  "description": "American gospel group",
+  "origin": "Los Angeles, California, U.S.",
+  "activeFrom": null,
+  "genres": [
+   "Gospel",
+   "Christian hip hop",
+   "Christian R&B"
+  ],
+  "ids": {
+   "wikidata": "Q65070784"
   },
   "isSeed": false,
   "research": {
@@ -590373,6 +592615,28 @@
   }
  },
  {
+  "id": "tasmin-archer",
+  "name": "Tasmin Archer",
+  "wikiTitle": "Tasmin Archer",
+  "kind": "person",
+  "description": "British singer-songwriter (born 1963)",
+  "origin": "Bradford, Yorkshire, England",
+  "activeFrom": 1991,
+  "genres": [
+   "Pop",
+   "rock",
+   "soul"
+  ],
+  "ids": {
+   "wikidata": "Q255991"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "tasso-janopoulo",
   "name": "Tasso Janopoulo",
   "wikiTitle": "Tasso Janopoulo",
@@ -591051,6 +593315,24 @@
   "research": {
    "status": "done",
    "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "taylor-swift-albums-discography",
+  "name": "Taylor Swift albums discography",
+  "wikiTitle": "Taylor Swift albums discography",
+  "kind": "person",
+  "description": "Albums by American singer-songwriter",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q56071488"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
   }
  },
  {
@@ -592023,6 +594305,24 @@
   ],
   "ids": {
    "wikidata": "Q106658275"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "teemu-keisteri",
+  "name": "Teemu Keisteri",
+  "wikiTitle": "Teemu Keisteri",
+  "kind": "person",
+  "description": "Finnish visual artist and DJ (born 1985)",
+  "origin": "Espoo, Finland",
+  "activeFrom": 2003,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q28719771"
   },
   "isSeed": false,
   "research": {
@@ -598137,6 +600437,29 @@
   }
  },
  {
+  "id": "the-blind-boys-of-alabama",
+  "name": "The Blind Boys of Alabama",
+  "wikiTitle": "The Blind Boys of Alabama",
+  "kind": "group",
+  "description": "American gospel group (founded 1939)",
+  "origin": "Talladega, Alabama, U.S.",
+  "activeFrom": 1939,
+  "genres": [
+   "Gospel",
+   "traditional black gospel",
+   "blues",
+   "soul"
+  ],
+  "ids": {
+   "wikidata": "Q2092670"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "the-blind-owl-band",
   "name": "The Blind Owl Band",
   "wikiTitle": "The Blind Owl Band",
@@ -598257,6 +600580,28 @@
   ],
   "ids": {
    "wikidata": "Q7718696"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "the-blue-caps",
+  "name": "The Blue Caps",
+  "wikiTitle": "The Blue Caps",
+  "kind": "group",
+  "description": "1950's American rock and roll band",
+  "origin": "Norfolk, Virginia, U.S.",
+  "activeFrom": 1956,
+  "genres": [
+   "Rockabilly",
+   "rock and roll",
+   "country"
+  ],
+  "ids": {
+   "wikidata": "Q12376800"
   },
   "isSeed": false,
   "research": {
@@ -608225,6 +610570,26 @@
   }
  },
  {
+  "id": "the-joystrings",
+  "name": "The Joystrings",
+  "wikiTitle": "The Joystrings",
+  "kind": "group",
+  "description": "1960s British Christian music group",
+  "origin": "England",
+  "activeFrom": 1963,
+  "genres": [
+   "Gospel"
+  ],
+  "ids": {
+   "wikidata": "Q7743728"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "the-juan-maclean",
   "name": "The Juan MacLean",
   "wikiTitle": "The Juan MacLean",
@@ -613325,6 +615690,29 @@
   }
  },
  {
+  "id": "the-pack",
+  "name": "The Pack",
+  "wikiTitle": "The Pack (group)",
+  "kind": "group",
+  "description": "American hip hop group",
+  "origin": "Berkeley, California, U.S.",
+  "activeFrom": null,
+  "genres": [
+   "Hip hop",
+   "West Coast hip hop",
+   "hyphy",
+   "cloud rap"
+  ],
+  "ids": {
+   "wikidata": "Q21175564"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "the-pack-a-d",
   "name": "The Pack A.D.",
   "wikiTitle": "The Pack A.D.",
@@ -615192,6 +617580,24 @@
   }
  },
  {
+  "id": "the-rays",
+  "name": "The Rays",
+  "wikiTitle": "The Rays",
+  "kind": "group",
+  "description": "American musical group",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q4356954"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "the-ready-set",
   "name": "The Ready Set",
   "wikiTitle": "The Ready Set",
@@ -615492,6 +617898,29 @@
   ],
   "ids": {
    "wikidata": "Q62571185"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "the-rembrandts",
+  "name": "The Rembrandts",
+  "wikiTitle": "The Rembrandts",
+  "kind": "group",
+  "description": "American alternative rock band",
+  "origin": "Los Angeles, California, U.S.",
+  "activeFrom": 1989,
+  "genres": [
+   "Alternative rock",
+   "pop rock",
+   "power pop",
+   "jangle pop"
+  ],
+  "ids": {
+   "wikidata": "Q1334434"
   },
   "isSeed": false,
   "research": {
@@ -619344,6 +621773,26 @@
   ],
   "ids": {
    "wikidata": "Q7768075"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "the-tammys",
+  "name": "The Tammys",
+  "wikiTitle": "The Tammys",
+  "kind": "group",
+  "description": "American girl group",
+  "origin": null,
+  "activeFrom": 1962,
+  "genres": [
+   "Pop"
+  ],
+  "ids": {
+   "wikidata": "Q7768077"
   },
   "isSeed": false,
   "research": {
@@ -633223,6 +635672,27 @@
   }
  },
  {
+  "id": "tom-robinson-band",
+  "name": "Tom Robinson Band",
+  "wikiTitle": "Tom Robinson Band",
+  "kind": "group",
+  "description": "English rock band",
+  "origin": "London, England",
+  "activeFrom": 1976,
+  "genres": [
+   "Pub rock",
+   "punk rock"
+  ],
+  "ids": {
+   "wikidata": "Q526586"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "tom-scholz",
   "name": "Tom Scholz",
   "wikiTitle": "Tom Scholz",
@@ -636308,6 +638778,29 @@
   ],
   "ids": {
    "wikidata": "Q453604"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "tony-wilson",
+  "name": "Tony Wilson",
+  "wikiTitle": "Tony Wilson (musician)",
+  "kind": "person",
+  "description": "Trinidadian vocalist and guitarist (1936–2026)",
+  "origin": "Port of Spain, Trinidad and Tobago",
+  "activeFrom": 1954,
+  "genres": [
+   "Pop",
+   "soul",
+   "funk",
+   "disco"
+  ],
+  "ids": {
+   "wikidata": "Q60734842"
   },
   "isSeed": false,
   "research": {
@@ -644716,6 +647209,24 @@
   }
  },
  {
+  "id": "umberto-bindi",
+  "name": "Umberto Bindi",
+  "wikiTitle": "Umberto Bindi",
+  "kind": "person",
+  "description": null,
+  "origin": "Bogliasco, Kingdom of Italy",
+  "activeFrom": 1956,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q1123779"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "umberto-giordano",
   "name": "Umberto Giordano",
   "wikiTitle": "Umberto Giordano",
@@ -648636,6 +651147,24 @@
   ],
   "ids": {
    "wikidata": "Q297486"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "vashtie-kola",
+  "name": "Vashtie Kola",
+  "wikiTitle": "Vashtie Kola",
+  "kind": "person",
+  "description": "American music video director, disc jockey and designer",
+  "origin": "Albany, New York, U.S.",
+  "activeFrom": 1999,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q7916534"
   },
   "isSeed": false,
   "research": {
@@ -652963,6 +655492,27 @@
   }
  },
  {
+  "id": "vince-taylor",
+  "name": "Vince Taylor",
+  "wikiTitle": "Vince Taylor",
+  "kind": "person",
+  "description": "English rock and roll singer (1939–1991)",
+  "origin": null,
+  "activeFrom": 1957,
+  "genres": [
+   "Rock and roll",
+   "rockabilly"
+  ],
+  "ids": {
+   "wikidata": "Q1417221"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "vincent-bach",
   "name": "Vincent Bach",
   "wikiTitle": "Vincent Bach",
@@ -653504,6 +656054,24 @@
   ],
   "ids": {
    "wikidata": "Q64009220"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "vini-poncia",
+  "name": "Vini Poncia",
+  "wikiTitle": "Vini Poncia",
+  "kind": "person",
+  "description": "American musician, songwriter and producer",
+  "origin": "Providence, Rhode Island, U.S.",
+  "activeFrom": 1960,
+  "genres": [],
+  "ids": {
+   "wikidata": "Q3044474"
   },
   "isSeed": false,
   "research": {
@@ -660152,6 +662720,27 @@
   }
  },
  {
+  "id": "warrant",
+  "name": "Warrant",
+  "wikiTitle": "Warrant (American band)",
+  "kind": "group",
+  "description": "American glam metal band",
+  "origin": "Los Angeles, California, U.S.",
+  "activeFrom": 1984,
+  "genres": [
+   "Glam metal",
+   "hard rock"
+  ],
+  "ids": {
+   "wikidata": "Q1631685"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "warrel-dane",
   "name": "Warrel Dane",
   "wikiTitle": "Warrel Dane",
@@ -663154,6 +665743,27 @@
   ],
   "ids": {
    "wikidata": "Q2543938"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "whindersson-nunes",
+  "name": "Whindersson Nunes",
+  "wikiTitle": "Whindersson Nunes",
+  "kind": "person",
+  "description": "Brazilian YouTuber, comedian and singer (born 1995)",
+  "origin": "Palmeira do Piauí, Piauí, Brazil",
+  "activeFrom": 2017,
+  "genres": [
+   "Hip hop",
+   "comedy music"
+  ],
+  "ids": {
+   "wikidata": "Q27839478"
   },
   "isSeed": false,
   "research": {
@@ -668681,6 +671291,26 @@
   }
  },
  {
+  "id": "wilson-keppel-and-betty",
+  "name": "Wilson, Keppel and Betty",
+  "wikiTitle": "Wilson, Keppel and Betty",
+  "kind": "person",
+  "description": "British entertainers",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [
+   "Music hall"
+  ],
+  "ids": {
+   "wikidata": "Q8022930"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
   "id": "wilt",
   "name": "Wilt",
   "wikiTitle": "Wilt (American band)",
@@ -669186,6 +671816,28 @@
   ],
   "ids": {
    "wikidata": "Q1889932"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "wir-sind-helden",
+  "name": "Wir sind Helden",
+  "wikiTitle": "Wir sind Helden",
+  "kind": "group",
+  "description": "German pop rock band",
+  "origin": "Berlin, Germany",
+  "activeFrom": 2000,
+  "genres": [
+   "Pop",
+   "pop rock",
+   "alternative rock"
+  ],
+  "ids": {
+   "wikidata": "Q157079"
   },
   "isSeed": false,
   "research": {
@@ -678270,6 +680922,28 @@
   ],
   "ids": {
    "wikidata": "Q125849490"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-20"
+  }
+ },
+ {
+  "id": "yuqi",
+  "name": "Yuqi",
+  "wikiTitle": "Yuqi",
+  "kind": "person",
+  "description": "Chinese singer-songwriter (born 1999)",
+  "origin": "Seoul, South Korea",
+  "activeFrom": 2018,
+  "genres": [
+   "Dance-pop",
+   "K-pop",
+   "C-pop"
+  ],
+  "ids": {
+   "wikidata": "Q55287306"
   },
   "isSeed": false,
   "research": {
