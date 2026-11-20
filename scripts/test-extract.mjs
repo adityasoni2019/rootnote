@@ -20,6 +20,10 @@ const cases = [
   ["Radiohead", "Among Radiohead's earliest influences were [[Queen (band)|Queen]] and [[Bob Dylan]]." + R, { "Queen (band)": "fwd", "Bob Dylan": "fwd" }],
   ["Joy Division", "Joy Division have influenced many bands, including [[U2]] and [[the Cure]]." + R, { "U2": "rev", "the Cure": "rev" }],
   ["Radiohead", "Yorke named [[Neil Young]] as an influence." /* no ref: must be dropped */, { "Neil Young": null }],
+  // audit 2026-11-20: "the biggest influence on him ... is X" is X -> subject, not subject -> X
+  ["Marko Hietala", "Hietala has stated that the biggest influence on him as a bassist is [[Geezer Butler]] and [[Bob Daisley]]." + R, { "Geezer Butler": "fwd", "Bob Daisley": "fwd" }],
+  // audit 2026-11-20: a link in a later clause where the subject does something else is not an influence
+  ["Adriano Celentano", "Heavily influenced by [[Elvis Presley]] and the 1950s rock scene, Celentano started playing in a rock and roll band with [[Giorgio Gaber]] and [[Enzo Jannacci]]." + R, { "Elvis Presley": "fwd", "Giorgio Gaber": null, "Enzo Jannacci": null }],
 ];
 let fail = 0;
 for (const [title, sentence, expect] of cases) {

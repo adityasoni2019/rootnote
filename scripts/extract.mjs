@@ -195,6 +195,10 @@ export function influenceCandidates(page, opts = {}) {
           const between = plain.slice(h.end, l.at);
           if (/\bthan\b|\bnot\b|\brather\b|\bunlike\b/i.test(between)) continue;
           if (/[;:]|\s[–—]\s/.test(between)) continue;
+          // a new clause in which the subject acts ("…, Celentano started playing in a band with X") ends the trigger's reach
+          if (new RegExp(",\\s+(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + subjShort.split(" ").pop().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|he|she|they|the band|the group)\\s+(?!(?:was|were|is|are|has|had|have|also|and)\\b)[a-z]+(?:ed|s)?\\b", "i").test(between)) continue;
+          // "the biggest influence on him (as a bassist) is X": the object of "influence on" is the subject, so X influenced the subject
+          if (h.dir === "rev" && /\binfluence\s+on\b/i.test(h.txt) && /^\s*(?:him|her|them|me|us|his|their)\b[^.]{0,60}?\b(?:is|was|were|are|has been|have been)\b/i.test(between)) dir = "fwd";
           if (new RegExp("\\b" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(between)) dir = dir === "fwd" ? "rev" : "fwd";
           if (h.passive) { const pre = plain.slice(Math.max(0, h.at - 90), h.at); const clause = pre.split(/[;:]|\.\s/).pop(); if ((opts.album ? /\b(film|video|title|name|cover|artwork|tour|logo|design|book|show|documentary|music video|stage|outfit|costume|image|photo|poster|sleeve|play|musical|novel|series|episode|label|venue|club|festival|game)s?\b/i : /\b(film|video|album|song|single|title|name|cover|artwork|track|record|EP|lyrics|tour|logo|design|book|show|documentary|music video|stage|outfit|costume|image|aesthetic|photo|poster|sleeve|play|musical|novel|series|episode|label|venue|club|festival|game)s?\b/i).test(clause)) continue; } // album pages: "the album was influenced by X" is the point
         }
