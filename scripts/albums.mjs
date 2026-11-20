@@ -10,7 +10,7 @@ import { influenceCandidates, artistMeta, infobox, stripComments } from "./extra
 import { cached, CACHE } from "./wiki.mjs";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "data/cache/albums.json");
-const UA = "RootnoteResearch/0.1 (music influence research; non-commercial)";
+const UA = "RootnoteResearch/0.2 (https://rootnote-music.netlify.app; https://github.com/adityasoni2019/rootnote) node-fetch";
 const st = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : { cats: {}, titles: [], done: {}, claims: [], artists: {}, notArtist: {} };
 const save = () => { const tmp = OUT + ".tmp"; fs.writeFileSync(tmp, JSON.stringify(st)); fs.renameSync(tmp, OUT); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -18,7 +18,7 @@ let last = 0;
 async function api(params) {
   const u = "https://en.wikipedia.org/w/api.php?" + new URLSearchParams({ format: "json", formatversion: "2", maxlag: "5", ...params });
   for (let i = 0; i < 10; i++) {
-    const wait = Math.max(0, last + 2000 - Date.now()); if (wait) await sleep(wait); last = Date.now(); // slower than crawl.mjs: they share the API budget
+    const wait = Math.max(0, last + 1500 - Date.now()); if (wait) await sleep(wait); last = Date.now(); // ~40 req/min, sharing the 200/min budget with crawl.mjs
     try { const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Encoding": "gzip" } }); if (r.ok) { const j = await r.json(); if (j.error?.code === "maxlag") { await sleep(5000); continue; } return j; } await sleep(Math.max(+(r.headers.get("retry-after") || 0) * 1000, r.status === 429 ? 60000 : 3000 * (i + 1))); }
     catch { await sleep(3000 * (i + 1)); }
   }

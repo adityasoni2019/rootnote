@@ -5,7 +5,7 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 export const CACHE = path.join(ROOT, "data/cache/wikitext");
 fs.mkdirSync(CACHE, { recursive: true });
-const UA = "RootnoteResearch/0.1 (music influence research; non-commercial)";
+const UA = "RootnoteResearch/0.2 (https://rootnote-music.netlify.app; https://github.com/adityasoni2019/rootnote) node-fetch";
 const API = "https://en.wikipedia.org/w/api.php";
 
 const key = t => t.replace(/[\/\\:*?"<>|]/g, "_").slice(0, 180) + ".json";
@@ -21,7 +21,7 @@ let last = 0;
 async function call(params, tries = 40) {
   const u = API + "?" + new URLSearchParams({ format: "json", formatversion: "2", maxlag: "5", ...params });
   for (let i = 0; i < tries; i++) {
-    const wait = Math.max(0, last + 1100 - Date.now()); if (wait) await new Promise(s => setTimeout(s, wait)); last = Date.now();
+    const wait = Math.max(0, last + 450 - Date.now()); // ~130 req/min: Wikimedia allows 200/min for a compliant User-Agent, shared with albums.mjs if (wait) await new Promise(s => setTimeout(s, wait)); last = Date.now();
     try {
       const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Encoding": "gzip" } });
       if (r.ok) { const j = await r.json(); if (j.error?.code === "maxlag") { await new Promise(s => setTimeout(s, 5000)); continue; } return j; }

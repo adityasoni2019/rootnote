@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const MIN = +(process.argv[2] || 4);
-const UA = "RootnoteResearch/0.1 (music influence research; non-commercial)";
+const UA = "RootnoteResearch/0.2 (https://rootnote-music.netlify.app; https://github.com/adityasoni2019/rootnote) node-fetch";
 const GROUPS = ["Q215380", "Q5741069", "Q2088357", "Q9212979", "Q641066", "Q216337", "Q56816954", "Q281643"]; // musical group, rock band, ensemble, duo, girl group, boy band, heavy metal band, trio
 const OCC = ["Q639669", "Q177220", "Q36834", "Q753110", "Q2252262", "Q130857", "Q183945", "Q855091", "Q488205", "Q386854", "Q584301", "Q486748", "Q1259917", "Q806349", "Q1075651", "Q12800682"]; // musician, singer, composer, songwriter, rapper, DJ, producer, guitarist, singer-songwriter, drummer, bassist, pianist, jazz musician, bandleader, keyboardist, saxophonist
 async function sparql(q) {

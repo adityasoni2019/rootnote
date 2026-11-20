@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const UA = "RootnoteResearch/0.1 (music influence research; non-commercial)";
+const UA = "RootnoteResearch/0.2 (https://rootnote-music.netlify.app; https://github.com/adityasoni2019/rootnote) node-fetch";
 const MUSIC = `{ VALUES ?c { wd:Q215380 wd:Q5741069 wd:Q2088357 wd:Q9212979 wd:Q216337 wd:Q281643 } ?X wdt:P31 ?c } UNION
   { VALUES ?occ { wd:Q639669 wd:Q177220 wd:Q36834 wd:Q753110 wd:Q183945 wd:Q130857 wd:Q2252262 wd:Q855091 wd:Q486748 wd:Q386854 wd:Q584301 wd:Q488205 wd:Q1259917 wd:Q158852 wd:Q806349 wd:Q1415090 wd:Q12800682 } ?X wdt:P106 ?occ }`;
 const q = `SELECT DISTINCT ?s ?o ?url ?work ?workLabel ?retrieved ?quote ?sTitle ?oTitle ?sLabel ?oLabel ?sDesc ?oDesc WHERE {
