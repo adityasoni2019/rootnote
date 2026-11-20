@@ -108,6 +108,20 @@ if (cmd === "collect") {
     await processTodo(); // process each genre's albums as soon as they are collected
   }
   console.log("album titles:", all.size);
+} else if (cmd === "wd") {
+  // every album / studio album / EP with an English article, from Wikidata (no Wikipedia API cost), most-linked first
+  const UAq = "RootnoteResearch/0.2 (https://rootnote-music.netlify.app; https://github.com/adityasoni2019/rootnote) node-fetch";
+  const seen = new Set(st.titles), add = [];
+  for (const [cls, min, max] of [["Q208569", 12, 9999], ["Q208569", 6, 11], ["Q208569", 3, 5], ["Q208569", 1, 2], ["Q482994", 3, 9999], ["Q482994", 1, 2], ["Q169930", 1, 9999]]) {
+    const q = `SELECT ?article ?n WHERE { ?item wdt:P31 wd:${cls} ; wikibase:sitelinks ?n . FILTER(?n >= ${min} && ?n <= ${max}) ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }`;
+    let rows = [];
+    for (let i = 0; i < 3 && !rows.length; i++) { try { const r = await fetch("https://query.wikidata.org/sparql", { method: "POST", headers: { "User-Agent": UAq, Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent(q) }); if (r.ok) rows = (await r.json()).results.bindings; else { console.log("sparql", r.status); await sleep(20000); } } catch (e) { console.log("sparql", e.message); await sleep(20000); } }
+    const batch = rows.map(b => [decodeURIComponent(b.article.value.replace("https://en.wikipedia.org/wiki/", "")).replace(/_/g, " "), +b.n.value]).sort((a, b) => b[1] - a[1]);
+    let k = 0; for (const [t] of batch) if (!seen.has(t)) { seen.add(t); add.push(t); k++; }
+    console.log(cls, min + "-" + max, rows.length, "rows,", k, "new");
+  }
+  st.titles = st.titles.concat(add); save(); console.log("album titles:", st.titles.length, "(+" + add.length + ")");
+  await processTodo();
 } else if (cmd === "run") {
   await processTodo(+(arg || 1e9));
 } else if (cmd === "sample") {
