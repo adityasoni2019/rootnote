@@ -212,8 +212,14 @@ export function influenceCandidates(page, opts = {}) {
           // a new clause in which the subject acts ("…, Celentano started playing in a band with X") ends the trigger's reach
           if (new RegExp(",\\s+(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + subjShort.split(" ").pop().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|he|she|they|the band|the group)\\s+(?!(?:was|were|is|are|has|had|have|also|and)\\b)[a-z]+(?:ed|s)?\\b", "i").test(between)) continue;
           if (h.teach) {
-            if (/\(\s*(?:\w+\s+){0,2}$/.test(plain.slice(Math.max(0, h.at - 20), h.at))) continue; // "(a pupil of X)" describes someone else in the sentence
-            if (/\b(?:played|joined|performed|recorded|toured|worked|formed|founded|became|went on|moved|met|married|appeared)\b/i.test(between)) continue; // a later clause about something else
+            { const pre = plain.slice(0, h.at); if ((pre.match(/\(/g) || []).length > (pre.match(/\)/g) || []).length) continue; } // inside brackets: "(1905–1955, a pupil of X)" describes someone else
+            if (/\b(?:played|joined|performed|recorded|toured|worked|formed|founded|became|went on|moved|met|married|appeared|used)\b/i.test(between)) continue; // a later clause about something else
+            if (/\b(?:classmates?|fellow|alongside|together with|with whom|contemporaries|peers|musicians such as|students such as|such musicians as|songs by|music (?:of|by)|works (?:of|by)|pieces by|methods?|treatise|repertoire)\b/i.test(between)) continue; // classmates, repertoire or methods, not teachers
+            if (/^['’]s\b/.test(plain.slice(l.at + l.label.length))) continue; // "taught Cherubini's methods": a possessive is a thing, not a person taught
+            const sur = subjShort.split(" ").pop();
+            if (h.dir === "fwd" && new RegExp("\\b(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + sur.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b").test(between)) dir = "rev"; // "who studied with <Subject> were X": X is the student
+            const clause = plain.slice(Math.max(0, h.at - 120), h.at).split(/[.;]\s/).pop();
+            if (dir === "fwd" && /\b(?:grand(?:father|mother)|father|mother|brother|sister|uncle|aunt|wife|husband|son|daughter|cousin|parents?|who)\b/i.test(clause)) continue; // someone else (a relative, "who …") took the lessons
           }
           // "the biggest influence on him (as a bassist) is X": the object of "influence on" is the subject, so X influenced the subject
           if (h.dir === "rev" && /\binfluence\s+on\b/i.test(h.txt) && /^\s*(?:him|her|them|me|us|his|their)\b[^.]{0,60}?\b(?:is|was|were|are|has been|have been)\b/i.test(between)) dir = "fwd";
@@ -223,6 +229,7 @@ export function influenceCandidates(page, opts = {}) {
       } else {
         // link precedes every trigger: "X and Y were influenced by <subject>" / "X cited <subject> as an influence"
         const h = hits[0];
+        if (h.teach) continue; // teacher links only from links that follow the teaching phrase
         const tail = plain.slice(h.end);
         if ((h.passive || h.dir === "cite") && mentionsSubj(tail) && !links.some(o => o.at > h.end)) { dir = "rev"; why = "pre:" + h.txt; }
         else if (h.dir === "cite" && tailOK && mentionsSubj(tail)) { dir = "rev"; why = "pre:" + h.txt; }

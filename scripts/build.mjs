@@ -17,7 +17,9 @@ const display = t => t.replace(/\s*\((?:[^)]*\b(?:band|musician|singer|rapper|gr
 // ---- dedupe claims into edges, sentences into sources
 const srcKey = c => c.page + "§" + c.sentence;
 const sources = new Map(), edges = new Map();
+const TEACHERS = fs.existsSync(path.join(ROOT, "data/cache/teachers-ok")); // teacher links are published only once their extraction has passed an audit
 for (const c of st.claims) {
+  if (c.rel === "teacher" && !TEACHERS) continue;
   if (c.from === c.to || rejA.has(c.from) || rejA.has(c.to)) continue;
   if (!st.artists[c.from] || !st.artists[c.to]) continue;
   const k = srcKey(c);

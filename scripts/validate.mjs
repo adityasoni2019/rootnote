@@ -15,7 +15,7 @@ for (const e of E) {
   if (e.from === e.to) errs.push("self loop " + e.id);
   if (!e.sourceIds?.length) errs.push("edge without source " + e.id);
   for (const s of e.sourceIds || []) if (!sid.has(s)) errs.push("dangling source " + s + " in " + e.id);
-  const k = e.from + ">" + e.to; if (pairs.has(k)) errs.push("duplicate pair " + k); pairs.add(k);
+  const k = e.from + ">" + e.to + ">" + (e.rel || "influence"); if (e.rel && !["influence", "teacher"].includes(e.rel)) errs.push("bad rel " + e.rel + " " + e.id); if (pairs.has(k)) errs.push("duplicate pair " + k); pairs.add(k);
 }
 for (const s of S) {
   if (!s.url?.startsWith("https://")) errs.push("source url not https " + s.id);

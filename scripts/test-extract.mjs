@@ -38,6 +38,15 @@ const cases = [
   ["Ian Munro (pianist)", "His training was with Rodney Hurst and Roy Shepherd (a pupil of [[Alfred Cortot]])." + R, { "Alfred Cortot": null }],
   ["Cal Massey", "Massey studied trumpet under [[Freddie Webster]], and following this played in the big bands of [[Jay McShann]]." + R, { "Freddie Webster": "fwd", "Jay McShann": null }],
   ["Doja Cat", "She taught herself to sing using [[GarageBand]] and admired [[Nicki Minaj]]." + R, { "GarageBand": null }],
+  // teacher audit 2026-11-20
+  ["Eduard Steuermann", "Among the prominent performers who studied with Steuermann were [[Alfred Brendel]] and [[Jakob Gimpel]]." + R, { "Alfred Brendel": "rev", "Jakob Gimpel": "rev" }],
+  ["Kyoji Yamamoto", "Yamamoto received lessons from his classmate Shirō Sano, who taught him guitar chords and songs by [[Led Zeppelin]] and [[Cream (band)|Cream]]." + R, { "Led Zeppelin": null, "Cream (band)": null }],
+  ["Wilhelm Mayer (composer)", "He taught [[Luigi Cherubini]]'s methods for counterpoint, and used [[Hector Berlioz]]'s orchestral treatise." + R, { "Luigi Cherubini": null, "Hector Berlioz": null }],
+  ["Frederick Fennell", "Fennell also studied conducting with [[Serge Koussevitzky]] at Tanglewood in 1942 (with classmates [[Leonard Bernstein]] and [[Walter Hendl]])." + R, { "Serge Koussevitzky": "fwd", "Leonard Bernstein": null, "Walter Hendl": null }],
+  ["Sergei Rachmaninoff", "His paternal grandfather, Arkady, was a musician who had taken lessons from Irish composer [[John Field (composer)|John Field]]." + R, { "John Field (composer)": null }],
+  ["Wilhelm Kempff", "He studied piano with [[Karl Heinrich Barth]] (with whom [[Arthur Rubinstein]] also studied)." + R, { "Karl Heinrich Barth": "fwd", "Arthur Rubinstein": null }],
+  ["Olav Roots", "He studied composition under [[Heino Eller]] with musicians such as [[Eduard Tubin]] and [[Alfred Karindi]]." + R, { "Heino Eller": "fwd", "Eduard Tubin": null, "Alfred Karindi": null }],
+  ["Renna Kellaway", "She later studied with [[Franz Osborn]] (1905–1955, a student of [[Artur Schnabel]]) in London." + R, { "Franz Osborn": "fwd", "Artur Schnabel": null }],
   // audit 2026-11-20: bare "a fan of X" (no "was") is still X -> subject
   ["Banshee (musician)", "Initially a fan of emo artists like [[Chiodos]] and [[Alesana]], she was drawn to metal after seeing [[Lamb of God (band)|Lamb of God]]." + R, { "Chiodos": "fwd", "Alesana": "fwd" }],
   // audit 2026-11-20: a link in a later clause where the subject does something else is not an influence
