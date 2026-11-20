@@ -309,7 +309,8 @@
 
   // ---------- boot
   const nConf = E.filter(e => e.ver.length).length;
-  $("stats").textContent = `${fmt(A.length)} artists · ${fmt(E.length)} sourced links${nConf ? ` · ${fmt(nConf)} confirmed in original articles` : ""}`;
+  const nTeach = E.filter(e => e.teach).length;
+  $("stats").textContent = `${fmt(A.length)} artists · ${fmt(E.length - nTeach)} sourced influences${nTeach ? ` · ${fmt(nTeach)} teacher links` : ""}${nConf ? ` · ${fmt(nConf)} confirmed in original articles` : ""}`;
   seedLayout(); center(); render(0.6); sim.tick(160); tick(); setMode("by");
   const h = decodeURIComponent(location.hash.slice(1));
   if (h) { const i = A.findIndex(a => a.name === h); if (i >= 0) setTimeout(() => select(i), 300); }
