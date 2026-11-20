@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Embed</title><script src="kit.js"></script>
+<style>
+body{background:#E4E3DE}
+.site{position:absolute;left:40px;top:30px;width:860px;bottom:0;background:#FBFAF7;border-radius:12px 12px 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.3);padding:0 70px;overflow:hidden;font-family:Georgia,serif;color:#222}
+.site .nav{display:flex;justify-content:space-between;align-items:center;height:64px;border-bottom:1px solid #e3e1da;font:600 13px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#555}
+.site .nav b{font:italic 700 24px Georgia;text-transform:none;letter-spacing:-.01em;color:#111}
+.site h1{font:700 40px/1.1 Georgia;margin:34px 0 10px;letter-spacing:-.01em}
+.site .dek{font:italic 19px/1.4 Georgia;color:#555;margin-bottom:18px}
+.ln{height:11px;border-radius:6px;background:#E9E7E0;margin:12px 0}
+.wid{margin:26px 0;border:1px solid var(--rule);border-radius:14px;background:var(--panel);overflow:hidden;font-family:var(--t)}
+.wid .top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.wid .top b{font:400 16px var(--d)}.wid .top b i{color:var(--acc)}
+.wid .top span{font:11px var(--m);color:var(--mu)}
+.wid .top .x{position:static;margin-left:auto;width:auto;height:auto;font:500 12px var(--t);color:var(--acc)}
+.wid .g{position:relative;height:250px;background-image:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.3px);background-size:24px 24px}
+.wid .foot{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--rule);font:12px var(--t);color:var(--mu);align-items:center}
+.code{position:absolute;right:30px;top:30px;width:470px;padding:20px 22px}
+.code pre{margin:12px 0;padding:14px;border-radius:10px;background:var(--ink);color:#E7E8EB;font:12px/1.6 var(--m);white-space:pre-wrap}
+.code pre .k{color:#E8C47E}.code pre .s{color:#9FD39A}
+.opt{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted var(--rule);font:13px var(--t)}
+.opt em{font:11px var(--m);color:var(--mu);font-style:normal}
+.who{right:30px;bottom:30px;width:470px;padding:18px 22px;position:absolute}
+</style></head><body><script>
+const N=[{n:"Fred Again",x:400,y:130,r:14,c:"sel"},{n:"Brian Eno",x:200,y:60,r:11,c:"nb"},{n:"Four Tet",x:240,y:190,r:9,c:"nb",left:true},{n:"Burial",x:540,y:60,r:9,c:"nb"},{n:"Bon Iver",x:600,y:170,r:9,c:"nb"},{n:"Kanye West",x:380,y:225,r:11,c:"nb"},{n:"The Streets",x:130,y:130,r:8,c:"nb"},{n:"Ed Sheeran",x:660,y:100,r:10,c:"nb"},{n:"Underworld",x:560,y:230,r:8,c:"nb"}];
+const L=N.slice(1).map(n=>[n.n,"Fred Again","hi"]);
+document.body.innerHTML=`<div class="site"><div class="nav"><span>Features</span><b>The Midrange</b><span>Subscribe</span></div>
+<h1>Eleven records behind <i>Actual Life</i></h1><div class="dek">A listening guide, with the sources to back it up.</div>
+<div class="ln" style="width:96%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:60%"></div>
+<div class="wid"><div class="top"><b>Root<i>note</i></b><span>FRED AGAIN · INFLUENCED BY · 11 SOURCED</span><span class="x">Explore ↗</span></div>
+<div class="g">${K.graph(N,L,{w:740,h:250})}</div>
+<div class="foot"><b class="tb2 A">A</b> 8 in his own words · <b class="tb2">B</b> 3 from the press · tap any line for the quote</div></div>
+<div class="ln" style="width:94%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div></div>
+<div class="card code"><div class="ey"><span class="s">Embed</span> · for blogs, artist sites, newsletters</div><div class="h2" style="margin-top:6px">Drop a live family tree into any page</div>
+<pre>&lt;<span class="k">iframe</span> src=<span class="s">"https://rootnote.app/embed/fred-again?dir=by&amp;theme=auto"</span>
+  width=<span class="s">"100%"</span> height=<span class="s">"340"</span>&gt;&lt;/<span class="k">iframe</span>&gt;</pre>
+<div class="opt"><span>Direction</span><em>influenced by · influenced</em></div><div class="opt"><span>Theme</span><em>auto · light · dark</em></div><div class="opt"><span>Size</span><em>card · wide · full</em></div><div class="opt"><span>Also as</span><em>WordPress block · Notion · Substack link card</em></div>
+<div style="margin-top:14px;display:flex;gap:8px"><span class="pill2 pri">Copy code</span><span class="pill2">Preview</span></div></div>
+<div class="card who"><div class="ey">Why this grows the site</div><div style="font:italic 300 16px/1.45 var(--d);margin-top:8px">Every embed is a backlink and a live demo. One widget on a popular fan site puts the graph in front of readers who were already curious about where a sound came from.</div></div>`;
+</script></body></html>

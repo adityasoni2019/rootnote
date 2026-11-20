@@ -1,0 +1,38 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>Your Roots</title><script src="kit.js"></script>
+<style>
+.left4{position:absolute;left:40px;top:36px;width:360px;z-index:3}
+.left4 .big{font-size:58px;margin:10px 0}
+.left4 .big em{font-style:italic;color:var(--acc)}
+.src4{display:flex;gap:8px;margin:16px 0 22px}
+.fav{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dotted var(--rule);font:400 17px var(--d)}
+.fav i{width:9px;height:9px;border-radius:50%;background:var(--ink2)}
+.fav small{margin-left:auto;font:11px var(--m);color:var(--mu)}
+.rank{position:absolute;right:30px;bottom:30px;width:330px;padding:18px 20px;z-index:3}
+.rr{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:8px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+.rr span{font:500 11px var(--m);color:var(--acc)}
+.rr b{font:400 17px var(--d)}
+.rr em{font:11px var(--m);color:var(--mu);font-style:normal}
+.ring{fill:none;stroke:var(--rule);stroke-dasharray:2 5}
+.ringl{font:10px var(--m);fill:var(--mu);letter-spacing:.1em}
+</style></head><body><script>
+const cx=820,cy=450;const P=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+const fav=["Billie Eilish","Radiohead","Fred Again","Taylor Swift","Cigarettes After Sex"];
+const N=[{n:"You",x:cx,y:cy,r:16,c:"sel"}];const L=[];
+fav.forEach((f,i)=>{const [x,y]=P(100,i*72-90);N.push({n:f,x,y,r:9,c:"nb",left:x<cx});L.push([f,"You","hi"])});
+const roots=[["The Beatles",-78,15,["Billie Eilish","Radiohead","Taylor Swift"]],["Bob Dylan",-30,12,["Radiohead","Taylor Swift"]],["U2",10,9,["Radiohead","Taylor Swift"]],["Lana Del Rey",-150,10,["Billie Eilish","Taylor Swift"]],["Miles Davis",60,11,["Radiohead","Cigarettes After Sex"]],["Neil Young",95,10,["Radiohead","Cigarettes After Sex"]],["Joni Mitchell",-5,9,["Taylor Swift"]],["Brian Eno",170,10,["Fred Again"]],["Burial",200,8,["Fred Again"]],["Mazzy Star",130,8,["Cigarettes After Sex"]],["Kanye West",225,10,["Fred Again"]],["Joy Division",35,8,["Radiohead"]],["Linkin Park",-120,9,["Billie Eilish"]]];
+roots.forEach(([n,a,r,ks])=>{const [x,y]=P(215,a);N.push({n,x,y,r,left:x<cx});ks.forEach(k=>L.push([n,k]))});
+const deep=[["Johann Sebastian Bach",-60,11,"The Beatles"],["Elvis Presley",-100,10,"The Beatles"],["Woody Guthrie",-20,8,"Bob Dylan"],["Erik Satie",150,9,"Brian Eno"],["Little Richard",-130,8,"The Beatles"]];
+deep.forEach(([n,a,r,k])=>{const [x,y]=P(330,a);N.push({n,x,y,r,c:"seed",left:x<cx});L.push([n,k])});
+const under=[100,215,330].map((r,i)=>`<circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/><text class="ringl" x="${cx+6}" y="${cy-r-6}">${["YOUR TOP 5","PARENTS","GRANDPARENTS"][i]}</text>`).join("");
+document.body.innerHTML=`<div class="app">${K.bar({})}
+<div class="main"><div class="stage flat">${K.graph(N,L,{w:1440,h:847,under})}
+<div class="left4"><div class="ey"><span class="s">Your roots</span> · from your listening</div><div class="big">Your music goes back to <em>1644</em></div>
+<div style="font:italic 300 16px/1.4 var(--d);color:var(--ink2)">Your five most-played artists share one great-grandparent: the Beatles show up in three of your five family trees.</div>
+<div class="src4"><span class="pill2 acc">Connect Spotify</span><span class="pill2">Last.fm</span><span class="pill2">Type 5 artists</span></div>
+${fav.map((f,i)=>`<div class="fav"><i></i>${f}<small>#${i+1} this year</small></div>`).join("")}
+<div style="margin-top:18px;display:flex;gap:8px"><span class="pill2 pri">Make my poster</span><span class="pill2">Share link</span></div></div>
+<div class="card rank"><div class="ey">Most shared roots</div>
+${[["The Beatles","3 of 5"],["Bob Dylan","2 of 5"],["U2","2 of 5"],["Miles Davis","2 of 5"],["Lana Del Rey","2 of 5"],["Neil Young","2 of 5"]].map(([n,c],i)=>`<div class="rr"><span>${i+1}</span><b>${n}</b><em>${c}</em></div>`).join("")}
+<div class="src2" style="margin-top:12px">Oldest root: Christian Flor (1644) → J. S. Bach → U2 → Radiohead</div></div>
+</div></div></div>`;
+</script></body></html>

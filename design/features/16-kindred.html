@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kindred</title><script src="kit.js"></script>
+<style>
+.hd{position:absolute;left:44px;top:30px;z-index:3}
+.hd .big{font-size:52px;margin-top:8px}.hd .big em{font-style:italic;color:var(--acc)}
+.hd p{margin:8px 0 0;font:italic 300 16px var(--d);color:var(--ink2);max-width:520px}
+.col16{position:absolute;right:30px;top:30px;bottom:30px;width:400px;display:flex;flex-direction:column;gap:10px;z-index:3}
+.kc{padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.kc b{font:400 21px var(--d)}
+.kc .g{font:11px var(--m);color:var(--mu);align-self:center}
+.kc .sh{grid-column:1/3;font:12.5px var(--t);color:var(--ink2)}
+.kc .sh span{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;margin:2px 3px 0 0;font:11.5px var(--t)}
+.kc .sc{grid-column:1/3;display:flex;gap:4px;margin-top:4px}.kc .sc i{flex:1;height:3px;border-radius:2px;background:var(--panel2)}.kc .sc i.on{background:var(--acc)}
+.lane{font:500 10.5px var(--t);letter-spacing:.18em;text-transform:uppercase;fill:var(--mu)}
+</style></head><body><script>
+const N=[{n:"Cigarettes After Sex",x:150,y:470,r:14,c:"sel"},
+{n:"Cocteau Twins",x:430,y:300,r:9,c:"nb"},{n:"Red House Painters",x:430,y:390,r:7,c:"nb"},{n:"Radiohead",x:430,y:480,r:13,c:"nb"},{n:"Miles Davis",x:430,y:580,r:11,c:"nb"},{n:"Neil Young",x:430,y:670,r:10,c:"nb"},{n:"Françoise Hardy",x:430,y:760,r:9,c:"nb"},
+{n:"Trespassers William",x:760,y:330,r:8},{n:"Failure",x:760,y:450,r:8},{n:"Tuxedomoon",x:760,y:540,r:8},{n:"Wunderhorse",x:760,y:630,r:7},{n:"Clara Luciani",x:760,y:730,r:7}];
+const L=[["Cocteau Twins","Cigarettes After Sex","hi"],["Red House Painters","Cigarettes After Sex","hi"],["Radiohead","Cigarettes After Sex","hi"],["Miles Davis","Cigarettes After Sex","hi"],["Neil Young","Cigarettes After Sex","hi"],["Françoise Hardy","Cigarettes After Sex","hi"],
+["Cocteau Twins","Trespassers William"],["Red House Painters","Trespassers William"],["Radiohead","Trespassers William"],["Miles Davis","Failure"],["Radiohead","Failure"],["Miles Davis","Tuxedomoon"],["Radiohead","Tuxedomoon"],["Miles Davis","Wunderhorse"],["Neil Young","Wunderhorse"],["Françoise Hardy","Clara Luciani"],["Neil Young","Clara Luciani"]];
+const under=`<text class="lane" x="150" y="250" text-anchor="middle">You like</text><text class="lane" x="430" y="250" text-anchor="middle">Their roots</text><text class="lane" x="760" y="250" text-anchor="middle">Also grew from them</text>`;
+const K2=[["Trespassers William","indie rock · dream pop",["Cocteau Twins","Red House Painters","Radiohead"],3],["Failure","alternative rock",["Miles Davis","Radiohead"],2],["Tuxedomoon","experimental · post-punk",["Miles Davis","Radiohead"],2],["Wunderhorse","alternative rock",["Miles Davis","Neil Young"],2],["Clara Luciani","french pop",["Françoise Hardy","Neil Young"],2]];
+document.body.innerHTML=`<div class="app">${K.bar({q:"Cigarettes After Sex"})}
+<div class="main"><div class="stage flat">${K.graph(N,L,{w:1000,h:847,par:"xMinYMid meet",under})}
+<div class="hd"><div class="ey"><span class="s">Kindred</span> · recommendations you can check</div><div class="big">Same roots, <em>new ears</em></div><p>Not “people also listened”. These artists grew from the same sourced influences as Cigarettes After Sex.</p></div>
+<div class="col16">${K2.map(([n,g,s,k])=>`<div class="card kc"><b>${n}</b><span class="g">${g}</span><div class="sh">Shares ${k} of 10 roots: ${s.map(x=>`<span>${x}</span>`).join("")}</div><div class="sc">${Array.from({length:10},(_,i)=>`<i class="${i<k?"on":""}"></i>`).join("")}</div></div>`).join("")}
+<div style="display:flex;gap:8px;margin-top:auto"><span class="pill2 pri">▶ Play these five</span><span class="pill2">Why these?</span></div></div>
+</div></div></div>`;
+</script></body></html>

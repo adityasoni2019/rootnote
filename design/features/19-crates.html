@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Crates</title><script src="kit.js"></script>
+<style>
+.pg{position:absolute;inset:0;padding:28px 44px}
+.top{display:flex;align-items:flex-end;gap:20px;margin-bottom:20px}
+.top .big{font-size:52px;margin-top:8px}.top .big em{font-style:italic;color:var(--acc)}
+.top .r{margin-left:auto;display:flex;gap:8px}
+.grid19{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cr{overflow:hidden}
+.cr .g{position:relative;height:380px;border-bottom:1px solid var(--rule);background-image:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.3px);background-size:24px 24px}
+.cr .b{padding:14px 16px}
+.cr h3{margin:0;font:400 21px var(--d)}
+.cr .by{display:flex;align-items:center;gap:8px;margin-top:6px;font:12px var(--t);color:var(--mu)}
+.cr .by i{width:20px;height:20px;border-radius:50%;background:var(--panel2);border:1px solid var(--rule)}
+.cr .by em{margin-left:auto;font:11px var(--m);font-style:normal}
+.tagr{display:flex;gap:6px;margin-top:10px}.tagr span{font:11px var(--m);color:var(--mu);border:1px solid var(--rule);border-radius:999px;padding:1px 8px}
+</style></head><body><script>
+const g1=K.graph([{n:"Cigarettes After Sex",x:200,y:150,r:11,c:"sel"},{n:"Mazzy Star",x:70,y:60,r:8,c:"nb"},{n:"Cocteau Twins",x:330,y:55,r:8,c:"nb",left:true},{n:"Julee Cruise",x:60,y:180,r:6,c:"nb"},{n:"Red House Painters",x:350,y:180,r:6,c:"nb",left:true}],[["Mazzy Star","Cigarettes After Sex","hi"],["Cocteau Twins","Cigarettes After Sex","hi"],["Julee Cruise","Cigarettes After Sex","hi"],["Red House Painters","Cigarettes After Sex","hi"]],{w:420,h:300});
+const g2=K.graph([{n:"Johann Sebastian Bach",x:40,y:60,r:9,c:"seed"},{n:"The Beatles",x:170,y:120,r:11,c:"nb"},{n:"Romanthony",x:270,y:60,r:6,c:"nb"},{n:"Daft Punk",x:370,y:150,r:10,c:"sel",left:true}],[["Johann Sebastian Bach","The Beatles","hi"],["The Beatles","Romanthony","hi"],["Romanthony","Daft Punk","hi"]],{w:420,h:300});
+const g3=K.graph([{n:"Fred Again",x:210,y:115,r:12,c:"sel"},{n:"Brian Eno",x:70,y:50,r:9,c:"nb"},{n:"Burial",x:330,y:45,r:7,c:"nb",left:true},{n:"Four Tet",x:60,y:175,r:7,c:"nb"},{n:"Kanye West",x:340,y:180,r:9,c:"nb",left:true},{n:"The Streets",x:200,y:30,r:6,c:"nb"}],[["Brian Eno","Fred Again","hi"],["Burial","Fred Again","hi"],["Four Tet","Fred Again","hi"],["Kanye West","Fred Again","hi"],["The Streets","Fred Again","hi"]],{w:420,h:300});
+const C=[[g1,"Dream pop’s quiet ancestors","shoegazer88","1.2k saves",["dream pop","5 artists","4 links"]],[g2,"Bach to the dancefloor","mira.k","3.4k saves",["path","3 steps"]],[g3,"What Fred again.. listens to","delta_digger","860 saves",["electronic","6 artists","A-tier"]]];
+document.body.innerHTML=`<div class="app">${K.bar({})}
+<div class="main"><div class="stage flat" style="background-image:none"><div class="pg">
+<div class="top"><div><div class="ey"><span class="s">Crates</span> · maps people made and shared</div><div class="big">Save a corner of <em>the map</em></div></div><div class="r"><span class="pill2">Trending</span><span class="pill2">New</span><span class="pill2">Following</span><span class="pill2 pri">+ New crate from canvas</span></div></div>
+<div class="grid19">${C.map(([g,t,u,s,tags])=>`<div class="card cr"><div class="g">${g}</div><div class="b"><h3>${t}</h3><div class="by"><i></i>${u}<em>${s}</em></div><div class="tagr">${tags.map(x=>`<span>${x}</span>`).join("")}<span style="margin-left:auto;color:var(--acc);border-color:var(--acc)">Remix</span></div></div></div>`).join("")}</div>
+<div class="src2" style="margin-top:16px">Usernames and save counts are sample values. Every link inside a crate is a real sourced link.</div>
+</div></div></div></div>`;
+</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Guided Tours</title><script src="kit.js"></script>
+<style>
+.story8{position:absolute;left:0;top:0;bottom:0;width:520px;background:var(--panel);border-right:1px solid var(--rule);padding:34px 40px;overflow:hidden;z-index:3}
+.story8 .big{font-size:50px;margin:10px 0 8px}
+.story8 .big em{font-style:italic;color:var(--acc)}
+.by{font:12px var(--m);color:var(--mu);margin-bottom:26px}
+.ch{padding:16px 0 16px 18px;border-left:2px solid var(--rule);opacity:.45}
+.ch.on{opacity:1;border-color:var(--acc)}
+.ch .n{font:500 10.5px var(--m);color:var(--acc);letter-spacing:.1em}
+.ch h4{margin:4px 0 6px;font:400 22px var(--d)}
+.ch .q{font-size:15px}
+.prog{position:absolute;left:560px;bottom:22px;display:flex;gap:6px;align-items:center;z-index:3}
+.prog i{width:34px;height:3px;border-radius:2px;background:var(--rule)}.prog i.on{background:var(--acc)}
+.prog span{font:11px var(--m);color:var(--mu);margin-left:8px}
+.more8{position:absolute;right:20px;top:20px;width:290px;padding:16px 18px;z-index:3}
+.tour{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px dotted var(--rule)}
+.tour b{font:400 15.5px var(--d)}.tour em{font:11px var(--m);color:var(--mu);font-style:normal}
+</style></head><body><script>
+const N=[{n:"Robert Johnson",x:640,y:200,r:10,c:"nb",sub:"1929 · Mississippi"},{n:"Muddy Waters",x:820,y:120,r:9,c:"nb"},{n:"Led Zeppelin",x:760,y:380,r:13,c:"sel",sub:"1968 · London"},{n:"Black Sabbath",x:960,y:470,r:13,c:"nb"},{n:"Metallica",x:1180,y:420,r:11},{n:"Nirvana",x:1100,y:640,r:11},{n:"Deep Purple",x:640,y:560,r:8,c:"fade"},{n:"Queen",x:880,y:280,r:9,c:"fade"},{n:"Rush",x:600,y:470,r:7,c:"fade"},{n:"Megadeth",x:1250,y:560,r:8,c:"fade"},{n:"Soundgarden",x:930,y:690,r:8,c:"fade"},{n:"Dinosaur Jr.",x:1290,y:700,r:7,c:"fade"}];
+const L=[["Robert Johnson","Muddy Waters"],["Robert Johnson","Led Zeppelin","hi"],["Led Zeppelin","Black Sabbath","hi"],["Black Sabbath","Metallica"],["Black Sabbath","Nirvana"],["Led Zeppelin","Deep Purple","fade"],["Led Zeppelin","Queen","fade"],["Led Zeppelin","Rush","fade"],["Led Zeppelin","Metallica"],["Black Sabbath","Soundgarden","fade"],["Black Sabbath","Dinosaur Jr.","fade"],["Led Zeppelin","Megadeth","fade"]];
+document.body.innerHTML=`<div class="app">${K.bar({mode:"on"})}
+<div class="main"><div class="stage flat">${K.graph(N,L,{w:1440,h:847,par:"xMaxYMid meet"})}
+<div class="story8"><div class="ey"><span class="s">Tour</span> · 6 stops · 4 min</div><div class="big">How the blues became <em>metal</em></div><div class="by">Built from 6 sourced links · scroll to walk it</div>
+<div class="ch"><div class="n">01</div><h4>Robert Johnson → Muddy Waters</h4><div class="q">“Muddy Waters grew up on Stovall Plantation near Clarksdale, Mississippi, and… was playing the guitar and the harmonica, copying local blues artists Son House and Robert Johnson.”</div></div>
+<div class="ch on"><div class="n">02</div><h4>Robert Johnson → Led Zeppelin</h4><div class="q">“The lyrics were inspired by blues musician Robert Johnson’s 1936 song ‘Terraplane Blues’.”</div><div class="src2" style="margin-top:6px"><span class="tier">C</span><a>Wikipedia, Trampled Under Foot ↗</a></div></div>
+<div class="ch"><div class="n">03</div><h4>Led Zeppelin → Black Sabbath</h4><div class="q">“Led Zeppelin have influenced hard rock and heavy metal bands such as Deep Purple, Black Sabbath, Rush, Queen…”</div></div>
+<div class="ch"><div class="n">04</div><h4>Black Sabbath → Metallica, Nirvana</h4></div></div>
+<div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><span>2 / 6 · ↓ to continue</span></div>
+<div class="card more8"><div class="ey">More tours</div>
+${[["Bach to Daft Punk","3 stops"],["The women who made Taylor Swift","7 stops"],["Kraftwerk’s grandchildren","9 stops"],["Where shoegaze came from","8 stops"],["Fela, Afrobeat and everything after","6 stops"]].map(([t,s])=>`<div class="tour"><b>${t}</b><em>${s}</em></div>`).join("")}
+<div style="margin-top:12px"><span class="pill2">Write your own tour</span></div></div>
+</div></div></div>`;
+</script></body></html>

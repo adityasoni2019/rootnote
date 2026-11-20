@@ -1,0 +1,34 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>Time Machine</title><script src="kit.js"></script>
+<style>
+.yr{position:absolute;left:40px;top:28px;z-index:3}
+.yr .big{font-size:150px;line-height:.85;color:var(--acc);margin-top:14px}
+.yr p{margin:12px 0 0;font:12px var(--m);color:var(--mu);line-height:1.7}
+.yr p b{color:var(--ink);font-weight:500}
+.tl{position:absolute;left:24px;right:24px;bottom:20px;height:150px;padding:16px 22px 14px;z-index:4}
+.bars{display:flex;align-items:flex-end;gap:3px;height:76px;position:relative}
+.bars i{flex:1;background:var(--rule);border-radius:2px 2px 0 0}
+.bars i.on{background:color-mix(in srgb,var(--acc) 70%,transparent)}
+.axis{display:flex;justify-content:space-between;font:10.5px var(--m);color:var(--mu);margin-top:6px}
+.hand{position:absolute;top:-10px;bottom:-26px;width:2px;background:var(--acc)}
+.hand::after{content:"1969";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font:600 11px var(--m);color:var(--paper);background:var(--acc);border-radius:999px;padding:2px 8px}
+.ctl{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.ctl .ey{margin-right:auto}
+.ghost .c{stroke-dasharray:2 3;opacity:.5}.ghost .lab{opacity:.35!important}
+.link.gh{opacity:.12}
+</style></head><body><script>
+const lit=[["Robert Johnson",380,330,9,"1929"],["Muddy Waters",300,430,9,"1941"],["Woody Guthrie",560,220,8,"1930"],["Hank Williams",520,310,8,"1937"],["Little Richard",820,260,10,"1947"],["Chuck Berry",700,350,10,"1953"],["Elvis Presley",900,360,11,"1953"],["The Beach Boys",1050,250,11,"1961"],["The Beatles",870,470,15,"1960"],["Bob Dylan",620,450,13,"1957"],["David Bowie",1080,420,12,"1962"],["James Brown",980,170,10,"1953"],["John Coltrane",1220,300,9,"1945"],["Miles Davis",1230,400,11,"1944"],["Led Zeppelin",470,560,12,"1968"]];
+const ghost=[["Joy Division",1180,560,8],["Radiohead",1020,600,11],["Metallica",420,660,10],["Nirvana",600,640,11],["Taylor Swift",850,630,11],["Billie Eilish",760,690,9],["Kendrick Lamar",1300,520,8]];
+const N=[...lit.map(([n,x,y,r,s])=>({n,x,y,r,sub:s,c:n==="The Beatles"?"sel":""})),...ghost.map(([n,x,y,r])=>({n,x,y,r,c:"ghost"}))];
+const L=[["Robert Johnson","Muddy Waters"],["Robert Johnson","Led Zeppelin","hi"],["Little Richard","The Beatles","hi"],["Chuck Berry","The Beatles","hi"],["Elvis Presley","The Beatles","hi"],["The Beach Boys","The Beatles","hi"],["Chuck Berry","Bob Dylan"],["Hank Williams","Bob Dylan"],["Woody Guthrie","Bob Dylan"],["Little Richard","James Brown"],["John Coltrane","Miles Davis"],["The Beatles","David Bowie"],["Bob Dylan","David Bowie"],["The Beach Boys","David Bowie"],["Little Richard","David Bowie"],
+["David Bowie","Joy Division","gh"],["Joy Division","Radiohead","gh"],["The Beatles","Radiohead","gh"],["Miles Davis","Radiohead","gh"],["Led Zeppelin","Metallica","gh"],["Led Zeppelin","Nirvana","gh"],["The Beatles","Nirvana","gh"],["Radiohead","Taylor Swift","gh"],["The Beatles","Billie Eilish","gh"],["Taylor Swift","Billie Eilish","gh"],["Miles Davis","Kendrick Lamar","gh"]];
+const D={1640:6,1650:4,1660:6,1670:6,1680:8,1690:10,1700:11,1710:8,1720:9,1730:12,1740:9,1750:11,1760:15,1770:16,1780:17,1790:26,1800:17,1810:31,1820:30,1830:47,1840:55,1850:73,1860:73,1870:118,1880:171,1890:249,1900:333,1910:393,1920:567,1930:715,1940:1016,1950:1475,1960:2257,1970:2434,1980:3253,1990:3916,2000:4023,2010:3161,2020:480};
+const ks=Object.keys(D);const bars=ks.map(k=>`<i class="${+k<=1960?"on":""}" style="height:${Math.max(2,Math.sqrt(D[k]/4023)*100)}%"></i>`).join("");
+const pos=(ks.indexOf("1960")+1)/ks.length*100;
+document.body.innerHTML=`<div class="app">${K.bar({mode:"on"})}
+<div class="main"><div class="stage flat">${K.graph(N,L,{w:1440,h:847})}
+<div class="yr"><div class="ey"><span class="s">Time machine</span> · drag to travel</div><div class="big dser">1969</div>
+<p><b>7,798</b> artists started by now · <b>17,266</b> still to come<br>The Beatles have 95 sourced descendants who started after 2010</p></div>
+<div class="card tl"><div class="ctl"><span class="ey">Artists by the decade they started · 1640 → 2020</span><span class="pill2">◀ 1959</span><span class="pill2 acc">▶ Play history</span><span class="pill2">1979 ▶</span></div>
+<div class="bars">${bars}<span class="hand" style="left:${pos}%"></span></div><div class="axis"><span>1640</span><span>1700</span><span>1760</span><span>1820</span><span>1880</span><span>1940</span><span>2000</span><span>2020</span></div></div>
+</div></div></div>`;
+</script></body></html>

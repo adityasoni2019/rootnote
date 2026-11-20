@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Share Cards</title><script src="kit.js"></script>
+<style>
+.row5{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:44px;padding:20px 40px}
+.lbl{font:500 10.5px var(--t);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);text-align:center;margin-top:14px}
+.story{width:330px;height:586px;border-radius:22px;background:#141517;color:#ECECE6;padding:34px 28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.story .mk{font:400 18px var(--d)}.story .mk i{color:#E8C47E}
+.story h3{font:300 38px/1 var(--d);letter-spacing:-.03em;margin:26px 0 8px}
+.story h3 em{color:#E8C47E}
+.story .n{font:300 84px/1 var(--d);letter-spacing:-.04em;color:#E8C47E;margin-top:16px}
+.story small{font:11px var(--m);color:#8a8d93;letter-spacing:.04em}
+.story svg.kg{inset:auto;left:0;right:0;bottom:48px;height:220px;width:100%}
+.story .u{position:absolute;bottom:24px;left:28px;font:11px var(--m);color:#8a8d93}
+.sqc{width:420px;height:420px;border-radius:18px;background:var(--panel);border:1px solid var(--rule);padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.sqc .q{font:italic 300 23px/1.35 var(--d);margin:18px 0 auto}
+.sqc .who{display:flex;align-items:center;gap:10px;font:400 22px var(--d)}
+.sqc .who span{color:var(--acc)}
+.chat{width:400px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:300px;padding:10px 14px;border-radius:18px;font:14px/1.35 -apple-system,system-ui,sans-serif}
+.me{align-self:flex-end;background:#2F6DF6;color:#fff;border-bottom-right-radius:6px}
+.them{align-self:flex-start;background:var(--panel2);border-bottom-left-radius:6px}
+.og{align-self:flex-end;width:300px;border-radius:18px;overflow:hidden;background:var(--panel2);border:1px solid var(--rule)}
+.og .img{height:156px;background:var(--paper);position:relative;border-bottom:1px solid var(--rule)}
+.og .t{padding:10px 14px;font:600 13px -apple-system,system-ui,sans-serif}.og .t small{display:block;font-weight:400;color:var(--mu)}
+</style></head><body><script>
+const mini=K.graph([{n:"Mazzy Star",x:70,y:60,r:9,c:"nb"},{n:"Cocteau Twins",x:250,y:40,r:9,c:"nb",left:true},{n:"Neil Young",x:60,y:150,r:11,c:"nb"},{n:"Red House Painters",x:260,y:140,r:7,c:"nb",left:true},{n:"Cigarettes After Sex",x:165,y:210,r:12,c:"sel"}],[["Mazzy Star","Cigarettes After Sex","hi"],["Cocteau Twins","Cigarettes After Sex","hi"],["Neil Young","Cigarettes After Sex","hi"],["Red House Painters","Cigarettes After Sex","hi"]],{w:330,h:240});
+const og=K.graph([{n:"",lab:false,x:60,y:50,r:7},{n:"",lab:false,x:110,y:30,r:5},{n:"",lab:false,x:240,y:40,r:6},{n:"",lab:false,x:200,y:110,r:5},{n:"",lab:false,x:70,y:120,r:6},{n:"Radiohead",x:150,y:78,r:13,c:"sel"}],[["","Radiohead"]],{w:300,h:156});
+document.body.innerHTML=`<div class="app">${K.bar({})}
+<div class="main"><div class="stage flat"><div class="row5">
+<div><div class="story" style="--paper:#141517;--ink:#ECECE6;--node-fill:#141517;--node:#C9CDD3;--acc:#E8C47E;--edge-hi:#E8C47E;--edge:rgba(231,232,235,.16)"><div class="mk">Root<i>note</i></div>
+<h3>The sound of <em>Cigarettes After Sex</em> comes from…</h3><small>10 SOURCED INFLUENCES · 3 IN THEIR OWN WORDS</small>${mini}<div class="u">rootnote.app/cigarettes-after-sex</div></div><div class="lbl">Instagram story · 9:16</div></div>
+<div><div class="sqc"><div class="ey"><span class="s">In their own words</span> · Grammy.com</div><div class="q">“I had to think about what my favorite music was and what music affected me the deepest. And it was stuff like ‘Blue Light’ by Mazzy Star…”</div>
+<div class="who">Mazzy Star <span>→</span> Cigarettes After Sex</div><div class="src2" style="margin-top:8px">Greg Gonzalez · rootnote.app</div></div><div class="lbl">Quote card · 1:1</div></div>
+<div><div class="chat"><div class="bub them">wait who even influenced radiohead</div><div class="bub me">look at this lol</div>
+<div class="og"><div class="img">${og}</div><div class="t">Radiohead: 63 sourced influences, 210 descendants<small>rootnote.app · every link quoted and cited</small></div></div>
+<div class="bub them">ok miles davis?? going down this hole now</div></div><div class="lbl">Link preview · auto-generated per artist</div></div>
+</div></div></div></div>`;
+</script></body></html>

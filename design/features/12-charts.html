@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Influence Charts</title><script src="kit.js"></script>
+<style>
+.pg{position:absolute;inset:0;padding:30px 50px;overflow:hidden}
+.mast{display:flex;align-items:flex-end;gap:24px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.mast .big{font-size:76px;margin-top:10px}
+.mast .big em{font-style:italic;color:var(--acc)}
+.mast p{margin:0 0 10px auto;font:12px var(--m);color:var(--mu);text-align:right;line-height:1.7}
+.tabs12{display:flex;gap:8px;margin:16px 0 22px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:40px}
+.col h3{margin:0 0 4px;font:400 24px var(--d)}
+.col .sub{font:12px var(--t);color:var(--mu);margin-bottom:12px}
+.it{display:grid;grid-template-columns:36px 1fr auto;gap:2px 12px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--rule)}
+.it .n{font:300 24px/1 var(--d);color:var(--fa)}
+.it b{font:400 19px var(--d)}
+.it em{font:12px var(--m);color:var(--ink2);font-style:normal}
+.it .bb{grid-column:2/4;height:3px;background:var(--panel2);border-radius:2px}.it .bb i{display:block;height:100%;background:var(--ink);border-radius:2px}
+.it:first-of-type .n{color:var(--acc)}
+.it.big1 b{font-size:28px}.it.big1 .n{font-size:40px}
+.col.a .bb i{background:var(--acc)}
+.mv{font:600 10px var(--m);color:var(--acc);margin-left:6px}
+</style></head><body><script>
+const all=[["The Beatles",711],["Led Zeppelin",345],["Michael Jackson",316],["Jimi Hendrix",313],["Bob Dylan",303],["David Bowie",301],["Black Sabbath",271],["Metallica",265],["Nirvana",250],["Prince",249]];
+const now=[["Michael Jackson",98],["The Beatles",95],["Kanye West",88],["Beyoncé",78],["Nirvana",67],["Taylor Swift",67],["Lil Wayne",62],["Radiohead",62],["Whitney Houston",60]];
+const young=[["Taylor Swift",96],["Slipknot",91],["Lady Gaga",89],["Coldplay",88],["Linkin Park",86],["Rihanna",84],["Amy Winehouse",76],["Lana Del Rey",69],["Drake",68]];
+const col=(h,s,l,cls="")=>`<div class="col ${cls}"><h3>${h}</h3><div class="sub">${s}</div>${l.map(([n,v],i)=>`<div class="it ${i===0&&!cls?"big1":""}"><span class="n">${i+1}</span><b>${n}</b><em>${v}</em><div class="bb"><i style="width:${v/l[0][1]*100}%"></i></div></div>`).join("")}</div>`;
+document.body.innerHTML=`<div class="app">${K.bar({})}
+<div class="main"><div class="stage flat" style="background-image:none"><div class="pg">
+<div class="mast"><div><div class="ey"><span class="s">The Influence Charts</span> · November 2026 · updated weekly</div><div class="big">Who shaped <em>everyone</em></div></div><p>Ranked by how many artists cite them<br>Counts are sourced links in Rootnote</p></div>
+<div class="tabs12"><span class="pill2 pri">All genres</span><span class="pill2">Rock</span><span class="pill2">Hip hop</span><span class="pill2">Jazz</span><span class="pill2">Metal</span><span class="pill2">Electronic</span><span class="pill2">Pop</span><span class="pill2">Folk & country</span><span class="pill2" style="margin-left:auto">Share this chart ↗</span></div>
+<div class="cols">${col("All time","Artists who cite them, any era",all)}${col("The new generation","Cited by artists who started in 2010 or later",now,"a")}${col("Youngest giants","Most cited artists who started in 1995 or later",young,"a")}</div>
+</div></div></div></div>`;
+</script></body></html>

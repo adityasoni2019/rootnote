@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ask Rootnote</title><script src="kit.js"></script>
+<style>
+.dim{position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 60%,transparent);backdrop-filter:blur(3px);z-index:5}
+.pal{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:820px;z-index:6;overflow:hidden}
+.ask{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.ask .sp{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--acc),var(--acc-soft),var(--acc))}
+.ask b{font:400 22px var(--d)}
+.ask kbd{margin-left:auto;font:11px var(--m);color:var(--mu);border:1px solid var(--rule);border-radius:5px;padding:1px 6px}
+.ans{padding:18px 22px 8px}
+.ans p{margin:0 0 12px;font:300 18px/1.5 var(--d)}
+.ans sup{font:600 9.5px var(--t);color:var(--acc)}
+.hits{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 22px 16px}
+.hit{border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.hit b{font:400 18px var(--d)}.hit b sup{font:600 9.5px var(--t);color:var(--acc);margin-left:3px}
+.hit .q{font-size:13.5px;margin-top:4px}
+.hit .src2{margin-top:6px}
+.foot15{display:flex;gap:8px;align-items:center;padding:12px 22px;border-top:1px solid var(--rule);background:var(--panel2)}
+.foot15 span.m{font:11px var(--m);color:var(--mu);margin-right:auto}
+.sugg{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:8px;z-index:6}
+</style></head><body><script>
+const N=[{n:"Radiohead",x:720,y:420,r:14,c:"sel"},...["Slipknot","Cult of Luna","Serj Tankian","Pulled Apart by Horses","Impending Doom","Life of Agony"].map((n,i)=>({n,x:720+Math.cos(i)*260,y:420+Math.sin(i)*230,r:9,c:"nb"}))];
+const L=N.slice(1).map(n=>["Radiohead",n.n,"hi"]);
+const H=[["Slipknot",1,"In an opinion piece by Slipknot’s guitarist Jim Root, Root revealed that his performance in “Goodbye” was inspired by Radiohead guitarist Jonny Greenwood’s playing style.","C","Wikipedia, Goodbye (Slipknot song)"],
+["Pulled Apart by Horses",2,"…I’m like a massive fan of Radiohead and the Jesus Lizard and At the Drive-In…","A","AltCorner Music, interview at 2000 Trees 2015"],
+["Serj Tankian",3,"He also much admires the reinvention that the British band Radiohead went through in their 2000 record Kid A…","C","Wikipedia, Serj Tankian"],
+["Cult of Luna",4,"Former singer Klas Rydberg has named Radiohead as an influence.","C","Wikipedia, Cult of Luna"]];
+document.body.innerHTML=`<div class="app">${K.bar({mode:"on"})}
+<div class="main"><div class="stage flat">${K.graph(N,L,{w:1440,h:847})}<div class="dim"></div>
+<div class="card pal"><div class="ask"><span class="sp"></span><b>Which heavy bands say Radiohead shaped them?</b><kbd>esc</kbd></div>
+<div class="ans"><div class="ey" style="margin-bottom:8px"><span class="s">Answer</span> · built only from sourced links</div>
+<p>23 metal acts cite Radiohead, plus heavy rock bands outside the tag. The clearest cases: Slipknot’s Jim Root modelled a guitar part on Jonny Greenwood<sup>1</sup>, Pulled Apart by Horses call themselves massive fans<sup>2</sup>, and Serj Tankian holds up <i>Kid A</i> as the model for reinvention<sup>3</sup>. Cult of Luna’s former singer named them too<sup>4</sup>.</p></div>
+<div class="hits">${H.map(([n,k,q,t,s])=>`<div class="hit"><b>${n}<sup>${k}</sup></b><div class="q">“${q}”</div><div class="src2"><span class="tier ${t==="A"?"tA":""}">${t}</span><a>${s} ↗</a></div></div>`).join("")}</div>
+<div class="foot15"><span class="m">No quote, no claim. Every sentence above links to its source.</span><span class="pill2">Show all on canvas</span><span class="pill2 pri">Share answer</span></div></div>
+<div class="sugg"><span class="pill2">Who did Kraftwerk influence in hip hop?</span><span class="pill2">Which women shaped Taylor Swift?</span><span class="pill2">What connects Bach and Daft Punk?</span></div>
+</div></div></div>`;
+</script></body></html>

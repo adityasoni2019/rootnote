@@ -1,0 +1,32 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>Mutual Admiration</title><script src="kit.js"></script>
+<style>
+.pg{position:absolute;inset:0;padding:34px 50px}
+.hero{display:grid;grid-template-columns:1fr 600px 1fr;gap:24px;align-items:center;height:430px;margin-top:20px}
+.side{padding:20px 22px}
+.side .q{font-size:17px;margin:10px 0}
+.arcs{position:relative;height:330px}
+.arcs svg{width:100%;height:100%}
+.nm2{font:300 27px var(--d);fill:var(--ink)}
+.arcp{fill:none;stroke:var(--acc);stroke-width:1.6}
+.top13{text-align:center;margin-bottom:6px}
+.top13 .big{font-size:56px}.top13 .big em{color:var(--acc);font-style:italic}
+.grid13{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.pc{padding:14px 16px}
+.pc b{font:400 18px var(--d);display:block}
+.pc b span{color:var(--acc);padding:0 6px}
+.pc small{font:11px var(--m);color:var(--mu)}
+</style></head><body><script>
+const arcs=`<svg viewBox="-30 0 620 330"><defs><marker id="m" viewBox="0 -4 8 8" refX="4" refY="0" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,-3.2L7,0L0,3.2" fill="var(--acc)"/></marker></defs>
+<circle cx="90" cy="165" r="22" fill="var(--acc)"/><circle cx="470" cy="165" r="18" fill="var(--node-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+<path class="arcp" d="M115,150 Q280,30 445,150" marker-end="url(#m)"/><path class="arcp" d="M445,180 Q280,300 115,180" marker-end="url(#m)" stroke-dasharray="1 0"/>
+<text class="nm2" x="90" y="230" text-anchor="middle">David Bowie</text><text class="nm2" x="470" y="230" text-anchor="middle">Nine Inch Nails</text>
+<text x="280" y="70" text-anchor="middle" style="font:11px var(--m);fill:var(--mu)">1970s Bowie → The Downward Spiral</text><text x="280" y="275" text-anchor="middle" style="font:11px var(--m);fill:var(--mu)">NIN → Bowie’s “Hallo Spaceboy”</text></svg>`;
+document.body.innerHTML=`<div class="app">${K.bar({})}
+<div class="main"><div class="stage flat"><div class="pg">
+<div class="top13"><div class="ey"><span class="s">Mutual admiration</span> · 375 pairs who influenced each other</div><div class="big">It went <em>both ways</em></div></div>
+<div class="hero"><div class="card side"><div class="ey">Bowie → NIN</div><div class="q">“Influenced by Pink Floyd and by David Bowie’s music from the 1970s, The Downward Spiral’s diverse textures and moods depict a protagonist’s mental progress.”</div><div class="src2"><span class="tier">C</span><a>Wikipedia, The Downward Spiral ↗</a></div></div>
+<div class="arcs">${arcs}</div>
+<div class="card side"><div class="ey">NIN → Bowie</div><div class="q">“The song’s influences range from the Pixies and Pornography-era Cure to Nine Inch Nails and the Smashing Pumpkins; Bowie reportedly stated that he was aiming for a Nine Inch Nails-type sound.”</div><div class="src2"><span class="tier">C</span><a>Wikipedia, Hallo Spaceboy ↗</a></div></div></div>
+<div class="grid13">${[["Neil Young","Nirvana","sourced both ways · Wikipedia"],["The Beatles","The Byrds","sourced both ways · Wikipedia"],["David Bowie","The Cure","sourced both ways · Wikipedia"],["Michael Jackson","Janet Jackson","sourced both ways"]].map(([a,b,s])=>`<div class="card pc"><b>${a}<span>⇄</span>${b}</b><small>${s}</small></div>`).join("")}</div>
+</div></div></div></div>`;
+</script></body></html>

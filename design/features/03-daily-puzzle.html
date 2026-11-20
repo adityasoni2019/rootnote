@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Daily Root</title><script src="kit.js"></script>
+<style>
+.wrap3{position:absolute;inset:0;display:grid;grid-template-columns:1fr 380px;gap:40px;padding:36px 70px}
+.game{display:flex;flex-direction:column}
+.game .big{font-size:58px;margin:8px 0 6px}
+.game .big em{font-style:italic;color:var(--acc)}
+.rules{font:13px var(--t);color:var(--ink2);margin-bottom:22px}
+.steps{display:grid;gap:10px;max-width:640px}
+.st{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;border:1px solid var(--rule);background:var(--panel)}
+.st .no{font:500 11px var(--m);color:var(--mu)}
+.st b{font:400 22px var(--d)}
+.st small{display:block;font:italic 300 13.5px/1.35 var(--d);color:var(--ink2);margin-top:2px}
+.st.ok{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.st.bad{opacity:.55}.st.bad b{text-decoration:line-through;text-decoration-thickness:1px}
+.st.end{background:var(--ink);color:var(--panel);border-color:var(--ink)}.st.end .no{color:var(--fa)}
+.st.in{border-style:dashed}
+.st.in input{all:unset;font:300 22px var(--d);color:var(--mu);width:100%}
+.ok-ic{font:600 10.5px var(--m);color:var(--acc)}
+.side{display:flex;flex-direction:column;gap:16px}
+.share{padding:22px;text-align:left}
+.share .mono{font-size:13px;line-height:1.75;white-space:pre;margin:12px 0;color:var(--ink)}
+.sq{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:4px;vertical-align:-3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 22px}
+.stats div{font:300 34px/1 var(--d)}.stats small{display:block;font:10.5px var(--m);color:var(--mu);margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+</style></head><body><script>
+document.body.innerHTML=`<div class="app">${K.bar({ph:"Type an artist to add a step…"})}
+<div class="main"><div class="stage flat"><div class="wrap3"><div class="game">
+<div class="ey"><span class="s">Daily Root #142</span> · Friday 21 November</div>
+<div class="big">Robert Johnson → <em>Billie Eilish</em></div>
+<div class="rules">Walk forward through artists each one influenced. Every step must be a sourced link. Par is 3.</div>
+<div class="steps">
+<div class="st"><span class="no">START</span><div><b>Robert Johnson</b><small>Delta blues · 1929</small></div><span class="mono" style="font-size:11px;color:var(--mu)">30 descendants</span></div>
+<div class="st bad"><span class="no">01</span><div><b>Elvis Presley</b><small>No sourced link from Robert Johnson yet. Try again.</small></div><span class="mono" style="font-size:11px;color:var(--mu)">undo</span></div>
+<div class="st ok"><span class="no">01</span><div><b>Led Zeppelin</b><small>“The lyrics were inspired by blues musician Robert Johnson’s 1936 song ‘Terraplane Blues’.”</small></div><span class="ok-ic">SOURCED ✓</span></div>
+<div class="st ok"><span class="no">02</span><div><b>Linkin Park</b><small>“Linkin Park’s influences include Soundgarden, Alice in Chains, … Led Zeppelin …”</small></div><span class="ok-ic">SOURCED ✓</span></div>
+<div class="st end"><span class="no">03</span><div><b>Billie Eilish</b><small style="color:var(--fa)">“Eilish grew up listening to the Beatles, … Linkin Park, and Lana Del Rey.”</small></div><span class="ok-ic" style="color:var(--acc)">SOLVED</span></div>
+</div></div>
+<div class="side"><div class="card share"><div class="ey">Your result</div><div class="h2" style="margin-top:6px">Solved in 3, on par</div>
+<div class="mono">Daily Root #142
+<span class="sq" style="background:var(--rule)"></span><span class="sq" style="background:var(--acc)"></span><span class="sq" style="background:var(--acc)"></span><span class="sq" style="background:var(--ink)"></span>  3/3 · 1 detour
+Robert Johnson → ··· → Billie Eilish</div>
+<span class="pill2 acc">Share result</span> <span class="pill2">See all 8 routes</span></div>
+<div class="card stats"><div>17<small>Streak</small></div><div>41<small>Played</small></div><div>2.9<small>Avg steps</small></div></div>
+<div class="card" style="padding:18px 22px"><div class="ey">Tomorrow</div><div style="font:400 19px var(--d);margin-top:6px">Johann Sebastian Bach → ?</div><div class="src2" style="margin-top:4px">New puzzle at midnight, your local time</div></div>
+</div></div></div></div></div>`;
+</script></body></html>

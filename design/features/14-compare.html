@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Compare</title><script src="kit.js"></script>
+<style>
+.pg{position:absolute;inset:0;padding:30px 50px}
+.vs{display:flex;align-items:baseline;justify-content:center;gap:22px}
+.vs .big{font-size:64px}.vs i{font:italic 300 30px var(--d);color:var(--acc)}
+.sub14{text-align:center;font:12px var(--m);color:var(--mu);margin-top:8px}
+.venn{position:relative;height:470px;margin-top:20px}
+.venn svg{position:absolute;inset:0;width:100%;height:100%}
+.cl{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
+.cr{fill:color-mix(in srgb,var(--ink) 5%,transparent);stroke:var(--ink2);stroke-width:1.2}
+.vt{font:400 15px var(--d);fill:var(--ink)}
+.vt.s{font:400 22px var(--d)}
+.vh{font:500 10.5px var(--t);letter-spacing:.18em;fill:var(--mu);text-transform:uppercase}
+.vn{font:300 44px var(--d);fill:var(--ink)}
+.bridge{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:620px;padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.bridge .ey{white-space:nowrap}
+</style></head><body><script>
+const L=["Queen","Joy Division","Miles Davis","Sonic Youth","The Smiths","Pixies","Neil Young","Björk","Elvis Costello"],R=["Joni Mitchell","Lana Del Rey","Shania Twain","Patsy Cline","Kate Bush","Phoebe Bridgers","Peter Gabriel","Madonna","Tom Petty"];
+const ly=i=>130+i*34;
+let v=`<svg viewBox="0 0 1340 470"><circle class="cl" cx="520" cy="250" r="215"/><circle class="cr" cx="820" cy="250" r="215"/>
+<text class="vh" x="440" y="70" text-anchor="middle">Only Radiohead · 60</text><text class="vh" x="900" y="70" text-anchor="middle">Only Taylor Swift · 41</text><text class="vh" x="670" y="150" text-anchor="middle">Shared · 3</text>`;
+L.forEach((n,i)=>v+=`<text class="vt" x="430" y="${ly(i)}" text-anchor="middle">${n}</text>`);R.forEach((n,i)=>v+=`<text class="vt" x="910" y="${ly(i)}" text-anchor="middle">${n}</text>`);
+["The Beatles","Bob Dylan","U2"].forEach((n,i)=>v+=`<text class="vt s" x="670" y="${215+i*44}" text-anchor="middle">${n}</text>`);
+v+=`</svg>`;
+document.body.innerHTML=`<div class="app">${K.bar({mid:`<div class="dir"><button aria-pressed="true">Compare roots</button><button aria-pressed="false">Compare descendants</button></div>`})}
+<div class="main"><div class="stage flat"><div class="pg">
+<div class="vs"><span class="big dser">Radiohead</span><i>vs</i><span class="big dser">Taylor Swift</span></div>
+<div class="sub14">Direct influences · 3 shared, 104 in all · two steps back, they share 265 ancestors</div>
+<div class="venn">${v}</div>
+<div class="card bridge"><div class="ey"><span class="s">And a direct line</span></div><div><div class="q" style="font-size:14.5px">“…the first of which has an array of electric guitars inspired by Radiohead’s 2007 surprise album In Rainbows.”</div><div class="src2" style="margin-top:4px">Radiohead → Taylor Swift · <a>Wikipedia, Folklore ↗</a></div></div></div>
+</div></div></div></div>`;
+</script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Atlas</title><script src="kit.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<style>
+#map{position:absolute;inset:0}
+.land{fill:var(--paper2);stroke:var(--rule);stroke-width:.6}
+.grat{fill:none;stroke:var(--dot);stroke-width:.6}
+.arc{fill:none;stroke:var(--acc);stroke-width:1.3;opacity:.55}
+.arc.hi{opacity:1;stroke-width:2}
+.city{fill:var(--node-fill);stroke:var(--ink);stroke-width:1.3}
+.city.hi{fill:var(--acc);stroke:var(--acc)}
+.cl{font:400 12px var(--t);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.cs{font:10px var(--m);fill:var(--mu);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.rp{right:20px;top:20px;width:330px;padding:18px 20px}
+.fl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+.fl b{font:400 16px var(--d)}.fl em{font:11px var(--m);color:var(--mu);font-style:normal}
+.fl .bb{grid-column:1/3;height:3px;background:var(--panel2);border-radius:2px}.fl .bb i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.cap{left:20px;bottom:20px;padding:14px 18px;max-width:440px}
+</style></head><body><script>
+const flows=[["United Kingdom → United States",4894],["United States → United Kingdom",4708],["United States → Canada",1102],["United States → Australia",744],["Canada → United States",737],["United Kingdom → Canada",491],["United States → Sweden",381],["United States → Japan",349]];
+document.body.innerHTML=`<div class="app">${K.bar({mode:"on",mid:`<div class="dir"><button aria-pressed="false">Graph</button><button aria-pressed="true">Atlas</button></div>`})}
+<div class="main"><div class="stage flat"><svg id="map"></svg>
+<div class="pane rp"><div class="ey"><span class="s">Atlas</span> · influence across borders</div><div class="h2" style="margin:6px 0 10px">Busiest routes</div>
+${flows.map(([k,v])=>`<div class="fl"><b>${k}</b><em>${v.toLocaleString()}</em><div class="bb"><i style="width:${v/4894*100}%"></i></div></div>`).join("")}
+<div class="src2" style="margin-top:10px">Sourced links whose two artists come from different countries.</div></div>
+<div class="pane cap"><div class="ey">Selected</div><div style="font:400 20px var(--d);margin:4px 0">Hazlehurst, Mississippi → London</div><div class="q" style="font-size:14px">“The lyrics were inspired by blues musician Robert Johnson’s 1936 song ‘Terraplane Blues’.”</div><div class="src2" style="margin-top:6px">Robert Johnson → Led Zeppelin · <a>Wikipedia, Trampled Under Foot ↗</a></div></div>
+</div></div></div>`;
+const C={"Hazlehurst":[-90.4,31.9],"London":[-0.13,51.5],"Liverpool":[-2.98,53.4],"Los Angeles":[-118.2,34.05],"Abingdon":[-1.28,51.67],"Düsseldorf":[6.77,51.23],"Salford":[-2.29,53.48],"New York":[-74,40.7],"Paris":[2.35,48.86],"Alton, IL":[-90.18,38.9],"Birmingham":[-1.9,52.48],"Aberdeen, WA":[-123.8,46.98],"Macon, GA":[-83.6,32.84],"St. Louis":[-90.2,38.63],"Hawthorne, CA":[-118.35,33.92],"El Paso":[-106.5,31.76],"Seattle":[-122.3,47.6],"Reykjavík":[-21.9,64.1],"Duluth":[-92.1,46.8]};
+const A=[["Hazlehurst","London","Robert Johnson → Led Zeppelin",1],["Liverpool","Los Angeles","The Beatles → Billie Eilish"],["Liverpool","Abingdon","The Beatles → Radiohead"],["Düsseldorf","Salford","Kraftwerk → Joy Division"],["New York","Paris","The Velvet Underground → Daft Punk"],["Alton, IL","Abingdon","Miles Davis → Radiohead"],["Birmingham","Aberdeen, WA","Black Sabbath → Nirvana"],["Birmingham","Los Angeles","Black Sabbath → Metallica"],["Macon, GA","Liverpool","Little Richard → The Beatles"],["St. Louis","Liverpool","Chuck Berry → The Beatles"],["Hawthorne, CA","Liverpool","The Beach Boys → The Beatles"],["Duluth","Abingdon","Bob Dylan → Radiohead"],["Reykjavík","Abingdon","Björk → Radiohead"]];
+const svg=d3.select("#map"),w=1440,h=847;svg.attr("viewBox",`0 0 ${w} ${h}`);
+const pr=d3.geoNaturalEarth1().rotate([45,0]).scale(390).translate([w*0.43,h*0.80]);const path=d3.geoPath(pr);
+svg.append("path").attr("class","grat").attr("d",path(d3.geoGraticule10()));
+fetch("land-110m.json").then(r=>r.json()).then(t=>{
+ svg.insert("path",".grat + *").attr("class","land").attr("d",path(topojson.feature(t,t.objects.land)));
+ for(const [a,b,lab,hi] of A){const ln={type:"LineString",coordinates:[C[a],C[b]]};svg.append("path").attr("class","arc"+(hi?" hi":"")).attr("d",path(ln))}
+ const used=new Set(A.flatMap(x=>[x[0],x[1]]));
+ for(const c of used){const [x,y]=pr(C[c]);const hi=c==="Hazlehurst"||c==="London";svg.append("circle").attr("class","city"+(hi?" hi":"")).attr("cx",x).attr("cy",y).attr("r",hi?6:4);
+  if(["Hazlehurst","London","Los Angeles","Liverpool","Paris","New York","Düsseldorf","Aberdeen, WA","Reykjavík","Abingdon","Macon, GA"].includes(c)){const left=["London","Abingdon","Liverpool"].includes(c);svg.append("text").attr("class","cl").attr("x",x+(left?-9:9)).attr("y",y+(c==="Abingdon"?12:c==="Liverpool"?-6:4)).attr("text-anchor",left?"end":"start").text(c)}}
+});
+</script></body></html>

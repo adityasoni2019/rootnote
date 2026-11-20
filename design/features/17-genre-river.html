@@ -1,0 +1,35 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>Genre River</title><script src="kit.js"></script>
+<style>
+.pg{position:absolute;inset:0;padding:28px 50px}
+.top{display:flex;align-items:flex-end;gap:20px}
+.top .big{font-size:54px;margin-top:8px}.top .big em{font-style:italic;color:var(--acc)}
+.top .r{margin-left:auto;display:flex;gap:8px}
+#sk{position:absolute;left:50px;right:380px;top:150px;bottom:30px}
+.nl{font:400 17px var(--d);fill:var(--ink)}.nc{font:10.5px var(--m);fill:var(--mu)}
+.hd2{font:500 10.5px var(--t);letter-spacing:.18em;fill:var(--mu)}
+.note17{position:absolute;right:30px;top:150px;width:330px;padding:18px 20px}
+.fx{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px dotted var(--rule)}
+.fx b{font:400 16px var(--d)}.fx em{font:11px var(--m);color:var(--mu);font-style:normal}
+</style></head><body><script>
+const F=[["Rock","Metal",3077],["Metal","Rock",1613],["Rock","Pop",1540],["Rock","Electronic",1267],["Jazz","Rock",1174],["Pop","Rock",1110],["Electronic","Rock",861],["Soul","Rock",614],["Rock","Folk",525],["Folk","Rock",495],["Rock","Hip hop",470],["Pop","Hip hop",392],["Jazz","Pop",374],["Pop","Electronic",363],["Rock","Jazz",353],["Hip hop","Rock",342],["Rock","Soul",338],["Electronic","Pop",333],["Hip hop","Pop",323],["Pop","Soul",311],["Soul","Pop",307],["Jazz","Soul",219],["Soul","Hip hop",203],["Jazz","Electronic",189],["Electronic","Hip hop",166],["Metal","Hip hop",158],["Blues","Rock",153]];
+const col={Rock:"--g-rock",Metal:"--g-metal",Pop:"--g-pop",Jazz:"--g-jazz",Electronic:"--g-elec",Soul:"--g-soul","Hip hop":"--g-hip",Folk:"--g-folk",Blues:"--g-blues"};
+const order=["Rock","Jazz","Pop","Soul","Electronic","Metal","Folk","Hip hop","Blues"];
+const W=1010,H=690,sc=H*0.78/F.reduce((a,f)=>a+f[2],0),gap=12;
+function stack(side){const tot={};F.forEach(f=>{const k=f[side];tot[k]=(tot[k]||0)+f[2]});let y=24;const pos={};order.forEach(k=>{if(!tot[k])return;pos[k]={y,h:tot[k]*sc,t:tot[k],o:0};y+=tot[k]*sc+gap});return pos}
+const Lp=stack(0),Rp=stack(1),x0=150,x1=W-150;
+let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%"><text class="hd2" x="${x0}" y="12" text-anchor="end">INFLUENCER’S GENRE</text><text class="hd2" x="${x1+80}" y="12" text-anchor="end">INFLUENCED GENRE</text>`;
+[...F].sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0])||order.indexOf(a[1])-order.indexOf(b[1])).forEach(([a,b,v])=>{const h=v*sc,ya=Lp[a].y+Lp[a].o+h/2,yb=Rp[b].y+Rp[b].o+h/2;Lp[a].o+=h;Rp[b].o+=h;const hi=a==="Jazz"&&b==="Rock";
+ s+=`<path d="M${x0+6},${ya}C${(x0+x1)/2},${ya} ${(x0+x1)/2},${yb} ${x1-6},${yb}" fill="none" stroke="var(${col[a]})" stroke-width="${Math.max(1,h)}" opacity="${hi?.75:.28}"/>`});
+for(const [k,p] of Object.entries(Lp))s+=`<rect x="${x0}" y="${p.y}" width="6" height="${p.h}" fill="var(${col[k]})" rx="2"/><text class="nl" x="${x0-12}" y="${p.y+p.h/2+5}" text-anchor="end">${k}</text><text class="nc" x="${x0-12}" y="${p.y+p.h/2+19}" text-anchor="end">${p.t.toLocaleString()}</text>`;
+for(const [k,p] of Object.entries(Rp))s+=`<rect x="${x1-6}" y="${p.y}" width="6" height="${p.h}" fill="var(${col[k]})" rx="2"/><text class="nl" x="${x1+12}" y="${p.y+p.h/2+5}">${k}</text><text class="nc" x="${x1+12}" y="${p.y+p.h/2+19}">${p.t.toLocaleString()}</text>`;
+s+=`</svg>`;
+document.body.innerHTML=`<div class="app">${K.bar({})}
+<div class="main"><div class="stage flat"><div class="pg">
+<div class="top"><div><div class="ey"><span class="s">Genre river</span> · how sounds cross over</div><div class="big">Where genres <em>borrow</em> from</div></div><div class="r"><span class="pill2">Within genres</span><span class="pill2 pri">Across genres</span><span class="pill2">By decade ▾</span></div></div>
+<div id="sk">${s}</div>
+<div class="card note17"><div class="ey">Highlighted</div><div style="font:400 22px var(--d);margin:6px 0 2px">Jazz → Rock</div><div class="src2" style="margin-bottom:12px">1,174 sourced links. Click a ribbon to list every one.</div>
+<div class="ey" style="margin-top:6px">Biggest crossings</div>
+${F.slice(0,7).map(([a,b,v])=>`<div class="fx"><b>${a} → ${b}</b><em>${v.toLocaleString()}</em></div>`).join("")}
+<div class="src2" style="margin-top:10px">Genre families grouped from Wikipedia genre tags. Showing the 27 biggest crossings. 12,580 artists aren’t tagged yet and are left out.</div></div>
+</div></div></div></div>`;
+</script></body></html>

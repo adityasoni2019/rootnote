@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Listen Along</title><script src="kit.js"></script>
+<style>
+.main{grid-template-columns:minmax(0,1fr) 440px}
+.insp{margin:0!important}
+.pl{all:unset;width:28px;height:28px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:10px;color:var(--ink2);margin-right:10px}
+.row{grid-template-columns:auto 1fr auto!important}
+.row .pl{grid-row:1/3;grid-column:1}.row .nm{grid-column:2}.row em{grid-column:3!important}
+.row small{grid-column:2!important}
+.row.playing .pl{background:var(--acc);border-color:var(--acc);color:var(--panel)}
+.row.playing .nm{color:var(--acc)}
+.trk{font:italic 300 13px var(--d);color:var(--ink2)}
+.player{position:absolute;left:16px;right:456px;bottom:16px;height:74px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:0 22px;z-index:6}.player .why{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px}
+.pbtn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--panel);display:grid;place-items:center;font-size:14px}
+.now{white-space:nowrap}.now b{font:400 18px var(--d)}.now small{display:block;font:11px var(--m);color:var(--mu)}
+.wave{display:flex;align-items:center;gap:2px;height:30px;margin-top:4px}
+.wave i{width:3px;border-radius:2px;background:var(--rule)}.wave i.p{background:var(--acc)}
+.why{font:italic 300 13px var(--d);color:var(--ink2)}
+</style></head><body><script>
+const N=[{n:"Radiohead",x:620,y:390,r:14,c:"sel"},{n:"The Beatles",x:430,y:220,r:15,c:"nb more"},{n:"Bob Dylan",x:330,y:390,r:13,c:"nb"},{n:"David Bowie",x:480,y:560,r:12,c:"nb"},{n:"Miles Davis",x:760,y:180,r:11,c:"nb"},{n:"Joy Division",x:860,y:300,r:10,c:"nb"},{n:"Sonic Youth",x:880,y:470,r:10,c:"nb"},{n:"Björk",x:760,y:600,r:10,c:"nb"},{n:"Neil Young",x:310,y:250,r:10,c:"nb",left:true},{n:"Ennio Morricone",x:600,y:150,r:8,c:"nb"},{n:"Alice Coltrane",x:880,y:380,r:8,c:"nb"}];
+const L=N.slice(1).map(n=>[n.n,"Radiohead","hi"]);
+let wv="";for(let i=0;i<120;i++)wv+=`<i class="${i<46?"p":""}" style="height:${6+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*24}px"></i>`;
+const rows=[["The Beatles","Liverpool, England · 1960","A Day in the Life","C",1],["Bob Dylan","Duluth, Minnesota · 1957","Like a Rolling Stone","C"],["Miles Davis","Alton, Illinois · 1944","So What","B"],["David Bowie","London, England · 1962","Heroes","C"],["Joy Division","Salford, England · 1976","Atmosphere","C"],["Ennio Morricone","Rome, Italy · 1946","The Ecstasy of Gold","C"],["Alice Coltrane","Detroit, Michigan · 1960","Journey in Satchidananda","A"],["Sonic Youth","New York City · 1981","Teen Age Riot","C"]];
+document.body.innerHTML=`<div class="app">${K.bar({mode:"by"})}
+<div class="main"><div class="stage flat">${K.graph(N,L,{w:1000,h:780})}</div>
+<aside class="insp"><div class="ih"><div class="eyebrow"><span>Band / group</span><span>Abingdon, Oxfordshire, England</span><span>Since 1985</span></div><h1>Radiohead</h1><div class="desc">English rock band</div>
+<div class="acts"><span class="btn pri">▶ Play the roots · 63 tracks</span><span class="btn">Save as playlist</span></div></div>
+<div class="tabs"><button aria-selected="true">Influenced by<span>63</span></button><button>Influenced<span>210</span></button></div>
+<div class="ib">${rows.map(([n,s,t,tier,p])=>`<div class="row ${p?"playing":""}"><span class="pl">${p?"❚❚":"▶"}</span><span class="nm">${n}</span><small>${s} · <span class="trk">“${t}”</span></small><em>${tier!=="C"?`<b class="tb t${tier}">${tier}</b> `:""}</em></div>`).join("")}</div></aside>
+<div class="card player"><div style="display:flex;gap:14px;align-items:center"><span class="pbtn">❚❚</span><div class="now"><b>A Day in the Life</b><small>THE BEATLES · ROOT 1 OF 63 FOR RADIOHEAD</small></div></div>
+<div><div class="why">Why it’s here: “Other influences include … 1960s rock groups such as the Beatles and the Beach Boys…”</div><div class="wave">${wv}</div></div>
+<div style="display:flex;gap:8px"><span class="pill2">Open in ▾</span></div></div>
+</div></div>`;
+</script></body></html>

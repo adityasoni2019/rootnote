@@ -1,0 +1,36 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>Genre Galaxy</title><script src="kit.js"></script>
+<style>
+.glab{font:italic 300 30px var(--d);letter-spacing:-.01em}
+.gcnt{font:500 11px var(--m);fill:var(--mu)}
+.rib{fill:none;stroke-linecap:round;opacity:.22}
+.ribl{font:500 10.5px var(--m);fill:var(--ink2);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.gp{left:16px;top:16px;width:288px;padding:16px 16px 12px}
+.gp h3{margin:0 0 2px;font:400 21px var(--d)}
+.gr{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dotted var(--rule);font:500 12.5px var(--t)}
+.gr .bar2{grid-column:2/4;height:3px;border-radius:2px;background:var(--panel2);margin-top:-2px}
+.gr .bar2 i{display:block;height:100%;border-radius:2px}
+.gr em{font:11px var(--m);color:var(--mu);font-style:normal}
+.gr.off{opacity:.38}
+.lens{left:50%;bottom:16px;transform:translateX(-50%);padding:6px;display:flex;gap:4px;align-items:center;border-radius:999px}
+.lens span{font:500 12px var(--t);padding:6px 12px;border-radius:999px;color:var(--mu)}
+.lens span.on{background:var(--ink);color:var(--panel)}
+.lens b{font:500 10.5px var(--t);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);padding:0 8px 0 10px}
+</style></head><body><script>
+const G={Rock:["--g-rock",640,430,250,165,170,"9,377"],Metal:["--g-metal",1010,250,150,105,70,"1,594"],Pop:["--g-pop",430,690,160,90,60,"1,730"],"Hip hop":["--g-hip",380,300,120,90,50,"1,300"],Electronic:["--g-elec",960,640,150,95,55,"1,282"],Jazz:["--g-jazz",1190,470,120,110,60,"2,030"],"Soul & funk":["--g-soul",640,150,130,60,35,"724"],"Folk & country":["--g-folk",210,720,95,70,35,"864"],Blues:["--g-blues",830,110,80,45,15,"169"],Classical:["--g-class",1260,740,110,60,35,"821"]};
+let N=[];let seed=3;for(const [k,[v,x,y,rx,ry,n]] of Object.entries(G))N.push(...K.cloud(x,y,rx,ry,n,`var(${v})`,seed++));
+const named=[["The Beatles",640,430,15,"--g-rock"],["Led Zeppelin",560,500,12,"--g-rock"],["Bob Dylan",735,360,12,"--g-rock"],["David Bowie",700,520,12,"--g-rock"],["Black Sabbath",1000,250,13,"--g-metal"],["Iron Maiden",1090,300,9,"--g-metal"],["Metallica",960,195,11,"--g-metal"],["Michael Jackson",430,690,13,"--g-pop"],["Beyoncé",520,735,9,"--g-pop"],["Tupac Shakur",370,300,10,"--g-hip"],["Jay-Z",300,360,8,"--g-hip"],["Kendrick Lamar",430,250,7,"--g-hip"],["Brian Eno",950,630,10,"--g-elec"],["Aphex Twin",1050,690,7,"--g-elec"],["Daft Punk",870,690,7,"--g-elec"],["Miles Davis",1190,470,11,"--g-jazz"],["John Coltrane",1230,400,10,"--g-jazz"],["Nina Simone",1150,545,9,"--g-jazz"],["James Brown",640,150,10,"--g-soul"],["Lauryn Hill",720,190,9,"--g-soul"],["Hank Williams",210,720,8,"--g-folk"],["Woody Guthrie",170,770,6,"--g-folk"],["Muddy Waters",830,105,8,"--g-blues"],["Robert Johnson",850,178,6,"--g-blues"],["Ravi Shankar",1260,740,6,"--g-class"]];
+N.push(...named.map(([n,x,y,r,v,l])=>({n,x,y,r,left:!!l,col:`var(${v})`,c:"seed"})));
+const R=[["Rock","Metal","3,077",14],["Jazz","Rock","1,174",8],["Rock","Electronic","1,267",8],["Soul & funk","Rock","614",5],["Rock","Pop","1,540",9],["Pop","Hip hop","392",4],["Blues","Rock","153",3],["Rock","Folk & country","525",4],["Jazz","Electronic","189",3]];
+let under="";for(const [a,b,t,w] of R){const [va,xa,ya]=G[a],[,xb,yb]=G[b];const mx=(xa+xb)/2+(yb-ya)*.15,my=(ya+yb)/2-(xb-xa)*.15;
+ under+=`<path class="rib" d="M${xa},${ya}Q${mx},${my} ${xb},${yb}" style="stroke:var(${va});stroke-width:${w*2.2}"/><text class="ribl" x="${(xa+2*mx+xb)/4}" y="${(ya+2*my+yb)/4}" text-anchor="middle">${t}</text>`}
+let over="";for(const [k,[v,x,y,rx,ry]] of Object.entries(G))over+=`<text class="glab" x="${x}" y="${y-ry-14}" text-anchor="middle" style="fill:var(${v})">${k}</text><text class="gcnt" x="${x}" y="${y-ry+2}" text-anchor="middle">${G[k][6]} artists</text>`;
+const rows=[["Rock","--g-rock",9377],["Jazz","--g-jazz",2030],["Pop","--g-pop",1730],["Metal","--g-metal",1594],["Hip hop","--g-hip",1300],["Electronic","--g-elec",1282],["Folk & country","--g-folk",864],["Classical","--g-class",821],["Soul & funk","--g-soul",724],["Latin & world","--g-world",276],["Blues","--g-blues",169]];
+document.body.innerHTML=`<div class="app">${K.bar({mode:"by",mid:`<div class="dir"><button aria-pressed="false">Colour: off</button><button aria-pressed="true">Colour: genre</button><button aria-pressed="false">Colour: era</button></div>`})}
+<div class="main"><div class="stage flat">${K.graph(N,[],{w:1440,h:847,under,over})}
+<div class="pane gp"><div class="ey">Lens · new</div><h3>Genres</h3><div style="font:12px var(--t);color:var(--mu);margin-bottom:8px">Tap to isolate. Shift-tap to compare two.</div>
+${rows.map(([n,v,c],i)=>`<div class="gr ${i===9||i===7?"off":""}"><span class="gdot" style="background:var(${v})"></span><span>${n}</span><em>${c.toLocaleString()}</em><div class="bar2"><i style="width:${Math.max(3,c/9377*100)}%;background:var(${v})"></i></div></div>`).join("")}
+<div class="gr off"><span class="gdot" style="border:1px dashed var(--mu)"></span><span>Not yet tagged</span><em>12,580</em></div></div>
+<div class="pane lens"><b>Show</b><span>All links</span><span class="on">Links between genres</span><span>Inside one genre</span></div>
+
+</div></div></div>`;
+</script></body></html>

@@ -1,0 +1,86 @@
+<title>Rootnote Features</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* A screening room. One big frame, a filmstrip, a full-screen live mode. Images first, nearly no words. */
+:root{--bg:#F1F1EF;--bg2:#E6E6E3;--card:#FFFFFF;--ink:#141516;--mu:#6C7075;--line:#D7D8D5;--acc:#2F55E0;--on:#141516;--ontx:#F1F1EF;
+  --s:"Inter Tight",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0C0D;--bg2:#161618;--card:#1A1A1C;--ink:#EDEDEC;--mu:#8D9096;--line:#2A2A2D;--acc:#8EA4FF;--on:#EDEDEC;--ontx:#0C0C0D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C0C0D;--bg2:#161618;--card:#1A1A1C;--ink:#EDEDEC;--mu:#8D9096;--line:#2A2A2D;--acc:#8EA4FF;--on:#EDEDEC;--ontx:#0C0C0D;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--s);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+.wrap{max-width:1500px;margin:0 auto;padding-block:20px 120px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.top b{font:700 15px var(--s);letter-spacing:-.01em}
+.top span{font:12px var(--m);color:var(--mu)}
+.top .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+kbd{font:11px var(--m);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--mu)}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/10;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.stage img.out{opacity:0;transform:scale(1.015)}
+.stage .ov{position:absolute;left:0;right:0;bottom:0;padding:70px 26px 22px;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;align-items:flex-end;gap:16px;color:#fff}
+.stage .no{font:500 13px var(--m);opacity:.75}
+.stage p{margin:10px 0 0;font:500 15px/1.4 var(--s);max-width:640px;opacity:.92}.stage p b{display:inline-block;font:600 11px var(--m);letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 9px;margin-right:8px;vertical-align:1px}.stage h1{margin:0;font:600 clamp(26px,3.4vw,46px)/1 var(--s);letter-spacing:-.03em}
+.stage .acts{margin-left:auto;display:flex;gap:8px}
+.pill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:600 13px var(--s);background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);transition:background .2s}
+.pill:hover{background:rgba(255,255,255,.24)}
+.pill.solid{background:#fff;color:#111}
+.pill.picked{background:var(--acc);border-color:var(--acc);color:#fff}
+.pill:focus-visible,.nav:focus-visible,.th:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.nav{all:unset;cursor:pointer;position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff;backdrop-filter:blur(8px);font-size:20px;opacity:0;transition:opacity .25s}
+.stage:hover .nav,.nav:focus-visible{opacity:1}
+.nav.p{left:16px}.nav.n{right:16px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.th{all:unset;cursor:pointer;position:relative;border-radius:9px;overflow:hidden;aspect-ratio:16/10;background:var(--bg2);outline:2px solid transparent;transition:outline-color .2s,transform .3s}
+.th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .3s}
+.th:hover img{transform:scale(1.04)}
+.th .lb{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font:600 12.5px var(--s);display:flex;gap:6px;align-items:baseline}
+.th .lb small{font:500 10.5px var(--m);opacity:.75}
+.th.cur{outline-color:var(--ink)}
+.th .hp{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;display:none;place-items:center;font:700 11px var(--m)}
+.th.pk .hp{display:grid}
+.tray{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--on);color:var(--ontx);border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);font:500 13px var(--s);z-index:20;max-width:calc(100vw - 32px)}
+.slot{width:34px;height:34px;border-radius:50%;border:1.5px dashed currentColor;opacity:.45;display:grid;place-items:center;font:600 12px var(--m)}
+.slot.f{opacity:1;border-style:solid;background:var(--acc);border-color:var(--acc);color:#fff}
+.tray .msg{font:12px var(--m);opacity:.8;padding:0 10px 0 4px;white-space:nowrap}
+.live{position:fixed;inset:0;z-index:50;background:#000;display:grid;grid-template-rows:auto 1fr}
+.live[hidden]{display:none!important}
+.lbar{display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top,0px));background:#0d0d0e;color:#eee;font:500 13px var(--s)}
+.lbar b{font-weight:600}.lbar .no{font:12px var(--m);color:#888}
+.lbar .sp{margin-left:auto}
+.lbar button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid #333;font:500 12px var(--s)}
+.lbar button.picked{background:var(--acc);border-color:var(--acc);color:#fff}
+.live iframe{width:100%;height:100%;border:0;background:#111}
+@media (max-width:800px){.strip{grid-template-columns:repeat(3,1fr)}.stage .ov{flex-wrap:wrap}.stage .acts{margin-left:0}.top .r{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <div class="top"><b>Rootnote</b><span>20 feature ideas · mock screens · links shown are real, from the dataset</span><div class="r"><kbd>←</kbd><kbd>→</kbd><span>browse</span><kbd>↵</kbd><span>open live</span><kbd>P</kbd><span>pick</span></div></div>
+  <div class="stage" id="stage"><img id="img" alt=""><button class="nav p" id="prev" aria-label="Previous">←</button><button class="nav n" id="next" aria-label="Next">→</button>
+    <div class="ov"><div><div class="no" id="no"></div><h1 id="nm"></h1><p id="pt"></p></div><div class="acts"><button class="pill" id="pick">♡ Pick</button><button class="pill solid" id="open">Open live ↗</button></div></div></div>
+  <div class="strip" id="strip"></div>
+</div>
+<div class="tray"><span class="msg" id="msg">Pick three</span><span class="slot" id="s0"></span><span class="slot" id="s1"></span><span class="slot" id="s2"></span></div>
+<div class="live" id="live" hidden><div class="lbar"><span class="no" id="lno"></span><b id="lnm"></b><span class="sp"></span><button id="lp">← Prev</button><button id="ln">Next →</button><button id="lpk">♡ Pick</button><button id="lx">Close  Esc</button></div><iframe id="fr" title="Live concept"></iframe></div>
+<script>
+const C=[["01", "Genre Galaxy", "01-genre-galaxy.html", "Colour the map by genre. Ribbons show where genres borrow from each other.", "Your genre ask", "M"], ["02", "Connect", "02-connect.html", "The shortest sourced path between any two artists. Bach to Daft Punk in three steps.", "Built to be shared", "S"], ["03", "Daily Root", "03-daily-puzzle.html", "A daily puzzle: walk from one artist to another through real links. Share your score grid.", "Daily habit", "M"], ["04", "Your Roots", "04-roots-dna.html", "Connect Spotify or Last.fm and get your own family tree and poster.", "Sign-up hook", "L"], ["05", "Share Cards", "05-share-cards.html", "Auto-made story cards, quote cards and link previews for every artist and link.", "Every share is an ad", "S"], ["06", "Time Machine", "06-time-machine.html", "Drag through history and watch the graph light up decade by decade.", "First-visit wow", "M"], ["07", "Atlas", "07-atlas.html", "Influence on a world map: Mississippi to London, Düsseldorf to Salford.", "Local pride", "M"], ["08", "Guided Tours", "08-guided-tours.html", "Scroll-told stories that walk a path across the graph, like how the blues became metal.", "SEO and social content", "M"], ["09", "Listen Along", "09-listen.html", "Play each root right in the panel, then save the roots as a playlist.", "Keeps people listening", "L"], ["10", "Embed", "10-embed.html", "A live family-tree widget for blogs, artist sites and newsletters.", "Backlinks and reach", "S"], ["11", "Add a Source", "11-add-a-source.html", "Anyone can submit a link with a quote. It is checked automatically, then by a person. Artists can claim their page.", "Community grows the data", "L"], ["12", "Influence Charts", "12-charts.html", "Weekly rankings: most influential overall, for the new generation, and by genre.", "Press and debate", "S"], ["13", "Mutual Admiration", "13-mutual.html", "375 pairs who influenced each other, with both quotes side by side.", "Shareable trivia", "S"], ["14", "Compare", "14-compare.html", "Two artists, one Venn diagram of their roots, plus any direct line between them.", "Fan debates", "S"], ["15", "Ask Rootnote", "15-ask.html", "Ask in plain words and get an answer built only from sourced links, with footnotes.", "Search-shaped entry", "L"], ["16", "Kindred", "16-kindred.html", "Recommendations you can check: artists who grew from the same roots.", "Real discovery", "M"], ["17", "Genre River", "17-genre-river.html", "How genres cross over: the busiest borrowings between genre families.", "Your genre ask, zoomed out", "S"], ["18", "Roots Recap", "18-wrapped.html", "A year-end story: your oldest root, your rarest root, your family tree in numbers.", "December spike", "M"], ["19", "Crates", "19-crates.html", "Save a corner of the map, publish it, let others remix it.", "User-made content", "L"], ["20", "Extension", "20-extension.html", "On any music site, see the roots of whatever is playing and queue one next.", "Lives where people listen", "M"]];
+let i=0,picks=[];try{picks=JSON.parse(localStorage.getItem('rootnote-feature-picks')||'[]')}catch(e){}
+const $=id=>document.getElementById(id),img=$('img');
+$('strip').innerHTML=C.map(([n,t],k)=>`<button class="th" data-k="${k}" aria-label="${n} ${t}"><img src="shots/${n}.jpg" alt="" loading="lazy"><span class="lb"><small>${n}</small>${t}</span><span class="hp"></span></button>`).join('');
+function show(k){i=(k+C.length)%C.length;const [n,t]=C[i];img.classList.add('out');const nx=new Image();nx.onload=()=>{img.src=nx.src;requestAnimationFrame(()=>img.classList.remove('out'))};nx.src=`shots/${n}.jpg`;
+  $('no').textContent=n+' / 20 · effort '+C[i][5];$('nm').textContent=t;$('pt').innerHTML='<b>'+C[i][4]+'</b>'+C[i][3];document.querySelectorAll('.th').forEach((b,j)=>b.classList.toggle('cur',j===i));
+  if(!$('live').hidden){$('fr').src=C[i][2];$('lno').textContent=n;$('lnm').textContent=t}sync()}
+function sync(){const n=C[i][0],on=picks.includes(n);[$('pick'),$('lpk')].forEach(b=>{b.classList.toggle('picked',on);b.textContent=on?'♥ Picked':'♡ Pick'});
+  document.querySelectorAll('.th').forEach((b,j)=>{const k=picks.indexOf(C[j][0]);b.classList.toggle('pk',k>=0);b.querySelector('.hp').textContent=k>=0?k+1:''});
+  [0,1,2].forEach(k=>{const s=$('s'+k);s.textContent=picks[k]||'';s.classList.toggle('f',!!picks[k])});
+  $('msg').textContent=picks.length===3?'Send me these three':picks.length?`${3-picks.length} more`:'Pick your top three';try{localStorage.setItem('rootnote-feature-picks',JSON.stringify(picks))}catch(e){}}
+function toggle(){const n=C[i][0];if(picks.includes(n))picks=picks.filter(x=>x!==n);else if(picks.length<3)picks.push(n);sync()}
+function live(on){$('live').hidden=!on;if(on){$('fr').src=C[i][2];$('lno').textContent=C[i][0];$('lnm').textContent=C[i][1]}else $('fr').src='about:blank'}
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);$('pick').onclick=toggle;$('lpk').onclick=toggle;$('open').onclick=()=>live(true);$('lx').onclick=()=>live(false);$('lp').onclick=()=>show(i-1);$('ln').onclick=()=>show(i+1);
+$('strip').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;if(+b.dataset.k===i)live(true);else{show(+b.dataset.k);$('stage').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+img.addEventListener('click',()=>live(true));img.style.cursor='zoom-in';
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='Enter'&&$('live').hidden&&!e.target.closest('button'))live(true);else if(e.key==='Escape')live(false);else if(e.key==='p'||e.key==='P')toggle()});
+show(0);
+</script>
