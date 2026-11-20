@@ -24,7 +24,7 @@ for (let i = 0; i < titles.length; i += 200) {
   for (const c of cands) {
     const other = res[c.target]; if (!other || other === c.page) continue;
     const from = c.dir === "fwd" ? other : c.page, to = c.dir === "fwd" ? c.page : other;
-    claims.push({ from, to, page: c.page, section: c.section, sentence: c.sentence, refs: c.refs, refInferred: c.refInferred, why: c.why });
+    claims.push({ from, to, page: c.page, section: c.section, sentence: c.sentence, refs: c.refs, refInferred: c.refInferred, why: c.why, ...(c.rel ? { rel: c.rel } : {}) });
   }
   n += 200; if (n % 10000 === 0) console.log(n, "/", titles.length, "pages ·", claims.length, "claims");
 }

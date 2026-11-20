@@ -26,6 +26,18 @@ const cases = [
   ["Lorde", "Lorde was also inspired by hip hop-influenced artists such as [[Jay-Z]] and [[Kanye West]]." + R, { "Jay-Z": "fwd", "Kanye West": "fwd" }],
   // audit 2026-11-20: a sentence tagged {{citation needed}} must not borrow the next sentence's reference
   ["Passenger (singer)", "Phillips and Rosenberg pooled their musical influences (from [[Simon & Garfunkel]] to [[DJ Shadow]]).{{citation needed|date=November 2020}} They started writing songs at home." + R, { "Simon & Garfunkel": null, "DJ Shadow": null }],
+  // teachers/mentors count as influences (user decision 2026-11-20)
+  ["Philip Glass", "Glass studied composition under [[Nadia Boulanger]] in Paris." + R, { "Nadia Boulanger": "fwd" }],
+  ["Quincy Jones", "Jones studied with [[Nadia Boulanger]] and [[Olivier Messiaen]] in Paris." + R, { "Nadia Boulanger": "fwd", "Olivier Messiaen": "fwd" }],
+  ["Wynton Marsalis", "As a teenager he was a student of [[Art Blakey]], whose band he later joined." + R, { "Art Blakey": "fwd" }],
+  ["Herbie Hancock", "Hancock was mentored by [[Donald Byrd]] early in his career." + R, { "Donald Byrd": "fwd" }],
+  ["Nadia Boulanger", "Her students included [[Aaron Copland]], [[Philip Glass]] and [[Quincy Jones]]." + R, { "Aaron Copland": "rev", "Philip Glass": "rev", "Quincy Jones": "rev" }],
+  ["Joe Satriani", "Satriani taught guitar to [[Steve Vai]] and [[Kirk Hammett]] in the 1970s and 1980s." + R, { "Steve Vai": "rev", "Kirk Hammett": "rev" }],
+  ["Kamasi Washington", "He studied at [[University of California, Los Angeles|UCLA]] alongside [[Thundercat (musician)|Thundercat]]." + R, { "Thundercat (musician)": null }],
+  ["Esperanza Spalding", "Her teachers included [[Gary Burton]] at Berklee." + R, { "Gary Burton": "fwd" }],
+  ["Ian Munro (pianist)", "His training was with Rodney Hurst and Roy Shepherd (a pupil of [[Alfred Cortot]])." + R, { "Alfred Cortot": null }],
+  ["Cal Massey", "Massey studied trumpet under [[Freddie Webster]], and following this played in the big bands of [[Jay McShann]]." + R, { "Freddie Webster": "fwd", "Jay McShann": null }],
+  ["Doja Cat", "She taught herself to sing using [[GarageBand]] and admired [[Nicki Minaj]]." + R, { "GarageBand": null }],
   // audit 2026-11-20: bare "a fan of X" (no "was") is still X -> subject
   ["Banshee (musician)", "Initially a fan of emo artists like [[Chiodos]] and [[Alesana]], she was drawn to metal after seeing [[Lamb of God (band)|Lamb of God]]." + R, { "Chiodos": "fwd", "Alesana": "fwd" }],
   // audit 2026-11-20: a link in a later clause where the subject does something else is not an influence

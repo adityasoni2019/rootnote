@@ -29,10 +29,12 @@ if (process.argv.includes("--all")) {
 }
 const out = new Map();
 const add = rows => { for (const b of rows) { const t = decodeURIComponent(b.article.value.replace("https://en.wikipedia.org/wiki/", "")).replace(/_/g, " "); const n = +b.n.value; if (!out.has(t) || out.get(t) < n) out.set(t, n); } };
-for (const cls of [...GROUPS.map(c => ["P31", c]), ...OCC.map(c => ["P106", c])]) {
-  const q = `SELECT ?article ?n WHERE { ?item wdt:${cls[0]} wd:${cls[1]} ; wikibase:sitelinks ?n . FILTER(?n >= ${MIN}) ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }`;
-  const rows = await sparql(q); add(rows); console.log(cls.join(":"), rows.length, "· total", out.size);
-  await new Promise(s => setTimeout(s, 3000));
+// batch 40 classes per query (VALUES) so 1,300 classes take minutes, not hours
+for (const [prop, list] of [["P31", GROUPS], ["P106", OCC]]) for (let i = 0; i < list.length; i += 40) {
+  const vals = list.slice(i, i + 40).map(c => "wd:" + c).join(" ");
+  const q = `SELECT DISTINCT ?article ?n WHERE { VALUES ?cls { ${vals} } ?item wdt:${prop} ?cls ; wikibase:sitelinks ?n . FILTER(?n >= ${MIN}) ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }`;
+  const rows = await sparql(q); add(rows); console.log(prop, i + "-" + (i + 40), rows.length, "· total", out.size);
+  await new Promise(s => setTimeout(s, 1000));
 }
 let done = {}; for (let i = 0; i < 10; i++) { try { done = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache/crawl.json"), "utf8")).done; break; } catch { await new Promise(s => setTimeout(s, 3000)); } }
 const fresh = [...out].filter(([t]) => !done[t]).sort((a, b) => b[1] - a[1]).map(([t]) => t);

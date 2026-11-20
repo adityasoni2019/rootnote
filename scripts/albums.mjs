@@ -82,7 +82,7 @@ async function processTodo(MAX = 1e9) {
       for (const c of f.cands) {
         const other = res[c.target]; if (!other || other === artist) continue;
         const from = c.dir === "fwd" ? other : artist, to = c.dir === "fwd" ? artist : other;
-        st.claims.push({ from, to, page: f.album, section: c.section, sentence: c.sentence, refs: c.refs, refInferred: c.refInferred, why: c.why, via: "album" });
+        st.claims.push({ from, to, page: f.album, section: c.section, sentence: c.sentence, refs: c.refs, refInferred: c.refInferred, why: c.why, via: "album", ...(c.rel ? { rel: c.rel } : {}) });
       }
     }
     save();

@@ -40,7 +40,7 @@ for (let d = 0; d <= MAXD && frontier.length; d++) {
     for (const c of cands) {
       const other = res[c.target]; if (!other || other === c.page) continue;
       const from = c.dir === "fwd" ? other : c.page, to = c.dir === "fwd" ? c.page : other;
-      st.claims.push({ from, to, page: c.page, section: c.section, sentence: c.sentence, refs: c.refs, refInferred: c.refInferred, why: c.why });
+      st.claims.push({ from, to, page: c.page, section: c.section, sentence: c.sentence, refs: c.refs, refInferred: c.refInferred, why: c.why, ...(c.rel ? { rel: c.rel } : {}) });
       if (c.dir === "fwd" && st.depth[other] === undefined) { st.depth[other] = d + 1; if (d + 1 <= MAXD) next.add(other); }
       if (c.dir === "rev" && st.depth[other] === undefined) { st.depth[other] = d + 1; if (EXPAND_REV && d + 1 <= MAXD) next.add(other); }
     }

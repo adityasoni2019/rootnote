@@ -186,3 +186,6 @@ button,input{font:inherit;color:inherit}
 .forces input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .fpre{display:flex;gap:6px;margin-top:8px}.fpre .btn{flex:1;text-align:center;padding:5px 0}
 .note .n .tier.tA,.ver .tier.tA,.tier.tA{color:var(--panel)!important}
+/* teacher / mentor links: kept apart from influences */
+.lg.teach .link{stroke-dasharray:5 4}
+.grp{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--rule);font:600 10.5px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}

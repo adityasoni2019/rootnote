@@ -3,7 +3,7 @@
 (function () {
   const R = window.ROOTNOTE;
   const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, genres: x[4], seed: !!x[5], desc: x[6], wiki: x[7], qid: x[8] || "" }));
-  const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], src: x[2], ver: x[3] || [] }));
+  const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], src: x[2], ver: x[3] || [], teach: x[4] === 1 })); // teach: teacher/mentor -> student, shown apart from influences
   const S = R.s.map(x => ({ page: x[0], section: x[1], excerpt: x[2], cites: x[3].map(c => ({ outlet: c[0], title: c[1], date: c[2], url: c[3], archive: c[4], author: c[5], note: c[6] })), para: !!x[4], kind: x[5] || "wp", url: x[6], ver: x[7] || null }));
   // e.ver = [[excerpt, url, outlet, tier], ...]: passages found verbatim in the cited article itself
   const edgeTier = e => e.ver.length ? e.ver.map(v => v[3]).sort()[0] : "C";
@@ -87,7 +87,7 @@
     sim.nodes(nodes); sim.force("link").links(links);
     const ls = gLinks.selectAll("g.lg").data(links, d => d.e.k);
     ls.exit().remove();
-    const le = ls.enter().append("g").attr("class", "lg");
+    const le = ls.enter().append("g").attr("class", d => "lg" + (d.e.teach ? " teach" : ""));
     le.append("path").attr("class", "link");
     le.append("path").attr("class", "hit")
       .on("mouseenter", (ev, d) => tipLink(ev, d.e)).on("mousemove", moveTip).on("mouseleave", hideTip)
@@ -144,14 +144,14 @@
   // ---------- tooltips
   const tip = $("tip");
   function tipNode(ev, i) { tip.innerHTML = `<b>${esc(A[i].name)}</b><small>influenced by ${inn[i].length} · influenced ${out[i].length}</small>`; tip.style.opacity = 1; moveTip(ev); }
-  function tipLink(ev, e) { const s = S[e.src[0]]; tip.innerHTML = `<b>${esc(A[e.from].name)} → ${esc(A[e.to].name)}</b><i>“${esc(s.excerpt.length > 180 ? s.excerpt.slice(0, 180) + "…" : s.excerpt)}”</i><small>${e.src.length} source${e.src.length > 1 ? "s" : ""} · click to open</small>`; tip.style.opacity = 1; moveTip(ev); }
+  function tipLink(ev, e) { const s = S[e.src[0]]; tip.innerHTML = `<b>${esc(A[e.from].name)} ${e.teach ? "taught" : "→"} ${esc(A[e.to].name)}</b><i>“${esc(s.excerpt.length > 180 ? s.excerpt.slice(0, 180) + "…" : s.excerpt)}”</i><small>${e.src.length} source${e.src.length > 1 ? "s" : ""} · click to open</small>`; tip.style.opacity = 1; moveTip(ev); }
   function moveTip(ev) { const b = stage.getBoundingClientRect(); let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14; if (x > b.width - 350) x -= 360; tip.style.left = x + "px"; tip.style.top = y + "px"; }
   function hideTip() { tip.style.opacity = 0; }
   const card = $("edge");
   function showEdge(ev, e) {
     const b = stage.getBoundingClientRect();
-    card.innerHTML = `<button class="x" id="ex" aria-label="Close">✕</button><div class="eyebrow">Influence · ${e.src.length} source${e.src.length > 1 ? "s" : ""}</div>
-      <h2><button class="lnk" data-go="${e.from}">${esc(A[e.from].name)}</button> <span>→</span> <button class="lnk" data-go="${e.to}">${esc(A[e.to].name)}</button></h2>
+    card.innerHTML = `<button class="x" id="ex" aria-label="Close">✕</button><div class="eyebrow">${e.teach ? "Teacher / mentor" : "Influence"} · ${e.src.length} source${e.src.length > 1 ? "s" : ""}</div>
+      <h2><button class="lnk" data-go="${e.from}">${esc(A[e.from].name)}</button> <span>${e.teach ? "taught" : "→"}</span> <button class="lnk" data-go="${e.to}">${esc(A[e.to].name)}</button></h2>
       ${e.ver.length ? `<div class="confirmed"><div class="eyebrow">Confirmed in the original article</div>${verHTML(e)}</div>` : ""}
       ${e.src.map(k => { const s = S[k]; return `<div class="note"><span class="n">${e.src.indexOf(k) + 1}</span><div><p>“${esc(s.excerpt)}”</p>${srcHTML(s)}</div></div>`; }).join("")}`;
     let x = ev.clientX - b.left + 16, y = ev.clientY - b.top - 20; card.hidden = false;
@@ -191,25 +191,29 @@
   // ---------- inspector (liner notes)
   const insp = $("insp");
   function inspect(i, more = 0) {
-    const a = A[i], list = ranked(i), notes = [], noteNo = new Map();
-    const SHOW = 120, rows = list.slice(0, SHOW);
+    const a = A[i], all = ranked(i), notes = [], noteNo = new Map();
+    const inf = all.filter(x => !x.e.teach), tch = all.filter(x => x.e.teach), list = [...inf, ...tch];
+    const SHOW = 120, rows = [...inf.slice(0, SHOW), ...tch.slice(0, 40)];
+    const nInf = k => (mode === k ? inf : (k === "by" ? inn[i] : out[i]).filter(e => !(e.e || e).teach)).length;
     rows.forEach(({ e }) => e.src.forEach(s => { if (!noteNo.has(s)) { noteNo.set(s, notes.length + 1); notes.push(s); } }));
     const meta = [a.seed ? '<span class="s">Seed</span>' : "", `<span>${a.group ? "Band / group" : "Artist"}</span>`, a.origin ? `<span>${esc(a.origin)}</span>` : "", a.from ? `<span>Since ${a.from}</span>` : ""].join("");
     const showN = notes.slice(0, 60);
-    const edgesOfNote = s => rows.filter(x => x.e.src.includes(s)).map(x => mode === "by" ? `${A[x.j].name} → ${a.name}` : `${a.name} → ${A[x.j].name}`);
+    const edgesOfNote = s => rows.filter(x => x.e.src.includes(s)).map(x => { const [f, t] = mode === "by" ? [A[x.j].name, a.name] : [a.name, A[x.j].name]; return `${f} ${x.e.teach ? "taught" : "→"} ${t}`; });
+    const rowHTML = ({ e, j }) => `<button class="row" data-go="${j}"><span class="nm">${esc(A[j].name)}<sup>${e.src.map(s => noteNo.get(s)).join(",")}</sup></span><small>${esc([A[j].origin, A[j].from].filter(Boolean).join(" · "))}</small><em>${edgeTier(e) !== "C" ? `<b class="tb t${edgeTier(e)}">${edgeTier(e)}</b> ` : ""}${deg[j]}</em></button>`;
+    const tchHTML = tch.length ? `<div class="grp"><span>${mode === "by" ? "Teachers &amp; mentors" : "Students"}</span><span>${tch.length}</span></div>` + tch.slice(0, 40).map(rowHTML).join("") : "";
     insp.innerHTML = `<button class="x" id="close" aria-label="Close panel">✕</button>
       <div class="ih"><div class="eyebrow">${meta}</div><h1>${esc(a.name)}</h1>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ""}
         ${a.genres ? `<div class="chips">${a.genres.split(", ").map(g => `<span class="chip">${esc(g.toLowerCase())}</span>`).join("")}</div>` : ""}
         <div class="acts"><button class="btn pri" id="rev">${more ? `Reveal all ${list.length}` : expanded[mode].has(i) ? "Revealed on canvas" : "Reveal on canvas"}</button><button class="btn" id="hide">Hide what it revealed</button>${a.wiki ? `<a class="btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(a.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikipedia ↗</a>` : a.qid ? `<a class="btn" href="https://www.wikidata.org/wiki/${a.qid}" target="_blank" rel="noopener">Wikidata ↗</a>` : ""}</div></div>
-      <div class="tabs" role="tablist"><button role="tab" data-mode="by" aria-selected="${mode === "by"}">Influenced by<span>${inn[i].length}</span></button><button role="tab" data-mode="on" aria-selected="${mode === "on"}">Influenced<span>${out[i].length}</span></button></div>
-      <div class="ib">${list.length ? rows.map(({ e, j }) => `<button class="row" data-go="${j}"><span class="nm">${esc(A[j].name)}<sup>${e.src.map(s => noteNo.get(s)).join(",")}</sup></span><small>${esc([A[j].origin, A[j].from].filter(Boolean).join(" · "))}</small><em>${edgeTier(e) !== "C" ? `<b class="tb t${edgeTier(e)}">${edgeTier(e)}</b> ` : ""}${deg[j]}</em></button>`).join("") + (list.length > SHOW ? `<div class="empty">…and ${list.length - SHOW} more. Use search to jump to any of them.</div>` : "")
+      <div class="tabs" role="tablist"><button role="tab" data-mode="by" aria-selected="${mode === "by"}">Influenced by<span>${nInf("by")}</span></button><button role="tab" data-mode="on" aria-selected="${mode === "on"}">Influenced<span>${nInf("on")}</span></button></div>
+      <div class="ib">${list.length ? inf.slice(0, SHOW).map(rowHTML).join("") + (inf.length > SHOW ? `<div class="empty">…and ${inf.length - SHOW} more. Use search to jump to any of them.</div>` : "") + (!inf.length ? `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.</div>` : "") + tchHTML
         : `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.${(mode === "by" ? out[i] : inn[i]).length ? `<button class="btn" id="flip">See ${mode === "by" ? "who it influenced" : "its influences"} (${(mode === "by" ? out[i] : inn[i]).length})</button>` : ""}</div>`}
         ${(() => { const vr = rows.filter(x => x.e.ver.length); return vr.length ? `<div class="notes"><h3><span>Confirmed in the original articles</span><span>${vr.length}</span></h3>${vr.slice(0, 40).map(({ e, j }) => `<div class="note"><span class="n"><span class="tier t${edgeTier(e)}">${edgeTier(e)}</span></span><div><div class="who">${esc(mode === "by" ? A[j].name + " → " + a.name : a.name + " → " + A[j].name)}</div>${verHTML(e)}</div></div>`).join("")}</div>` : ""; })()}
         ${showN.length ? `<div class="notes"><h3><span>Notes &amp; sources</span><span>${notes.length}</span></h3>${showN.map((s, k) => { const src = S[s], c = src.cites[0] || {};
           return `<div class="note"><span class="n">${k + 1}</span><div><p>“${esc(src.excerpt)}”</p><div class="who">${esc(edgesOfNote(s).slice(0, 4).join(" · "))}${edgesOfNote(s).length > 4 ? ` · +${edgesOfNote(s).length - 4}` : ""}</div>
           ${srcHTML(src)}</div></div>`; }).join("")}
           ${notes.length > showN.length ? `<div class="empty">${notes.length - showN.length} more notes. Open a row to see its sources.</div>` : ""}</div>` : ""}
-        <div class="method"><b>How this is sourced.</b> Each link comes from a sentence that explicitly states the influence and carries a citation. The sentence is quoted word for word and linked, along with the article it cites, so you can check it yourself. Tier C means a cited reference work. Links get upgraded to A (the artist's own words) or B (press) as the underlying interviews are opened and quoted.</div></div>`;
+        <div class="method"><b>How this is sourced.</b> Each link comes from a sentence that explicitly states the influence and carries a citation. The sentence is quoted word for word and linked, along with the article it cites, so you can check it yourself. Tier C means a cited reference work. Links get upgraded to A (the artist's own words) or B (press) as the underlying interviews are opened and quoted. Teacher and mentor links (dashed on the canvas) are listed separately: they record who taught whom, not a stated influence.</div></div>`;
     insp.classList.remove("closed");
     $("close").onclick = () => { insp.classList.add("closed"); };
     $("rev").onclick = () => { expand(i, mode, true); render(0.5); inspect(i, 0); };

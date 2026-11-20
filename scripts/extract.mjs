@@ -91,6 +91,18 @@ const TRIG = [
   { re: /\b(?:influence|influences|inspiration)\s+of\b/gi, dir: "fwd" },
   { re: /\b(?:drew|draws|drawing|drawn)\s+(?:heavily\s+|inspiration\s+|influence\s+)?(?:from|on)\b/gi, dir: "fwd" },
   { re: /\b(?:indebted to|owes? a (?:great |huge )?debt to|paid homage to|pays homage to|paying homage to|modell?ed (?:himself|herself|themselves|their sound|his sound|her sound)? ?(?:on|after))\b/gi, dir: "fwd" },
+  // teachers and mentors (the user counts teacher -> student as lineage/influence)
+  { re: /\b(?:studied|studies|studying|trained|training)\s+(?:\w+\s+){0,4}?(?:under|with)\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:a|an|the)?\s*(?:student|pupil|protégée?|protege|apprentice|disciple)\s+of\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:mentored|tutored|taught|coached|trained|discovered and mentored)\s+by\b/gi, dir: "fwd", passive: true, teach: true },
+  { re: /\bunder\s+the\s+(?:tutelage|guidance|mentorship|instruction|wing)\s+of\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:took|taking|received|had)\s+(?:\w+\s+){0,3}?lessons\s+(?:from|with)\b/gi, dir: "fwd", teach: true },
+  { re: /\bapprenticed\s+(?:himself\s+|herself\s+)?(?:to|with|under)\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:teachers|mentors|instructors)\s+(?:included|include|were|are)\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:teacher|mentor|instructor)\s+(?:was|is)\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:students|pupils|protégés|proteges|mentees)\s+(?:included|include|were|are|have included)\b/gi, dir: "rev", teach: true },
+  { re: /\btaught\s+(?!(?:him|her|them|me|us|himself|herself|themselves|myself)\b)(?:\w+\s+){0,3}?to\b/gi, dir: "rev", teach: true },
+  { re: /\b(?:taught|mentored|tutored|coached)\s+(?:students\s+(?:such as|including)\s+|(?:many|numerous|several)\s+(?:\w+\s+)?(?:students|musicians|artists)[^.]{0,30}?(?:including|such as)\s+)?(?=[⟪\[A-Z])/g, dir: "rev", teach: true },
   // reverse: links that follow were influenced BY the subject
   { re: /\b(?:has|have|had|would)\s+(?:since\s+|also\s+|later\s+|subsequently\s+|gone on to\s+)?(?:influenced|inspired)\b/gi, dir: "rev" },
   { re: /\b(?:went on to|go on to|continues to|continued to|would)\s+influence\b/gi, dir: "rev" },
@@ -100,7 +112,7 @@ const TRIG = [
   { re: /\b(?:artists|musicians|bands|acts|groups|singers|performers|rappers|producers)\s+(?:who\s+have\s+|that\s+have\s+)?(?:cited|influenced by|inspired by|citing)\b/gi, dir: "rev", list: true },
   { re: /\b(?:influential|inspirational)\s+(?:on|to|for|among|upon)\b/gi, dir: "rev" },
 ];
-const INF_WORD = /influen|inspir|idol|hero|favou?rite|fan of|grew up|admire|revere|homage|indebted|debt to|drew from|draws from|drawn from|modell?ed/i;
+const INF_WORD = /influen|inspir|idol|hero|favou?rite|fan of|grew up|admire|revere|homage|indebted|debt to|drew from|draws from|drawn from|modell?ed|studie[ds] (?:\w+ ){0,3}(?:under|with)|studying (?:\w+ ){0,3}(?:under|with)|pupil|student of|disciple|apprentice|protégée?|protege|mentor|tutelage|lessons (?:from|with)|apprenticed|teachers? (?:included|include|were|was)|students (?:included|include)|taught/i;
 const CITE_TAIL = /\bas\s+(?:an?\s+|one of (?:his|her|their|the)\s+|his\s+|her\s+|their\s+|the\s+)?(?:(?:main|major|primary|key|big|biggest|early|strong|significant|important|formative|direct|huge|chief|favou?rite|personal|musical|greatest|important|lasting|seminal|initial|primary|principal|enormous|profound|crucial|particular)\s+)*(?:influences?|inspirations?|idols?|heroes|hero|favou?rites?|favou?rite\s+\w+)\b|\bamong\s+(?:his|her|their)\s+(?:\w+\s+)?(?:influences|inspirations|favou?rites)\b|\bfor\s+(?:inspiring|influencing)\b|\bas\s+having\s+(?:a\s+)?(?:great|big|huge|major|strong|profound|significant|lasting)?\s*(?:impact|influence)\b|\bas\s+influential\b/i;
 
 function sentencesOf(wt) {
@@ -157,7 +169,7 @@ export function influenceCandidates(page, opts = {}) {
     if (/\binspired by (?:the |his |her |their )?(?:death|passing|loss|murder|suicide|illness|breakup|divorce|birth|life|relationship|romance|marriage|funeral)\b/i.test(plain)) continue;
     // find trigger positions
     const hits = [];
-    for (const tr of TRIG) { tr.re.lastIndex = 0; let m; while ((m = tr.re.exec(plain))) if (plain[m.index - 1] !== "-") hits.push({ at: m.index, end: m.index + m[0].length, dir: tr.dir, passive: tr.passive, txt: m[0] }); }
+    for (const tr of TRIG) { tr.re.lastIndex = 0; let m; while ((m = tr.re.exec(plain))) if (plain[m.index - 1] !== "-") hits.push({ at: m.index, end: m.index + m[0].length, dir: tr.dir, passive: tr.passive, teach: tr.teach, txt: m[0] }); }
     if (!hits.length) continue;
     hits.sort((a, b) => a.at - b.at || b.end - a.end);
     // a trigger contained inside a longer, more specific trigger is dropped
@@ -199,6 +211,10 @@ export function influenceCandidates(page, opts = {}) {
           if (/[;:]|\s[–—]\s/.test(between)) continue;
           // a new clause in which the subject acts ("…, Celentano started playing in a band with X") ends the trigger's reach
           if (new RegExp(",\\s+(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + subjShort.split(" ").pop().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|he|she|they|the band|the group)\\s+(?!(?:was|were|is|are|has|had|have|also|and)\\b)[a-z]+(?:ed|s)?\\b", "i").test(between)) continue;
+          if (h.teach) {
+            if (/\(\s*(?:\w+\s+){0,2}$/.test(plain.slice(Math.max(0, h.at - 20), h.at))) continue; // "(a pupil of X)" describes someone else in the sentence
+            if (/\b(?:played|joined|performed|recorded|toured|worked|formed|founded|became|went on|moved|met|married|appeared)\b/i.test(between)) continue; // a later clause about something else
+          }
           // "the biggest influence on him (as a bassist) is X": the object of "influence on" is the subject, so X influenced the subject
           if (h.dir === "rev" && /\binfluence\s+on\b/i.test(h.txt) && /^\s*(?:him|her|them|me|us|his|their)\b[^.]{0,60}?\b(?:is|was|were|are|has been|have been)\b/i.test(between)) dir = "fwd";
           if (new RegExp("\\b" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(between)) dir = dir === "fwd" ? "rev" : "fwd";
@@ -214,7 +230,8 @@ export function influenceCandidates(page, opts = {}) {
       if (!dir) continue;
       // skip comparisons
       if (/compar|reminiscent|likened|similar to|sounds? like|in the vein of|evok/i.test(plain) && !INF_WORD.test(plain)) continue;
-      out.push({ target: l.target, label: l.label, dir, why, sentence: plain, section: s.section, refs: cites, refInferred: inferred });
+      const usedHit = before.length ? before[before.length - 1] : hits[0];
+      out.push({ target: l.target, label: l.label, dir, why, sentence: plain, section: s.section, refs: cites, refInferred: inferred, ...(usedHit?.teach ? { rel: "teacher" } : {}) });
     }
   }
   return out;
