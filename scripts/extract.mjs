@@ -213,7 +213,8 @@ export function influenceCandidates(page, opts = {}) {
           if (new RegExp(",\\s+(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + subjShort.split(" ").pop().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|he|she|they|the band|the group)\\s+(?!(?:was|were|is|are|has|had|have|also|and)\\b)[a-z]+(?:ed|s)?\\b", "i").test(between)) continue;
           if (h.teach) {
             { const pre = plain.slice(0, h.at); if ((pre.match(/\(/g) || []).length > (pre.match(/\)/g) || []).length) continue; } // inside brackets: "(1905–1955, a pupil of X)" describes someone else
-            if (/\b(?:played|joined|performed|recorded|toured|worked|formed|founded|became|went on|moved|met|married|appeared|used)\b/i.test(between)) continue; // a later clause about something else
+            if (/\b(?:played|joined|performed|recorded|toured|worked|formed|founded|became|went on|moved|met|married|appeared|used|introduced|recommended|referred|brother-in-law|sister-in-law)\b/i.test(between)) continue;
+            if (/\s(?:and|then)\s/i.test(h.txt)) continue; // "studied violin and worked with X": the phrase spans two verbs // a later clause about something else
             if (/\b(?:classmates?|fellow|alongside|together with|with whom|contemporaries|peers|musicians such as|students such as|such musicians as|songs by|music (?:of|by)|works (?:of|by)|pieces by|methods?|treatise|repertoire)\b/i.test(between)) continue; // classmates, repertoire or methods, not teachers
             if (/^['’]s\b/.test(plain.slice(l.at + l.label.length))) continue; // "taught Cherubini's methods": a possessive is a thing, not a person taught
             const sur = subjShort.split(" ").pop();

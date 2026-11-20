@@ -47,6 +47,8 @@ const cases = [
   ["Wilhelm Kempff", "He studied piano with [[Karl Heinrich Barth]] (with whom [[Arthur Rubinstein]] also studied)." + R, { "Karl Heinrich Barth": "fwd", "Arthur Rubinstein": null }],
   ["Olav Roots", "He studied composition under [[Heino Eller]] with musicians such as [[Eduard Tubin]] and [[Alfred Karindi]]." + R, { "Heino Eller": "fwd", "Eduard Tubin": null, "Alfred Karindi": null }],
   ["Renna Kellaway", "She later studied with [[Franz Osborn]] (1905–1955, a student of [[Artur Schnabel]]) in London." + R, { "Franz Osborn": "fwd", "Artur Schnabel": null }],
+  ["Muriel Anderson", "At DePaul she took mandolin lessons from [[Jethro Burns]], who introduced her to his brother-in-law, [[Chet Atkins]]." + R, { "Jethro Burns": "fwd", "Chet Atkins": null }],
+  ["Andrew Manze", "He studied violin and worked with [[Ton Koopman]], his director in the orchestra." + R, { "Ton Koopman": null }],
   // audit 2026-11-20: bare "a fan of X" (no "was") is still X -> subject
   ["Banshee (musician)", "Initially a fan of emo artists like [[Chiodos]] and [[Alesana]], she was drawn to metal after seeing [[Lamb of God (band)|Lamb of God]]." + R, { "Chiodos": "fwd", "Alesana": "fwd" }],
   // audit 2026-11-20: a link in a later clause where the subject does something else is not an influence
