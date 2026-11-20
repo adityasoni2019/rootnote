@@ -19,6 +19,14 @@ async function sparql(q) {
   }
   return [];
 }
+// --all: every occupation that is a subclass of musician/singer/composer, every class that is a subclass of musical group
+if (process.argv.includes("--all")) {
+  const sub = async root => (await sparql(`SELECT DISTINCT ?c WHERE { ?c wdt:P279* wd:${root} . }`)).map(b => b.c.value.split("/").pop());
+  const occ = new Set([...OCC, ...(await sub("Q639669")), ...(await sub("Q177220")), ...(await sub("Q36834"))]);
+  const grp = new Set([...GROUPS, ...(await sub("Q215380")), ...(await sub("Q2088357"))]);
+  OCC.length = 0; OCC.push(...occ); GROUPS.length = 0; GROUPS.push(...grp);
+  console.log("occupations", OCC.length, "group classes", GROUPS.length);
+}
 const out = new Map();
 const add = rows => { for (const b of rows) { const t = decodeURIComponent(b.article.value.replace("https://en.wikipedia.org/wiki/", "")).replace(/_/g, " "); const n = +b.n.value; if (!out.has(t) || out.get(t) < n) out.set(t, n); } };
 for (const cls of [...GROUPS.map(c => ["P31", c]), ...OCC.map(c => ["P106", c])]) {

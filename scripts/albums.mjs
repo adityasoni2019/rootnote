@@ -3,6 +3,7 @@
 // State: data/cache/albums.json (own file, so it can run beside crawl.mjs). build.mjs merges it like crawl claims.
 // usage: node scripts/albums.mjs collect            gather album titles from genre album categories (resumable)
 //        node scripts/albums.mjs run [maxAlbums]    process album pages
+//        node scripts/albums.mjs wd [songs]          add album (or song/single) articles listed on Wikidata, then process
 //        node scripts/albums.mjs sample [n]         print n random album claims for review
 import fs from "node:fs";
 import path from "node:path";
@@ -18,7 +19,7 @@ let last = 0;
 async function api(params) {
   const u = "https://en.wikipedia.org/w/api.php?" + new URLSearchParams({ format: "json", formatversion: "2", maxlag: "5", ...params });
   for (let i = 0; i < 10; i++) {
-    const wait = Math.max(0, last + 1500 - Date.now()); if (wait) await sleep(wait); last = Date.now(); // ~40 req/min, sharing the 200/min budget with crawl.mjs
+    const wait = Math.max(0, last + 1000 - Date.now()); if (wait) await sleep(wait); last = Date.now(); // ~60 req/min; with crawl.mjs (~130) stays under the 200/min budget
     try { const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Encoding": "gzip" } }); if (r.ok) { const j = await r.json(); if (j.error?.code === "maxlag") { await sleep(5000); continue; } return j; } await sleep(Math.max(+(r.headers.get("retry-after") || 0) * 1000, r.status === 429 ? 60000 : 3000 * (i + 1))); }
     catch { await sleep(3000 * (i + 1)); }
   }
@@ -112,7 +113,10 @@ if (cmd === "collect") {
   // every album / studio album / EP with an English article, from Wikidata (no Wikipedia API cost), most-linked first
   const UAq = "RootnoteResearch/0.2 (https://rootnote-music.netlify.app; https://github.com/adityasoni2019/rootnote) node-fetch";
   const seen = new Set(st.titles), add = [];
-  for (const [cls, min, max] of [["Q208569", 12, 9999], ["Q208569", 6, 11], ["Q208569", 3, 5], ["Q208569", 1, 2], ["Q482994", 3, 9999], ["Q482994", 1, 2], ["Q169930", 1, 9999]]) {
+  const SETS = arg === "songs" // single, song, musical work/composition: "the song was inspired by [[X]]" works the same way
+    ? [["Q134556", 4, 9999], ["Q134556", 1, 3], ["Q7366", 4, 9999], ["Q7366", 2, 3], ["Q7366", 1, 1], ["Q105543609", 1, 9999]]
+    : [["Q208569", 12, 9999], ["Q208569", 6, 11], ["Q208569", 3, 5], ["Q208569", 1, 2], ["Q482994", 3, 9999], ["Q482994", 1, 2], ["Q169930", 1, 9999]];
+  for (const [cls, min, max] of SETS) {
     const q = `SELECT ?article ?n WHERE { ?item wdt:P31 wd:${cls} ; wikibase:sitelinks ?n . FILTER(?n >= ${min} && ?n <= ${max}) ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . }`;
     let rows = [];
     for (let i = 0; i < 3 && !rows.length; i++) { try { const r = await fetch("https://query.wikidata.org/sparql", { method: "POST", headers: { "User-Agent": UAq, Accept: "application/sparql-results+json", "Content-Type": "application/x-www-form-urlencoded" }, body: "query=" + encodeURIComponent(q) }); if (r.ok) rows = (await r.json()).results.bindings; else { console.log("sparql", r.status); await sleep(20000); } } catch (e) { console.log("sparql", e.message); await sleep(20000); } }
