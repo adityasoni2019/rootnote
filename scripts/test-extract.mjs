@@ -24,6 +24,8 @@ const cases = [
   ["Marko Hietala", "Hietala has stated that the biggest influence on him as a bassist is [[Geezer Butler]] and [[Bob Daisley]]." + R, { "Geezer Butler": "fwd", "Bob Daisley": "fwd" }],
   // audit 2026-11-20: "hip hop-influenced artists such as X" is a description, not the subject influencing X
   ["Lorde", "Lorde was also inspired by hip hop-influenced artists such as [[Jay-Z]] and [[Kanye West]]." + R, { "Jay-Z": "fwd", "Kanye West": "fwd" }],
+  // audit 2026-11-20: a sentence tagged {{citation needed}} must not borrow the next sentence's reference
+  ["Passenger (singer)", "Phillips and Rosenberg pooled their musical influences (from [[Simon & Garfunkel]] to [[DJ Shadow]]).{{citation needed|date=November 2020}} They started writing songs at home." + R, { "Simon & Garfunkel": null, "DJ Shadow": null }],
   // audit 2026-11-20: bare "a fan of X" (no "was") is still X -> subject
   ["Banshee (musician)", "Initially a fan of emo artists like [[Chiodos]] and [[Alesana]], she was drawn to metal after seeing [[Lamb of God (band)|Lamb of God]]." + R, { "Chiodos": "fwd", "Alesana": "fwd" }],
   // audit 2026-11-20: a link in a later clause where the subject does something else is not an influence

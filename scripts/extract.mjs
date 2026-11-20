@@ -112,6 +112,7 @@ function sentencesOf(wt) {
   let t = wt.replace(/<ref([^>\/]*)>([\s\S]*?)<\/ref>/gi, (m, a, body) => { refs.push(body); return `⟦${refs.length - 1}⟧`; })
             .replace(/<ref\s+([^>]*?)\/>/gi, (m, a) => { const n = (a.match(/name\s*=\s*"?([^"\/>]+)"?/i) || [])[1]?.trim(); refs.push(defs[n] || ""); return `⟦${refs.length - 1}⟧`; });
   t = t.replace(/\[\[(?:File|Image):[^\[\]]*(?:\[\[[^\]]*\]\][^\[\]]*)*\]\]/gi, "").replace(/\[\[Category:[^\]]*\]\]/gi, "");
+  t = t.replace(/\{\{\s*(?:citation needed|cn|fact|according to whom|by whom|who\?|dubious|unreliable source\??|failed verification|better source needed)\s*(?:\|[^{}]*)?\}\}/gi, "⟪CN⟫"); // marker survives template removal
   t = removeTemplates(t, true);
   t = t.replace(/<\/?(?:small|span|div|sup|sub|i|b|em|strong|blockquote|poem|center|br)[^>]*>/gi, " ").replace(/<gallery[\s\S]*?<\/gallery>/gi, "");
   const out = []; let section = "";
@@ -121,7 +122,7 @@ function sentencesOf(wt) {
     if (!para.trim() || /^[\s{|!:;]/.test(para) || /^\s*\*\s*\[\[/.test(para) && para.length < 80) continue;
     if (/^(references|external links|see also|discography|bibliography|filmography|notes|further reading|sources|band members|members|personnel|tours|awards)/i.test(section)) continue;
     const body = para.replace(/^[*#]+\s*/, "");
-    const parts = body.split(/(?<=[.!?]["”’']?(?:⟦\d+⟧)*)\s+(?=["“'(\[A-Z0-9])/u);
+    const parts = body.split(/(?<=[.!?]["”’']?(?:⟦\d+⟧|⟪CN⟫)*)\s+(?=["“'(\[A-Z0-9])/u);
     parts.forEach((s, k) => out.push({ raw: s, section, rest: parts.slice(k + 1).join(" ") }));
   }
   return { sents: out, refs };
@@ -165,6 +166,7 @@ export function influenceCandidates(page, opts = {}) {
     const tailOK = CITE_TAIL.test(plain);
     let own = [...s.raw.matchAll(/⟦(\d+)⟧/g)].map(x => +x[1]), inferred = false;
     if (!own.length) { const nx = [...s.rest.matchAll(/⟦(\d+)⟧/g)][0]; if (nx) { own = [+nx[1]]; inferred = true; } }
+    if (s.raw.includes("⟪CN⟫")) continue; // tagged {{citation needed}} etc.: never borrow a citation for it
     const cites = own.map(k => citeFields(refs[k] || "")).filter(c => c.url || c.title || c.raw);
     if (!cites.length) continue; // policy: the claim must carry a reference
     const selfRef = txt => new RegExp("\\b(" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|the band|the group|the duo|the trio|the singer|the rapper|the musician|the artist|them|him|her|it|his work|her work|their work|their music|his music|her music)\\b", "i").test(txt);
