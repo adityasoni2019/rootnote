@@ -300,6 +300,134 @@
   "sonny-rollins>billy-sheehan>https://www.youtube.com/watch?v=eIwReufMv-w&t=1155s": {
    "v": "ok",
    "by": "claude-in-session 2026-11-20"
+  },
+  "depeche-mode>chester-bennington>https://www.youtube.com/watch?v=LZ_zO1Uqimw&t=226s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>the-kinks>https://www.youtube.com/watch?v=sqI-GPc77bU&t=3694s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "max-cavalera>mike-patton>https://www.youtube.com/watch?v=ylCwwln9a-o&t=582s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "mission-of-burma>drive-like-jehu>https://www.youtube.com/watch?v=EMQfP2ps0ug&t=157s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "lonnie-mack>stevie-ray-vaughan>https://www.youtube.com/watch?v=lr86Frjuq_c&t=498s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "jimi-hendrix>stevie-ray-vaughan>https://www.youtube.com/watch?v=lr86Frjuq_c&t=853s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "bruce-springsteen>dave-hause>https://www.youtube.com/watch?v=MzsRxQRfbCQ&t=353s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>john-mclaughlin>https://www.youtube.com/watch?v=BTJ8nu1BjKo&t=641s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "eric-clapton>john-mclaughlin>https://www.youtube.com/watch?v=BTJ8nu1BjKo&t=2083s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "jay-z>cardi-b>https://www.youtube.com/watch?v=RGysS4pWTLw&t=46s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "throbbing-gristle>naked-raygun>https://www.youtube.com/watch?v=CNm6czwIOQk&t=327s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "metallica>fear-factory>https://www.youtube.com/watch?v=JVrDWi610Kk&t=398s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "portishead>tigercub>https://www.youtube.com/watch?v=fssFjjWIub8&t=1553s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-dillinger-escape-plan>today-is-the-day>https://www.youtube.com/watch?v=wJWzuXzL-4c&t=947s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "stevie-nicks>fleetwood-mac>https://www.youtube.com/watch?v=GrPNIhiZrDM&t=1942s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "vinnie-moore>ufo>https://www.youtube.com/watch?v=Aqr4scggYEU&t=1457s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "whitney-houston>brandy-norwood>https://www.youtube.com/watch?v=3JKWdpeISlg&t=1617s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "stereolab>pavement>https://www.youtube.com/watch?v=n9igF4jyq5w&t=209s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-stalin>buck-tick>https://www.youtube.com/watch?v=q-r7jl-6W44&t=133s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "oingo-boingo>danny-elfman>https://www.youtube.com/watch?v=O9zlwylDVP8&t=1050s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "max-steiner>danny-elfman>https://www.youtube.com/watch?v=MmjLJ9LEnfo&t=1103s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>big-star>https://www.youtube.com/watch?v=nUL1o7wvZ0w&t=1007s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>big-star>https://www.youtube.com/watch?v=WwJwivF9qbs&t=361s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "fiona-apple>panic-at-the-disco>https://www.youtube.com/watch?v=TCeIqXcUwf0&t=597s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "the-beatles>the-la-s>https://www.youtube.com/watch?v=AjPkDorthw0&t=3372s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "henry-rollins>phil-anselmo>https://www.youtube.com/watch?v=TclnlCSEqkM&t=665s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "pantera>phil-anselmo>https://www.youtube.com/watch?v=vsLJ_pOkijQ&t=1727s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "itzy>the-warning>https://www.youtube.com/watch?v=_p1H-E9eA60&t=766s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "jimi-hendrix>wipers>https://www.youtube.com/watch?v=zlVg0SgECaE&t=114s": {
+   "v": "ok",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "mudhoney>wipers>https://www.youtube.com/watch?v=zlVg0SgECaE&t=877s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "melvins>wipers>https://www.youtube.com/watch?v=zlVg0SgECaE&t=877s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
+  },
+  "women>leonard-cohen>https://www.youtube.com/watch?v=7lgPlSEEmW4&t=880s": {
+   "v": "rejected",
+   "by": "claude-in-session 2026-11-20"
   }
  }
 }

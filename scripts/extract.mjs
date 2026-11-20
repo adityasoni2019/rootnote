@@ -58,7 +58,7 @@ export function artistMeta(page) {
   let isArtist = /musical artist|band|musician|singer/.test(ibType) || (MUSIC_DESC.test(sd) && !NOT_ARTIST_DESC.test(sd) && !generic);
   if (/\b(genres?|form of|style of|movement|scene|technique|techniques|methods?|controversy|type of|subgenre|tradition|era|period|concept|term|nightlife|personalities|collective of artists)\b/i.test(sd) && !/\b(band|singer|musician|rapper|duo|composer|producer|songwriter)\b/i.test(sd)) isArtist = false;
   if (/album|song|single|film|television|genre|music genre|record label|company|festival|instrument/.test(ibType)) isArtist = false;
-  if (/\b(television|film|theatre|theater|stage|record|music|talent|tv)\s+(producer|executive|presenter|host)\b|\bcomedian|\bactor\b|\bactress\b|\bpolitician|\bjournalist|\bwriter\b|\bcritic\b/i.test(sd) && !/\b(singer|musician|rapper|band|songwriter|composer|guitarist|drummer|dj)\b/i.test(sd)) isArtist = false;
+  if (/\b(television|film|theatre|theater|stage|talent|tv)\s+(producer|executive|presenter|host)\b|\b(record|music)\s+(executive|presenter|host)\b|\bcomedian|\bactor\b|\bactress\b|\bpolitician|\bjournalist|\bwriter\b|\bcritic\b/i.test(sd) && !/\b(singer|musician|rapper|band|songwriter|composer|guitarist|drummer|dj)\b/i.test(sd)) isArtist = false;
   if (page.disambig || /^(list of|lists of)/i.test(page.title)) isArtist = false;
   if (conceptDesc(sd)) isArtist = false;
   if (/\(album\)|\(song\)|\(film\)|\(EP\)|\(soundtrack\)/i.test(page.title)) isArtist = false;
