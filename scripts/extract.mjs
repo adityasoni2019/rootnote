@@ -87,7 +87,7 @@ const TRIG = [
   { re: /\bamong\s+(?:his|her|their|its)\s+(?:\w+\s+)?(?:influences|inspirations|favou?rites)\b/gi, dir: "fwd" },
   { re: /\b(?:favou?rite|favou?rites)\s+(?:band|bands|singer|singers|artist|artists|musician|musicians|group|groups|songwriter|songwriters|composer|composers|rapper|rappers|act|acts|records|albums)\b/gi, dir: "fwd" },
   { re: /\bgrew up (?:listening to|on|idoli[sz]ing|hearing|admiring)\b/gi, dir: "fwd" },
-  { re: /\b(?:idoli[sz]ed|idoli[sz]es|admired|admires|revered|reveres|worshipped|was a (?:big |huge |great )?fan of|were (?:big |huge |great )?fans of|is a (?:big |huge |great )?fan of|are (?:big |huge |great )?fans of)\b/gi, dir: "fwd" },
+  { re: /\b(?:idoli[sz]ed|idoli[sz]es|admired|admires|revered|reveres|worshipped|was a (?:big |huge |great )?fan of|(?:^|,\s*|\b(?:initially|originally|always|long|also|first|once|early)\s+)an? (?:big |huge |great |avid |devoted )?fan of|were (?:big |huge |great )?fans of|is a (?:big |huge |great )?fan of|are (?:big |huge |great )?fans of)\b/gi, dir: "fwd" },
   { re: /\b(?:influence|influences|inspiration)\s+of\b/gi, dir: "fwd" },
   { re: /\b(?:drew|draws|drawing|drawn)\s+(?:heavily\s+|inspiration\s+|influence\s+)?(?:from|on)\b/gi, dir: "fwd" },
   { re: /\b(?:indebted to|owes? a (?:great |huge )?debt to|paid homage to|pays homage to|paying homage to|modell?ed (?:himself|herself|themselves|their sound|his sound|her sound)? ?(?:on|after))\b/gi, dir: "fwd" },
