@@ -1,12 +1,26 @@
 /* Rootnote: the influence graph. No generations, just nodes. Click a node to reveal its links in the chosen
    direction ("Influenced by" = who inspired it, "Influenced" = who it inspired). Every link shows its source. */
 (function () {
-  const R = window.ROOTNOTE;
-  const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, genres: x[4], seed: !!x[5], desc: x[6], wiki: x[7], qid: x[8] || "" }));
-  const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], src: x[2], ver: x[3] || [], teach: x[4] === 1 })); // teach: teacher/mentor -> student, shown apart from influences
-  const S = R.s.map(x => ({ page: x[0], section: x[1], excerpt: x[2], cites: x[3].map(c => ({ outlet: c[0], title: c[1], date: c[2], url: c[3], archive: c[4], author: c[5], note: c[6] })), para: !!x[4], kind: x[5] || "wp", url: x[6], ver: x[7] || null }));
-  // e.ver = [[excerpt, url, outlet, tier], ...]: passages found verbatim in the cited article itself
-  const edgeTier = e => e.ver.length ? e.ver.map(v => v[3]).sort()[0] : "C";
+  // Lazy data (scripts/lazy.mjs): data/core.js has what the canvas, search and lists need. Genres, links out, source
+  // excerpts and verified passages live in data/d/<bucket>.json and load when an artist or a link is opened.
+  const R = window.ROOTNOTE, BK = R.bucket || 16;
+  const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, seed: !!x[4], desc: x[5], genres: "", wiki: "", qid: "", det: false }));
+  const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], n: x[2], t: x[3] || "", teach: x[4] === 1, src: null, ver: null })); // teach: teacher/mentor -> student, shown apart from influences
+  const S = []; // filled from shards as they load
+  const toS = x => ({ page: x[0], section: x[1], excerpt: x[2], cites: x[3].map(c => ({ outlet: c[0], title: c[1], date: c[2], url: c[3], archive: c[4], author: c[5], note: c[6] })), para: !!x[4], kind: x[5] || "wp", url: x[6], ver: x[7] || null });
+  const shardP = new Map();
+  function loadShard(b) {
+    if (!shardP.has(b)) shardP.set(b, fetch(`data/d/${b}.json?v=${encodeURIComponent(R.built)}`).then(r => { if (!r.ok) throw new Error("shard " + b + ": " + r.status); return r.json(); }).then(d => {
+      for (const [i, x] of Object.entries(d.a)) Object.assign(A[i], { genres: x[0] || "", wiki: x[1] || "", qid: x[2] || "", det: true });
+      for (const [si, x] of Object.entries(d.s)) if (!S[si]) S[si] = toS(x);
+      for (const [k, x] of Object.entries(d.e)) if (!E[k].src) { E[k].src = x[0]; E[k].ver = x[1] || []; }
+    }).catch(err => { shardP.delete(b); throw err; }));
+    return shardP.get(b);
+  }
+  const loadArtist = i => loadShard(Math.floor(i / BK));
+  const loadEdge = e => e.src ? Promise.resolve() : loadArtist(e.to);
+  // e.ver = [[excerpt, url, outlet, tier], ...]: passages found verbatim in the cited article itself; e.t = best of their tiers
+  const edgeTier = e => e.t || "C";
   const verHTML = e => e.ver.map(v => `<div class="ver"><span class="tier t${v[3]}">${v[3]}</span>${v[3] === "A" ? "In their own words" : "Stated by the outlet"}, found in <a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[2])}${/web\.archive\.org/.test(v[1]) ? " (archived)" : ""}</a>: <i>“${esc(v[0])}”</i></div>`).join("");
   const inn = A.map(() => []), out = A.map(() => []);
   E.forEach(e => { out[e.from].push(e); inn[e.to].push(e); });
@@ -24,7 +38,7 @@
   const expanded = { by: new Set(), on: new Set() };
   let selected = null, hover = null, firstClick = true;
   const neigh = (i, m = mode) => (m === "by" ? inn[i].map(e => ({ e, j: e.from })) : out[i].map(e => ({ e, j: e.to })));
-  const ranked = (i, m = mode) => neigh(i, m).sort((a, b) => b.e.src.length - a.e.src.length || deg[b.j] - deg[a.j]);
+  const ranked = (i, m = mode) => neigh(i, m).sort((a, b) => b.e.n - a.e.n || deg[b.j] - deg[a.j]);
 
   // ---------- canvas
   const stage = $("stage"), svg = d3.select("#svg"), world = svg.append("g");
@@ -144,13 +158,16 @@
   // ---------- tooltips
   const tip = $("tip");
   function tipNode(ev, i) { tip.innerHTML = `<b>${esc(A[i].name)}</b><small>influenced by ${inn[i].length} · influenced ${out[i].length}</small>`; tip.style.opacity = 1; moveTip(ev); }
-  function tipLink(ev, e) { const s = S[e.src[0]]; tip.innerHTML = `<b>${esc(A[e.from].name)} ${e.teach ? "taught" : "→"} ${esc(A[e.to].name)}</b><i>“${esc(s.excerpt.length > 180 ? s.excerpt.slice(0, 180) + "…" : s.excerpt)}”</i><small>${e.src.length} source${e.src.length > 1 ? "s" : ""} · click to open</small>`; tip.style.opacity = 1; moveTip(ev); }
+  let tipE = null;
+  function drawTipLink(e) { const s = e.src && S[e.src[0]]; tip.innerHTML = `<b>${esc(A[e.from].name)} ${e.teach ? "taught" : "→"} ${esc(A[e.to].name)}</b>${s ? `<i>“${esc(s.excerpt.length > 180 ? s.excerpt.slice(0, 180) + "…" : s.excerpt)}”</i>` : ""}<small>${e.n} source${e.n > 1 ? "s" : ""} · click to open</small>`; }
+  function tipLink(ev, e) { tipE = e; drawTipLink(e); tip.style.opacity = 1; moveTip(ev); if (!e.src) loadEdge(e).then(() => { if (tipE === e) drawTipLink(e); }).catch(() => {}); }
   function moveTip(ev) { const b = stage.getBoundingClientRect(); let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14; if (x > b.width - 350) x -= 360; tip.style.left = x + "px"; tip.style.top = y + "px"; }
-  function hideTip() { tip.style.opacity = 0; }
+  function hideTip() { tipE = null; tip.style.opacity = 0; }
   const card = $("edge");
   function showEdge(ev, e) {
+    if (!e.src) { const pt = { clientX: ev.clientX, clientY: ev.clientY }; loadEdge(e).then(() => showEdge(pt, e)).catch(() => {}); return; }
     const b = stage.getBoundingClientRect();
-    card.innerHTML = `<button class="x" id="ex" aria-label="Close">✕</button><div class="eyebrow">${e.teach ? "Teacher / mentor" : "Influence"} · ${e.src.length} source${e.src.length > 1 ? "s" : ""}</div>
+    card.innerHTML = `<button class="x" id="ex" aria-label="Close">✕</button><div class="eyebrow">${e.teach ? "Teacher / mentor" : "Influence"} · ${e.n} source${e.n > 1 ? "s" : ""}</div>
       <h2><button class="lnk" data-go="${e.from}">${esc(A[e.from].name)}</button> <span>${e.teach ? "taught" : "→"}</span> <button class="lnk" data-go="${e.to}">${esc(A[e.to].name)}</button></h2>
       ${e.ver.length ? `<div class="confirmed"><div class="eyebrow">Confirmed in the original article</div>${verHTML(e)}</div>` : ""}
       ${e.src.map(k => { const s = S[k]; return `<div class="note"><span class="n">${e.src.indexOf(k) + 1}</span><div><p>“${esc(s.excerpt)}”</p>${srcHTML(s)}</div></div>`; }).join("")}`;
@@ -190,16 +207,19 @@
 
   // ---------- inspector (liner notes)
   const insp = $("insp");
+  let inspMore = 0;
   function inspect(i, more = 0) {
+    inspMore = more;
+    if (!A[i].det) loadArtist(i).then(() => { if (selected === i) inspect(i, inspMore); }).catch(() => { const n = insp.querySelector(".loadsrc"); if (n && selected === i) n.textContent = "Couldn’t load the sources. Check your connection, then select the artist again."; });
     const a = A[i], all = ranked(i), notes = [], noteNo = new Map();
     const inf = all.filter(x => !x.e.teach), tch = all.filter(x => x.e.teach), list = [...inf, ...tch];
     const SHOW = 120, rows = [...inf.slice(0, SHOW), ...tch.slice(0, 40)];
     const nInf = k => (mode === k ? inf : (k === "by" ? inn[i] : out[i]).filter(e => !(e.e || e).teach)).length;
-    rows.forEach(({ e }) => e.src.forEach(s => { if (!noteNo.has(s)) { noteNo.set(s, notes.length + 1); notes.push(s); } }));
+    rows.forEach(({ e }) => (e.src || []).forEach(s => { if (!noteNo.has(s)) { noteNo.set(s, notes.length + 1); notes.push(s); } }));
     const meta = [a.seed ? '<span class="s">Seed</span>' : "", `<span>${a.group ? "Band / group" : "Artist"}</span>`, a.origin ? `<span>${esc(a.origin)}</span>` : "", a.from ? `<span>Since ${a.from}</span>` : ""].join("");
     const showN = notes.slice(0, 60);
-    const edgesOfNote = s => rows.filter(x => x.e.src.includes(s)).map(x => { const [f, t] = mode === "by" ? [A[x.j].name, a.name] : [a.name, A[x.j].name]; return `${f} ${x.e.teach ? "taught" : "→"} ${t}`; });
-    const rowHTML = ({ e, j }) => `<button class="row" data-go="${j}"><span class="nm">${esc(A[j].name)}<sup>${e.src.map(s => noteNo.get(s)).join(",")}</sup></span><small>${esc([A[j].origin, A[j].from].filter(Boolean).join(" · "))}</small><em>${edgeTier(e) !== "C" ? `<b class="tb t${edgeTier(e)}">${edgeTier(e)}</b> ` : ""}${deg[j]}</em></button>`;
+    const edgesOfNote = s => rows.filter(x => (x.e.src || []).includes(s)).map(x => { const [f, t] = mode === "by" ? [A[x.j].name, a.name] : [a.name, A[x.j].name]; return `${f} ${x.e.teach ? "taught" : "→"} ${t}`; });
+    const rowHTML = ({ e, j }) => `<button class="row" data-go="${j}"><span class="nm">${esc(A[j].name)}<sup>${(e.src || []).map(s => noteNo.get(s)).join(",")}</sup></span><small>${esc([A[j].origin, A[j].from].filter(Boolean).join(" · "))}</small><em>${edgeTier(e) !== "C" ? `<b class="tb t${edgeTier(e)}">${edgeTier(e)}</b> ` : ""}${deg[j]}</em></button>`;
     const tchHTML = tch.length ? `<div class="grp"><span>${mode === "by" ? "Teachers &amp; mentors" : "Students"}</span><span>${tch.length}</span></div>` + tch.slice(0, 40).map(rowHTML).join("") : "";
     insp.innerHTML = `<button class="x" id="close" aria-label="Close panel">✕</button>
       <div class="ih"><div class="eyebrow">${meta}</div><h1>${esc(a.name)}</h1>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ""}
@@ -208,8 +228,8 @@
       <div class="tabs" role="tablist"><button role="tab" data-mode="by" aria-selected="${mode === "by"}">Influenced by<span>${nInf("by")}</span></button><button role="tab" data-mode="on" aria-selected="${mode === "on"}">Influenced<span>${nInf("on")}</span></button></div>
       <div class="ib">${list.length ? inf.slice(0, SHOW).map(rowHTML).join("") + (inf.length > SHOW ? `<div class="empty">…and ${inf.length - SHOW} more. Use search to jump to any of them.</div>` : "") + (!inf.length ? `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.</div>` : "") + tchHTML
         : `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.${(mode === "by" ? out[i] : inn[i]).length ? `<button class="btn" id="flip">See ${mode === "by" ? "who it influenced" : "its influences"} (${(mode === "by" ? out[i] : inn[i]).length})</button>` : ""}</div>`}
-        ${(() => { const vr = rows.filter(x => x.e.ver.length); return vr.length ? `<div class="notes"><h3><span>Confirmed in the original articles</span><span>${vr.length}</span></h3>${vr.slice(0, 40).map(({ e, j }) => `<div class="note"><span class="n"><span class="tier t${edgeTier(e)}">${edgeTier(e)}</span></span><div><div class="who">${esc(mode === "by" ? A[j].name + " → " + a.name : a.name + " → " + A[j].name)}</div>${verHTML(e)}</div></div>`).join("")}</div>` : ""; })()}
-        ${showN.length ? `<div class="notes"><h3><span>Notes &amp; sources</span><span>${notes.length}</span></h3>${showN.map((s, k) => { const src = S[s], c = src.cites[0] || {};
+        ${(() => { const vr = rows.filter(x => (x.e.ver || []).length); return vr.length ? `<div class="notes"><h3><span>Confirmed in the original articles</span><span>${vr.length}</span></h3>${vr.slice(0, 40).map(({ e, j }) => `<div class="note"><span class="n"><span class="tier t${edgeTier(e)}">${edgeTier(e)}</span></span><div><div class="who">${esc(mode === "by" ? A[j].name + " → " + a.name : a.name + " → " + A[j].name)}</div>${verHTML(e)}</div></div>`).join("")}</div>` : ""; })()}
+        ${!a.det ? `<div class="notes"><h3><span>Notes &amp; sources</span><span></span></h3><div class="empty loadsrc">Loading sources…</div></div>` : showN.length ? `<div class="notes"><h3><span>Notes &amp; sources</span><span>${notes.length}</span></h3>${showN.map((s, k) => { const src = S[s], c = src.cites[0] || {};
           return `<div class="note"><span class="n">${k + 1}</span><div><p>“${esc(src.excerpt)}”</p><div class="who">${esc(edgesOfNote(s).slice(0, 4).join(" · "))}${edgesOfNote(s).length > 4 ? ` · +${edgesOfNote(s).length - 4}` : ""}</div>
           ${srcHTML(src)}</div></div>`; }).join("")}
           ${notes.length > showN.length ? `<div class="empty">${notes.length - showN.length} more notes. Open a row to see its sources.</div>` : ""}</div>` : ""}
@@ -308,7 +328,7 @@
   syncF();
 
   // ---------- boot
-  const nConf = E.filter(e => e.ver.length).length;
+  const nConf = E.filter(e => e.t).length;
   const nTeach = E.filter(e => e.teach).length;
   $("stats").textContent = `${fmt(A.length)} artists · ${fmt(E.length - nTeach)} sourced influences${nTeach ? ` · ${fmt(nTeach)} teacher links` : ""}${nConf ? ` · ${fmt(nConf)} confirmed in original articles` : ""}`;
   seedLayout(); center(); render(0.6); sim.tick(160); tick(); setMode("by");

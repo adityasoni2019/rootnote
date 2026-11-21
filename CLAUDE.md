@@ -18,11 +18,12 @@ Working name: **Rootnote** (a music term, plus *roots*/ancestry, plus *note* as 
 - Mockups in `design/concepts/` use **illustrative placeholder relationships**, not verified data. Never copy them into `data/`.
 - Front-end only for now. Static JSON in `data/` is the database. A backend is Phase 3+ and only if needed.
 - Keep the progress log current so the next session doesn't have to redo work.
+- **App data is lazy-loaded. Always.** The only way to update what the app shows is `node scripts/build.mjs`, which writes `app/data/core.js` (first paint: names, origins, link counts) and `app/data/d/<bucket>.json` (genres, links out, excerpts, verified passages) via `scripts/lazy.mjs`. Never write a monolithic bundle or put excerpts in core. `validate.mjs` fails if `app/data.js` exists, core.js passes its size budget, or shards are missing. A new field the inspector needs goes in the shards; a new field the canvas or search needs on first paint goes in core (mind the budget).
 
 ## Commands
 ```
 node scripts/crawl.mjs 2 1400   # BFS from data/seeds.json: expand pages up to depth 2, max 1400 pages (resumable, cached)
-node scripts/build.mjs          # crawl output + data/curation.json -> data/{artists,influences,sources}.json + app/data.js
+node scripts/build.mjs          # crawl output + data/curation.json -> data/{artists,influences,sources}.json + app/data/ (lazy: core.js + d/<bucket>.json)
 node scripts/validate.mjs       # schema + integrity checks (exit 1 on error)
 node scripts/test-extract.mjs   # direction-rule regression tests. Run after ANY change to extract.mjs; add a case for every bug found in an audit
 node scripts/serve.mjs          # THE APP: http://localhost:5173 (no-cache; reload to see new builds)
@@ -49,6 +50,6 @@ data/                     ← the dataset (JSON). Source of truth.
   curation.json           ← manual rejects (edges/artists) applied by build.mjs
   cache/                  ← wikitext cache + crawl state (not committed; regenerable)
 scripts/                  ← wiki.mjs (API + cache), extract.mjs (rules), crawl.mjs, build.mjs, validate.mjs
-app/                      ← THE APP: index.html, styles.css, app.js, data.js (generated)
+app/                      ← THE APP: index.html, styles.css, app.js, data/ (generated, lazy-loaded: core.js on first paint, d/<bucket>.json on click)
 design/concepts/          ← 15 look-and-feel concepts (index.html is the gallery); the picks were 01, 02 and 04
 ```

@@ -3,6 +3,6 @@
   publish = "dist"
 
 [[headers]]
-  for = "/data.js"
+  for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=300"

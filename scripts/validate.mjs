@@ -25,5 +25,20 @@ for (const s of S) {
 const tiers = {}; E.forEach(e => tiers[e.tier] = (tiers[e.tier] || 0) + 1);
 console.log(`artists ${A.length} · influences ${E.length} · sources ${S.length} · tiers ${JSON.stringify(tiers)} · seeds ${A.filter(a => a.isSeed).length}`);
 if (warn.length) console.log("warnings:\n  " + warn.slice(0, 20).join("\n  ") + (warn.length > 20 ? `\n  …${warn.length - 20} more` : ""));
+{ // lazy-loading compliance: build.mjs must have written app/data/core.js + shards, never a monolithic bundle
+  const { CORE_BUDGET_KB, BUCKET } = await import("./lazy.mjs");
+  const appData = new URL("../app/data/", import.meta.url).pathname;
+  if (fs.existsSync(new URL("../app/data.js", import.meta.url).pathname)) errs.push("app/data.js exists: the monolithic bundle is retired. Run node scripts/build.mjs (it writes app/data/ lazily)");
+  const coreF = appData + "core.js";
+  if (!fs.existsSync(coreF)) errs.push("app/data/core.js missing: run node scripts/build.mjs");
+  else {
+    const kb = fs.statSync(coreF).size / 1024;
+    if (kb > CORE_BUDGET_KB) errs.push(`app/data/core.js is ${Math.round(kb)} KB, over the ${CORE_BUDGET_KB} KB first-load budget: move fields into the lazy shards (scripts/lazy.mjs)`);
+    const core = JSON.parse(fs.readFileSync(coreF, "utf8").replace(/^[\s\S]*?window\.ROOTNOTE=/, "").replace(/;\s*$/, ""));
+    if (core.a.length !== A.length) errs.push(`app/data/core.js has ${core.a.length} artists but data/artists.json has ${A.length}: rebuild`);
+    const need = Math.ceil(core.a.length / (core.bucket || BUCKET));
+    for (let b = 0; b < need; b++) if (!fs.existsSync(appData + "d/" + b + ".json")) { errs.push(`app/data/d/${b}.json missing: rebuild`); break; }
+  }
+}
 if (errs.length) { console.log("ERRORS:\n  " + errs.slice(0, 40).join("\n  ")); process.exit(1); }
 console.log("OK");
