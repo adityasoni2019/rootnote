@@ -66,7 +66,7 @@
     COL = { fam: (GEN ? GEN.FAM : []).map(f => v("--g-" + f.tok)), ink: v("--ink"), ink2: v("--ink2"), mu: v("--mu"), fa: v("--fa"), paper: v("--paper"), paper2: v("--paper2"),
       panel: v("--panel"), panel2: v("--panel2"), rule: v("--rule"), acc: v("--acc"), dot: v("--dot"), node: v("--node") };
   }
-  const famVar = f => `var(--g-${GEN.FAM[f].tok})`;
+  const famVar = f => f >= 0 && GEN.FAM[f] ? `var(--g-${GEN.FAM[f].tok})` : "var(--mu)"; // unmapped genres are drawn neutral
   new MutationObserver(() => { if (GEN) { colors(); V[RN.view]?.redraw?.(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (GEN) { colors(); V[RN.view]?.redraw?.(); } });
 
@@ -390,7 +390,7 @@
       el,
       show(opt = {}) {
         if (!ready) { const ld = loading(el, "Gathering every genre…<small>first open only</small>");
-          loadGenre().then(() => { init(); ld.hidden = true; this.show(opt); }).catch(err => { ld.innerHTML = `Couldn’t load the genre data.<small>${esc(err.message)} · try again</small>`; }); return; }
+          loadGenre().then(() => { init(); ld.hidden = true; this.show(opt); }).catch(err => { console.error(err); ld.hidden = false; ld.innerHTML = `Couldn’t load the genre data.<small>${esc(err.message)} · try again</small>`; }); return; }
         cv.size(); colors();
         if (opt.genre != null) { const g = GEN.byName.get(nrm(opt.genre)); if (g != null) { setFocus({ g }); return; } }
         if (opt.family != null) { const f = GEN.FAM.findIndex(F => nrm(F.name) === nrm(opt.family)); if (f >= 0) { setFocus({ f }); return; } }
@@ -531,7 +531,7 @@
       el,
       show(opt = {}) {
         if (!ready) { const ld = loading(el, "Measuring the river…");
-          loadGenre().then(() => { colors(); ready = true; ld.hidden = true; this.show(opt); }).catch(err => { ld.innerHTML = `Couldn’t load the genre data.<small>${esc(err.message)}</small>`; }); return; }
+          loadGenre().then(() => { colors(); ready = true; ld.hidden = true; this.show(opt); }).catch(err => { console.error(err); ld.hidden = false; ld.innerHTML = `Couldn’t load the genre data.<small>${esc(err.message)}</small>`; }); return; }
         if (opt.from != null) S.left = GEN.FAM.findIndex(F => nrm(F.name) === nrm(opt.from));
         if (opt.into != null) S.right = GEN.FAM.findIndex(F => nrm(F.name) === nrm(opt.into));
         render();
@@ -752,7 +752,7 @@
       el,
       show(opt = {}) {
         if (!ready) { const ld = loading(el, "Unfolding the map…<small>first open only</small>");
-          Promise.all([loadGeo(), loadTopo()]).then(([, t]) => { TOPO = t; init(); ld.hidden = true; this.show(opt); }).catch(err => { ld.innerHTML = `Couldn’t load the map.<small>${esc(err.message)}</small>`; }); return; }
+          Promise.all([loadGeo(), loadTopo()]).then(([, t]) => { TOPO = t; init(); ld.hidden = true; this.show(opt); }).catch(err => { console.error(err); ld.hidden = false; ld.innerHTML = `Couldn’t load the map.<small>${esc(err.message)}</small>`; }); return; }
         cv.size(); colors(); project();
         if (opt.artist != null) { this.pick(opt.artist); return; }
         if (opt.place != null) { const p = GEO.P.filter(p => nrm(p.name) === nrm(opt.place)).sort((a, b) => b.arts.length - a.arts.length)[0]; if (p) { selPlace(p.k); return; } }
