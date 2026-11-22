@@ -142,6 +142,7 @@
       g.select(".more").attr("r", r(d.i) + 4.5).style("display", hidden ? null : "none");
       g.select(".cnt").attr("x", -(r(d.i) + 6)).attr("y", -(r(d.i) + 3)).attr("text-anchor", "end").text(hidden && (d.i === focus || A[d.i].seed) ? "+" + hidden : "");
       g.select(".lab").attr("x", r(d.i) + 6);
+      const gc = RN.nodeColor && RN.nodeColor(d.i); g.classed("gc", !!gc); g.select(".c").style("--gc", gc || null);
     });
     gLinks.selectAll("path.link").each(function (d) {
       const on = focus != null && (d.e.from === focus || d.e.to === focus), dirOn = on && (mode === "by" ? d.e.to === focus : d.e.from === focus);
@@ -190,7 +191,7 @@
     const more = expand(i);
     render();
     inspect(i, more);
-    try { history.replaceState(null, "", "#" + encodeURIComponent(A[i].name)); } catch (e) {}
+    if (RN.view === "graph") try { history.replaceState(null, "", "#" + encodeURIComponent(A[i].name)); } catch (e) {}
     if (opts.pan !== false) panTo(i);
   }
   function panTo(i) {
@@ -203,6 +204,7 @@
     document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
     $("hint").innerHTML = m === "by" ? "Click any artist to reveal <b>who influenced them</b>" : "Click any artist to reveal <b>who they influenced</b>";
     if (selected != null) { const more = expand(selected); render(0.5); inspect(selected, more); } else paint();
+    RN.onMode.forEach(f => f(m));
   }
 
   // ---------- inspector (liner notes)
@@ -216,14 +218,14 @@
     const SHOW = 120, rows = [...inf.slice(0, SHOW), ...tch.slice(0, 40)];
     const nInf = k => (mode === k ? inf : (k === "by" ? inn[i] : out[i]).filter(e => !(e.e || e).teach)).length;
     rows.forEach(({ e }) => (e.src || []).forEach(s => { if (!noteNo.has(s)) { noteNo.set(s, notes.length + 1); notes.push(s); } }));
-    const meta = [a.seed ? '<span class="s">Seed</span>' : "", `<span>${a.group ? "Band / group" : "Artist"}</span>`, a.origin ? `<span>${esc(a.origin)}</span>` : "", a.from ? `<span>Since ${a.from}</span>` : ""].join("");
+    const meta = [a.seed ? '<span class="s">Seed</span>' : "", `<span>${a.group ? "Band / group" : "Artist"}</span>`, a.origin ? `<button class="eyl" data-atlas="${i}" title="Show on the Atlas">${esc(a.origin)}</button>` : "", a.from ? `<span>Since ${a.from}</span>` : ""].join("");
     const showN = notes.slice(0, 60);
     const edgesOfNote = s => rows.filter(x => (x.e.src || []).includes(s)).map(x => { const [f, t] = mode === "by" ? [A[x.j].name, a.name] : [a.name, A[x.j].name]; return `${f} ${x.e.teach ? "taught" : "→"} ${t}`; });
     const rowHTML = ({ e, j }) => `<button class="row" data-go="${j}"><span class="nm">${esc(A[j].name)}<sup>${(e.src || []).map(s => noteNo.get(s)).join(",")}</sup></span><small>${esc([A[j].origin, A[j].from].filter(Boolean).join(" · "))}</small><em>${edgeTier(e) !== "C" ? `<b class="tb t${edgeTier(e)}">${edgeTier(e)}</b> ` : ""}${deg[j]}</em></button>`;
     const tchHTML = tch.length ? `<div class="grp"><span>${mode === "by" ? "Teachers &amp; mentors" : "Students"}</span><span>${tch.length}</span></div>` + tch.slice(0, 40).map(rowHTML).join("") : "";
     insp.innerHTML = `<button class="x" id="close" aria-label="Close panel">✕</button>
       <div class="ih"><div class="eyebrow">${meta}</div><h1>${esc(a.name)}</h1>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ""}
-        ${a.genres ? `<div class="chips">${a.genres.split(", ").map(g => `<span class="chip">${esc(g.toLowerCase())}</span>`).join("")}</div>` : ""}
+        ${a.genres ? `<div class="chips">${a.genres.split(", ").map(g => `<button class="chip" data-genre="${esc(g)}" title="Open ${esc(g.toLowerCase())} in Genres">${esc(g.toLowerCase())}</button>`).join("")}</div>` : ""}
         <div class="acts"><button class="btn pri" id="rev">${more ? `Reveal all ${list.length}` : expanded[mode].has(i) ? "Revealed on canvas" : "Reveal on canvas"}</button><button class="btn" id="hide">Hide what it revealed</button>${a.wiki ? `<a class="btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(a.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikipedia ↗</a>` : a.qid ? `<a class="btn" href="https://www.wikidata.org/wiki/${a.qid}" target="_blank" rel="noopener">Wikidata ↗</a>` : ""}</div></div>
       <div class="tabs" role="tablist"><button role="tab" data-mode="by" aria-selected="${mode === "by"}">Influenced by<span>${nInf("by")}</span></button><button role="tab" data-mode="on" aria-selected="${mode === "on"}">Influenced<span>${nInf("on")}</span></button></div>
       <div class="ib">${list.length ? inf.slice(0, SHOW).map(rowHTML).join("") + (inf.length > SHOW ? `<div class="empty">…and ${inf.length - SHOW} more. Use search to jump to any of them.</div>` : "") + (!inf.length ? `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.</div>` : "") + tchHTML
@@ -239,6 +241,8 @@
     $("rev").onclick = () => { expand(i, mode, true); render(0.5); inspect(i, 0); };
     $("hide").onclick = () => { collapse(i); render(0.4); inspect(i, 0); };
     insp.querySelectorAll("[role=tab]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+    insp.querySelectorAll("[data-genre]").forEach(b => b.onclick = () => RN.go && RN.go("genres", { genre: b.dataset.genre, artist: i }));
+    insp.querySelectorAll("[data-atlas]").forEach(b => b.onclick = () => RN.go && RN.go("atlas", { artist: i }));
     if ($("flip")) $("flip").onclick = () => setMode(mode === "by" ? "on" : "by");
     insp.querySelectorAll("[data-go]").forEach(b => {
       const j = +b.dataset.go;
@@ -266,7 +270,7 @@
     res.innerHTML = hits.length ? hits.map((i, k) => `<button role="option" aria-selected="${k === cur}" data-i="${i}"><b>${esc(A[i].name)}</b><small>${esc([A[i].desc || (A[i].group ? "Band" : "Artist"), A[i].origin].filter(Boolean).join(" · "))}</small><em>${deg[i]} links</em></button>`).join("") : `<div class="none">No artist called “${esc(s)}” yet.</div>`;
     res.hidden = false;
   }
-  function pick(i) { res.hidden = true; q.value = ""; q.blur(); select(i, { near: selected ?? undefined }); }
+  function pick(i) { res.hidden = true; q.value = ""; q.blur(); if (RN.view !== "graph" && RN.onPick) { RN.onPick(i); return; } select(i, { near: selected ?? undefined }); }
   q.addEventListener("input", () => search(q.value));
   q.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); cur = (cur + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % Math.max(hits.length, 1); res.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === cur)); }
@@ -281,7 +285,7 @@
   $("zin").onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.3);
   $("zout").onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.3);
   $("fit").onclick = fit;
-  $("reset").onclick = () => { vis.clear(); expanded.by.clear(); expanded.on.clear(); selected = null; seedLayout(); render(0.9); insp.classList.add("closed"); center(); try { history.replaceState(null, "", location.pathname); } catch (e) {} };
+  $("reset").onclick = () => { if (RN.view !== "graph" && RN.go) RN.go("graph"); vis.clear(); expanded.by.clear(); expanded.on.clear(); selected = null; seedLayout(); render(0.9); insp.classList.add("closed"); center(); try { history.replaceState(null, "", location.pathname); } catch (e) {} };
   $("theme").onclick = () => { const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; root.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("rootnote-theme", root.dataset.theme); } catch (e) {} };
   try { const t = localStorage.getItem("rootnote-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   function fit() {
@@ -295,7 +299,7 @@
     if (e.target === q) return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" || e.key === "/") { e.preventDefault(); q.focus(); }
     else if (e.key.toLowerCase() === "d") setMode(mode === "by" ? "on" : "by");
-    else if (e.key.toLowerCase() === "f") fit();
+    else if (e.key.toLowerCase() === "f") { if (RN.view !== "graph" && RN.lensFit) RN.lensFit(); else fit(); }
     else if (e.key === "Escape") { if (!card.hidden) { card.hidden = true; return; } selected = null; paint(); insp.classList.add("closed"); }
   });
   function seedLayout() {
@@ -327,12 +331,16 @@
   try { showF(localStorage.getItem("rootnote-forces-open") === "1"); } catch (e) { showF(false); }
   syncF();
 
+  // ---------- shared with lens.js (Genres, River and Atlas views). The graph never depends on it.
+  const RN = window.RN = { A, E, inn, out, deg, fmt, esc, norm, built: R.built, view: "graph", onMode: [], onPick: null, lensFit: null, nodeColor: null, go: null,
+    get mode() { return mode; }, setMode, select, loadArtist, repaint: () => paint(), showEdge, isOnCanvas: i => vis.has(i) };
+
   // ---------- boot
   const nConf = E.filter(e => e.t).length;
   const nTeach = E.filter(e => e.teach).length;
   $("stats").textContent = `${fmt(A.length)} artists · ${fmt(E.length - nTeach)} sourced influences${nTeach ? ` · ${fmt(nTeach)} teacher links` : ""}${nConf ? ` · ${fmt(nConf)} confirmed in original articles` : ""}`;
   seedLayout(); center(); render(0.6); sim.tick(160); tick(); setMode("by");
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h) { const i = A.findIndex(a => a.name === h); if (i >= 0) setTimeout(() => select(i), 300); }
+  if (h && h[0] !== "/") { const i = A.findIndex(a => a.name === h); if (i >= 0) setTimeout(() => select(i), 300); } // "#/genres", "#/river", "#/atlas" belong to lens.js
   addEventListener("resize", () => sim.alpha(0.2).restart());
 })();

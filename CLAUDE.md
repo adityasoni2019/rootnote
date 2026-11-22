@@ -15,6 +15,7 @@ Working name: **Rootnote** (a music term, plus *roots*/ancestry, plus *note* as 
 - **Never invent a fact, quote, URL, date, or relationship.** If a source can't be found and opened, the edge doesn't exist. Leave it out, or put it in `data/frontier.json` as `unverified` (never shown in the UI).
 - Every `influence` record needs at least one `sourceId`, and every source needs a URL that was actually fetched during research. Store the verbatim excerpt that supports the claim.
 - **No generations in the UI.** The product is a node graph: click to reveal links in the chosen direction (Influenced by / Influenced).
+- **Lens views sit on top of the graph and never change it.** Genres, River and Atlas live in `app/lens.js` + `app/lens.css`. They talk to the graph only through `window.RN` (set at the end of `app.js`). Genre families are defined in `scripts/genres.mjs`: fix taxonomy there, never in the app.
 - Mockups in `design/concepts/` use **illustrative placeholder relationships**, not verified data. Never copy them into `data/`.
 - Front-end only for now. Static JSON in `data/` is the database. A backend is Phase 3+ and only if needed.
 - Keep the progress log current so the next session doesn't have to redo work.
@@ -32,6 +33,8 @@ node scripts/wikidata.mjs       # Wikidata "influenced by" (P737) statements tha
 node scripts/verify.mjs         # open every cited article on the web (archive fallback); confirm claims verbatim -> tier A/B
 node scripts/research.mjs --lane=yt|web   # open-web research: YouTube transcripts / Brave search -> verbatim claims (resumable)
 node scripts/manual.mjs         # resolve hand-researched claims in data/manual.json (use scripts/grab.mjs <url> names... to find verbatim sentences)
+node scripts/places.mjs         # Wikidata place of formation / birth + coordinates for every artist (Atlas view; resumable)
+node scripts/wdgenres.mjs       # Wikidata genres for artists whose infobox lists none (resumable)
 node scripts/coverage.mjs       # where the graph is thin
 node scripts/discover.mjs       # EXPERIMENTAL, not merged: new links from opened articles (audit was ~45% wrong; needs work)
 ```
@@ -50,6 +53,8 @@ data/                     ← the dataset (JSON). Source of truth.
   curation.json           ← manual rejects (edges/artists) applied by build.mjs
   cache/                  ← wikitext cache + crawl state (not committed; regenerable)
 scripts/                  ← wiki.mjs (API + cache), extract.mjs (rules), crawl.mjs, build.mjs, validate.mjs
-app/                      ← THE APP: index.html, styles.css, app.js, data/ (generated, lazy-loaded: core.js on first paint, d/<bucket>.json on click)
+app/                      ← THE APP: index.html, styles.css, app.js (graph), lens.js + lens.css (Genres / River / Atlas views),
+                            vendor/ (Natural Earth country shapes), data/ (generated, lazy: core.js on first paint, d/<bucket>.json on click,
+                            genre.json + geo.json when a lens view opens)
 design/concepts/          ← 15 look-and-feel concepts (index.html is the gallery); the picks were 01, 02 and 04
 ```

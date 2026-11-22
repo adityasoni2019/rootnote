@@ -17,7 +17,14 @@ IDs are **kebab-case slugs** of the canonical name (`cigarettes-after-sex`, `the
     "origin": "El Paso, Texas, US",      // free text, optional
     "activeFrom": 2008,                  // year, optional (used by timeline layouts)
     "activeTo": null,                    // null if still active
-    "genres": ["dream pop", "ambient pop"],
+    "genres": ["dream pop", "ambient pop"],  // infobox order (most defining first)
+    "genresFrom": "wikidata",            // only present when the infobox had none and genres came from Wikidata P136
+    "genreFamily": "Rock & indie",       // one of the 15 families in scripts/genres.mjs, or null when untagged
+    "place": {                           // where the band formed (P740) or the artist was born (P19), from Wikidata; null if unknown
+      "name": "El Paso", "lat": 31.759, "lon": -106.487,
+      "country": "United States", "countryId": "Q30", "wikidata": "Q16562",
+      "basis": "formed"                  // formed | born | country (only the country is known)
+    },
     "ids": {                             // external identifiers, all optional; used to dedupe and link out
       "musicbrainz": "…",
       "wikidata": "Q…",
@@ -122,3 +129,9 @@ One sentence often supports many edges (lists of influences), so a source is sha
 3. Every source has `url`, `type`, `outlet`, and `excerpt`. `url` is https.
 4. Artist IDs are unique. Flag possible duplicates (same wikidata/musicbrainz ID, or very similar names).
 5. Recompute `tier`, and print counts by generation and tier.
+
+
+## Lens data (Genres, River, Atlas views)
+`scripts/genres.mjs` folds the 2,500+ raw genre spellings into canonical genres and 15 families. A compound genre belongs to its head noun ("blues rock" is rock, "jazz rap" is hip hop), with explicit overrides where lineage says otherwise (dream pop and jangle pop are indie-rock lineage). An artist's family is a vote over its genres, where earlier tags weigh more.
+`scripts/places.mjs` (Wikidata coordinates, cached in `data/cache/places.json`) and `scripts/wdgenres.mjs` (`data/cache/wdgenres.json`) are resumable. `build.mjs` reads both caches. Places and genres are facts about an artist, not influence claims, so they need no edge source. They are still never invented: each comes from a Wikidata statement.
+The app gets them as two lazy files, `app/data/genre.json` and `app/data/geo.json` (format in `scripts/lazy.mjs`), fetched only when a lens view opens. They never go in `core.js`.

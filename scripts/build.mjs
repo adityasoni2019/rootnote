@@ -5,6 +5,10 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const st = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache/crawl.json"), "utf8"));
 import { conceptDesc } from "./extract.mjs";
 import { writeLazy } from "./lazy.mjs";
+import { FAMILIES, canon, familyOf, primaryFamily } from "./genres.mjs";
+const readCache = f => { const p = path.join(ROOT, "data/cache", f); try { return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; } catch (e) { console.log(f, "unreadable, skipped"); return null; } };
+const PLACES = readCache("places.json")?.byQid || {};   // scripts/places.mjs (Wikidata P740 / P19, coordinates, current country)
+const WDGEN = readCache("wdgenres.json")?.byQid || {};  // scripts/wdgenres.mjs (Wikidata P136), used only when the infobox gave no genres
 // album articles (scripts/albums.mjs): same claim shape and the same reference rule as the artist crawl
 { const af = path.join(ROOT, "data/cache/albums.json"); if (fs.existsSync(af)) { try { const al = JSON.parse(fs.readFileSync(af, "utf8")); for (const [t, a] of Object.entries(al.artists || {})) if (!st.artists[t]) st.artists[t] = a; st.claims.push(...(al.claims || [])); } catch (e) { console.log("albums.json unreadable, skipped"); } } }
 for (const [t, a] of Object.entries(st.artists)) if (a.isArtist && conceptDesc(a.shortDesc || "")) delete st.artists[t]; // concept pages caught after the fact
@@ -107,8 +111,14 @@ const used = new Set(); for (const e of edges.values()) { used.add(e.from); used
 Object.entries(st.artists).forEach(([t, a]) => a.seed && used.add(t));
 const idOf = {}, taken = new Set();
 for (const t of [...used].sort()) { const nm = st.artists[t].noWiki ? st.artists[t].label : display(t); let id = slug(nm); if (taken.has(id)) id = slug(t); let k = 2; while (taken.has(id)) id = slug(t) + "-" + k++; taken.add(id); idOf[t] = id; }
-const artists = [...used].map(t => { const a = st.artists[t]; return {
-  id: idOf[t], name: a.noWiki ? a.label : display(t), wikiTitle: a.noWiki ? null : t, kind: a.kind, description: a.shortDesc || null, origin: a.origin, activeFrom: a.activeFrom, genres: a.genres,
+const COUNTRY = { "United States of America": "United States", "People's Republic of China": "China", "Kingdom of the Netherlands": "Netherlands", "Kingdom of Denmark": "Denmark", "Russian Federation": "Russia", "Republic of Ireland": "Ireland", "State of Palestine": "Palestine", "Kingdom of Norway": "Norway", "Republic of the Congo": "Congo", "Democratic Republic of the Congo": "DR Congo", "Czech Republic": "Czechia" };
+const artists = [...used].map(t => { const a = st.artists[t], q = a.wikidata, pl = q && PLACES[q];
+  const infobox = (a.genres || []).length, genres = infobox ? a.genres : (q && WDGEN[q]) || [];
+  return {
+  id: idOf[t], name: a.noWiki ? a.label : display(t), wikiTitle: a.noWiki ? null : t, kind: a.kind, description: a.shortDesc || null, origin: a.origin, activeFrom: a.activeFrom, genres,
+  ...(!infobox && genres.length ? { genresFrom: "wikidata" } : {}),
+  genreFamily: (() => { const f = primaryFamily(genres); return f >= 0 ? FAMILIES[f][0] : null; })(),
+  place: pl ? { name: pl.name, lat: +pl.lat.toFixed(3), lon: +pl.lon.toFixed(3), country: COUNTRY[pl.country] || pl.country, countryId: pl.cq, wikidata: pl.p, basis: pl.prec === "country" || pl.p === pl.cq ? "country" : pl.prop === "P740" ? "formed" : "born" } : null,
   ids: { wikidata: a.wikidata || null }, isSeed: !!a.seed, research: { status: st.done[t] ? "done" : "leaf", lastResearched: st.done[t] ? today : null } }; })
   .sort((a, b) => a.name.localeCompare(b.name));
 const verFile = path.join(ROOT, "data/cache/verify.json");
@@ -136,6 +146,20 @@ const bundle = {
   e: influences.map(e => [ai[e.from], ai[e.to], e.sourceIds.map(s => si[s]), e.verified.map(v => [v.excerpt, v.url, v.outlet, v.tier]), e.rel === "teacher" ? 1 : 0]), // [5th] 1 = teacher/mentor link
   s: srcList.map(s => [s.title, s.section || "", s.excerpt, s.cites.map(c => [c.outlet || "", c.title || "", c.date || "", c.url || "", c.archiveUrl || "", c.author || "", c.note || ""]), s.citeAttached === "paragraph" ? 1 : 0, s.kind === "wikidata" ? "wd" : s.kind === "yt" ? "yt" : s.kind === "web" ? "web" : "wp", s.url, s.verified || null])
 };
+// ---- lens data (Genres / River / Atlas views): loaded only when one of those views opens
+{ const gIdx = new Map(), G = [];
+  const aG = artists.map(a => { const ids = []; for (const t of a.genres || []) { const c = canon(t); if (!c) continue; let k = gIdx.get(c);
+    if (k == null) { k = G.length; gIdx.set(c, k); G.push({ c, fam: familyOf(c), n: 0, forms: {} }); }
+    if (!ids.includes(k)) { ids.push(k); G[k].n++; const f = String(t).replace(/&nbsp;/g, " ").trim(); G[k].forms[f] = (G[k].forms[f] || 0) + 1; } } return ids; });
+  const order = G.map((g, k) => k).sort((x, y) => G[y].n - G[x].n), remap = new Array(G.length); order.forEach((k, r) => remap[k] = r);
+  const nice = g => { const f = Object.entries(g.forms).sort((x, y) => y[1] - x[1])[0][0]; return f.charAt(0).toUpperCase() + f.slice(1); };
+  bundle.genre = { fam: FAMILIES, g: order.map(k => [nice(G[k]), G[k].fam, G[k].n]), a: aG.map(ids => ids.map(k => remap[k])), pf: artists.map(a => a.genreFamily ? FAMILIES.findIndex(f => f[0] === a.genreFamily) : -1),
+    wd: artists.map(a => a.genresFrom === "wikidata" ? 1 : 0) };
+  const pIdx = new Map(), P = [], cIdx = new Map(), C = [];
+  const aP = artists.map(a => { const p = a.place; if (!p) return -1; let c = cIdx.get(p.countryId); if (c == null) { c = C.length; cIdx.set(p.countryId, c); C.push([p.country, p.countryId]); }
+    const key = p.basis === "country" ? "c:" + p.countryId : p.wikidata; let k = pIdx.get(key);
+    if (k == null) { k = P.length; pIdx.set(key, k); P.push([p.basis === "country" ? p.country : p.name, p.lon, p.lat, c, p.basis === "country" ? 1 : 0, p.wikidata]); } return k; });
+  bundle.geo = { c: C, p: P, a: aP, basis: artists.map(a => a.place ? ({ formed: 1, born: 2, country: 3 })[a.place.basis] : 0) }; }
 fs.rmSync(path.join(ROOT, "app/data.js"), { force: true }); // retired monolithic bundle
 const lazy = writeLazy(bundle, path.join(ROOT, "app/data"));
 const deg = {}; influences.forEach(e => { deg[e.from] = (deg[e.from] || 0) + 1; deg[e.to] = (deg[e.to] || 0) + 1; });

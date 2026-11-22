@@ -37,6 +37,9 @@ if (warn.length) console.log("warnings:\n  " + warn.slice(0, 20).join("\n  ") + 
     const core = JSON.parse(fs.readFileSync(coreF, "utf8").replace(/^[\s\S]*?window\.ROOTNOTE=/, "").replace(/;\s*$/, ""));
     if (core.a.length !== A.length) errs.push(`app/data/core.js has ${core.a.length} artists but data/artists.json has ${A.length}: rebuild`);
     const need = Math.ceil(core.a.length / (core.bucket || BUCKET));
+    const { LENS_FILES } = await import("./lazy.mjs");
+    for (const f of LENS_FILES) { if (!fs.existsSync(appData + f)) errs.push(`app/data/${f} missing: rebuild`); else { const L = JSON.parse(fs.readFileSync(appData + f, "utf8")); if (L.a.length !== core.a.length) errs.push(`app/data/${f} covers ${L.a.length} artists, core has ${core.a.length}: rebuild`); } }
+    if (/genre|geo|"pf"/.test(fs.readFileSync(coreF, "utf8").slice(0, 400))) errs.push("lens data leaked into core.js");
     for (let b = 0; b < need; b++) if (!fs.existsSync(appData + "d/" + b + ".json")) { errs.push(`app/data/d/${b}.json missing: rebuild`); break; }
   }
 }

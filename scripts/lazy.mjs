@@ -7,10 +7,15 @@
 // app/data/d/<b>.json    fetched on demand, b = floor(artistIndex / bucket). Holds everything the inspector and the
 //   evidence card need for those artists: { a: {i: [genres, wikiTitle, qid]}, e: {k: [srcIdx[], verified[]]}, s: {srcIdx: source} }
 //   Every edge appears in the shard of BOTH its endpoints, so one fetch covers a whole inspector panel.
+// app/data/genre.json    fetched when the Genres or River view opens (or "Colour: genre" is switched on):
+//   { fam: [[name, token]], g: [[displayName, familyIdx, nArtists]] (most used first), a: [[genreIdx...] per artist], pf: [primary family per artist, -1 = untagged], wd: [1 = genres from Wikidata] }
+// app/data/geo.json      fetched when the Atlas view opens:
+//   { c: [[country, qid]], p: [[place, lon, lat, countryIdx, countryLevel(0/1), placeQid]], a: [placeIdx per artist, -1 = unknown], basis: [0 none, 1 formed, 2 born, 3 country only] }
 import fs from "node:fs";
 import path from "node:path";
 export const BUCKET = 16;
 export const CORE_BUDGET_KB = 6000; // validate.mjs fails the build if core.js grows past this (raw, before gzip)
+export const LENS_FILES = ["genre.json", "geo.json"]; // validate.mjs requires these (lazy, never on first paint)
 
 export function writeLazy(bundle, dir) {
   fs.rmSync(dir, { recursive: true, force: true });
@@ -30,6 +35,7 @@ export function writeLazy(bundle, dir) {
       for (const si of x[2]) sh.s[si] = s[si];
     }
   });
+  for (const k of ["genre", "geo"]) if (bundle[k]) fs.writeFileSync(path.join(dir, k + ".json"), JSON.stringify(bundle[k]));
   let maxKB = 0;
   shards.forEach((sh, b) => { const t = JSON.stringify(sh); maxKB = Math.max(maxKB, t.length / 1024); fs.writeFileSync(path.join(dir, "d", b + ".json"), t); });
   return { coreKB: Math.round(fs.statSync(path.join(dir, "core.js")).size / 1024), shards: nb, maxShardKB: Math.round(maxKB) };

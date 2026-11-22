@@ -3,9 +3,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="lens.css">
 <div class="app">
   <header class="bar">
     <div class="mark"><b>Root<i>note</i></b><span id="stats"></span></div>
+    <nav class="views" role="tablist" aria-label="View">
+      <button data-view="graph" role="tab" aria-selected="true" title="The influence graph">Graph</button>
+      <button data-view="genres" role="tab" aria-selected="false" title="Every artist clustered by genre">Genres</button>
+      <button data-view="river" role="tab" aria-selected="false" title="How genres borrow from each other">River</button>
+      <button data-view="atlas" role="tab" aria-selected="false" title="Where artists come from and how influence travelled">Atlas</button>
+    </nav>
     <div class="dir" role="group" aria-label="Link direction">
       <button data-mode="by" aria-pressed="true" title="Show who influenced the selected artist (D)">← Influenced by</button>
       <button data-mode="on" aria-pressed="false" title="Show who the selected artist influenced (D)">Influenced →</button>
@@ -19,14 +26,16 @@
       <div class="hint" id="hint">Click any artist to reveal <b>who influenced them</b></div>
       <div class="tip" id="tip"></div>
       <div class="edgecard" id="edge" role="dialog" aria-label="Influence evidence" hidden></div>
-      <div class="ctrls"><div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="ftog" aria-expanded="false" aria-controls="forces" title="Tune spacing and density">Forces</button></div>
+      <div class="ctrls"><div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="fit">Fit</button><button id="ftog" aria-expanded="false" aria-controls="forces" title="Tune spacing and density">Forces</button><button id="gcol" aria-pressed="false" title="Colour artists by genre family">Genre colour</button></div>
         <div class="legend"><span><i class="lseed"></i>seed</span><span><i class="lnode"></i>artist, sized by links</span><span><i class="lmore"></i>more to reveal</span></div></div>
       <div class="forces" id="forces" role="group" aria-label="Graph forces" hidden></div>
       <div class="vis" id="vis"></div>
     </div>
+    <div class="lens" id="lens" hidden></div>
     <aside class="insp closed" id="insp" aria-label="Artist details"></aside>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="data/core.js"></script>
 <script src="app.js"></script>
+<script src="lens.js"></script>
