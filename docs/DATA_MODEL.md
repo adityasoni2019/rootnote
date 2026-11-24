@@ -49,6 +49,8 @@ IDs are **kebab-case slugs** of the canonical name (`cigarettes-after-sex`, `the
     "id": "inf-red-house-painters--cigarettes-after-sex",
     "from": "red-house-painters",        // the influencer (upstream, parent)
     "to": "cigarettes-after-sex",        // the influenced (downstream, child)
+    "rel": "influence",                  // always "influence": teachers count as influences (user decision 2026-11-25)
+    "taught": true,                      // optional: at least one source is a teaching statement ("studied under", "disciple of")
     "claimType": "self-stated",          // self-stated | member-stated | press-attributed | reference
     "tier": "A",                         // A | B | C (strongest of its sources; see SOURCING_POLICY)
     "sourceIds": ["src-…", "src-…"],     // at least 1 required

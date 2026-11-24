@@ -3,7 +3,7 @@
 //
 // app/data/core.js       loaded on first paint. window.ROOTNOTE = { built, v: 2, bucket, a, e }
 //   a[i] = [name, group(0/1), origin, activeFrom, seed(0/1), description]       what the canvas, search and lists show
-//   e[k] = [fromIdx, toIdx, nSources, bestVerifiedTier ("" = none), teacher(0/1)]
+//   e[k] = [fromIdx, toIdx, nSources, bestVerifiedTier ("" = none), taught(0/1): evidence is a teaching statement; it counts as an influence]
 // app/data/d/<b>.json    fetched on demand, b = floor(artistIndex / bucket). Holds everything the inspector and the
 //   evidence card need for those artists: { a: {i: [genres, wikiTitle, qid, listen?]}, e: {k: [srcIdx[], verified[]]}, s: {srcIdx: source} }
 //   listen (only when known, from Wikidata) = { am: [Apple Music artist IDs], sp: Spotify artist ID }: what the player uses.

@@ -47,9 +47,12 @@ for (const c of st.claims) {
       url: "https://en.wikipedia.org/wiki/" + encodeURIComponent(c.page.replace(/ /g, "_")) + (c.section ? "#" + encodeURIComponent(c.section.replace(/ /g, "_")) : ""),
       excerpt: c.sentence, cites, citeAttached: c.refInferred ? "paragraph" : "sentence", tier: "C", accessedOn: today });
   }
-  const s = sources.get(k), base = c.from + "→" + c.to, ek = base + (c.rel === "teacher" ? "§teacher" : "");
+  // teachers count as influences (user decision 2026-11-25): one edge per pair; "taught" records that the evidence is a teaching statement
+  const s = sources.get(k), base = c.from + "→" + c.to, ek = base;
+  if (c.rel === "teacher" && rejE.has(base + "§teacher")) continue;
   if (rejE.has(base) || rejE.has(ek)) continue;
-  if (!edges.has(ek)) edges.set(ek, { from: c.from, to: c.to, sourceIds: [], ...(c.rel === "teacher" ? { rel: "teacher" } : {}) });
+  if (!edges.has(ek)) edges.set(ek, { from: c.from, to: c.to, sourceIds: [] });
+  if (c.rel === "teacher") edges.get(ek).taught = true;
   const e = edges.get(ek); if (!e.sourceIds.includes(s.id)) e.sourceIds.push(s.id);
 }
 // ---- merge Wikidata P737 statements (referenced only). Artists are matched by QID, then by enwiki title.
@@ -102,14 +105,16 @@ for (const f of fs.readdirSync(path.join(ROOT, "data/cache")).filter(f => /^xwik
     if (c.rel === "teacher" && !TEACHERS) continue;
     const from = keyOf(c.from), to = keyOf(c.to);
     if (!from || !to || from === to || rejA.has(from) || rejA.has(to)) continue;
-    const base = from + "→" + to, ek = base + (c.rel === "teacher" ? "§teacher" : "");
+    const base = from + "→" + to, ek = base;
+    if (c.rel === "teacher" && rejE.has(base + "§teacher")) continue;
     if (rejE.has(base) || rejE.has(ek)) continue;
     const k = L + "§" + c.page + "§" + c.sentence;
     if (!sources.has(k)) sources.set(k, { id: "src-" + (sources.size + 1).toString(36), type: "reference", outlet: X.outlet, title: c.page, section: c.section || null,
       url: `https://${L}.wikipedia.org/wiki/` + encodeURIComponent(c.page.replace(/ /g, "_")) + (c.section ? "#" + encodeURIComponent(c.section.replace(/ /g, "_")) : ""),
       excerpt: c.sentence, cites: c.refs.map(r => ({ url: r.url || null, title: r.title || null, outlet: r.outlet || null, date: r.date || null, author: r.author || null, archiveUrl: r.archiveUrl || null, note: r.url ? null : r.raw || null })),
       citeAttached: c.refInferred ? "paragraph" : "sentence", tier: "C", lang: L, accessedOn: today });
-    if (!edges.has(ek)) { edges.set(ek, { from, to, sourceIds: [], ...(c.rel === "teacher" ? { rel: "teacher" } : {}) }); S.edges++; }
+    if (!edges.has(ek)) { edges.set(ek, { from, to, sourceIds: [] }); S.edges++; }
+    if (c.rel === "teacher") edges.get(ek).taught = true;
     const e = edges.get(ek), sid = sources.get(k).id; if (!e.sourceIds.includes(sid)) e.sourceIds.push(sid);
   }
 }
@@ -171,12 +176,12 @@ const artists = [...used].map(t => { const a = st.artists[t], q = a.wikidata, pl
 const verFile = path.join(ROOT, "data/cache/verify.json");
 const VER = fs.existsSync(verFile) ? JSON.parse(fs.readFileSync(verFile, "utf8")).hits : {};
 const influences = [...edges.values()].map(e => {
-  const id = `${e.rel === "teacher" ? "tch" : "inf"}-${idOf[e.from]}--${idOf[e.to]}`;
+  const id = `inf-${idOf[e.from]}--${idOf[e.to]}`;
   // passages found verbatim in the cited articles themselves (scripts/verify.mjs); dedupe by passage
-  const seen = new Set(), verified = [...(webVer[e.from + "→" + e.to] || []), ...(VER[id] || [])].filter(v => !seen.has(v[0]) && seen.add(v[0])).slice(0, 4)
+  const seen = new Set(), verified = [...(webVer[e.from + "→" + e.to] || []), ...(VER[id] || []), ...(VER["tch-" + idOf[e.from] + "--" + idOf[e.to]] || [])].filter(v => !seen.has(v[0]) && seen.add(v[0])).slice(0, 4)
     .map(v => ({ excerpt: v[0], url: v[1], outlet: v[2], tier: v[3], citedUrl: v[4] }));
   const tier = verified.length ? verified.map(v => v.tier).sort()[0] : "C";
-  return { id, from: idOf[e.from], to: idOf[e.to], rel: e.rel || "influence", claimType: tier === "A" ? "self-stated" : tier === "B" ? "press-attributed" : "reference", tier, sourceIds: e.sourceIds, verified, addedOn: today };
+  return { id, from: idOf[e.from], to: idOf[e.to], rel: "influence", ...(e.taught ? { taught: true } : {}), claimType: tier === "A" ? "self-stated" : tier === "B" ? "press-attributed" : "reference", tier, sourceIds: e.sourceIds, verified, addedOn: today };
 });
 const usedSrc = new Set(influences.flatMap(e => e.sourceIds));
 const srcList = [...sources.values()].filter(s => usedSrc.has(s.id));
@@ -191,7 +196,7 @@ const bundle = {
   built: today,
   a: artists.map(a => [a.name, a.kind === "group" ? 1 : 0, a.origin || "", a.activeFrom || 0, (a.genres || []).join(", "), a.isSeed && HOME.has(a.wikiTitle) ? 1 : 0, a.description || "", a.wikiTitle || "", a.ids.wikidata || "",
     a.ids.appleMusic || a.ids.spotify ? { ...(a.ids.appleMusic ? { am: a.ids.appleMusic } : {}), ...(a.ids.spotify ? { sp: a.ids.spotify } : {}) } : 0]),
-  e: influences.map(e => [ai[e.from], ai[e.to], e.sourceIds.map(s => si[s]), e.verified.map(v => [v.excerpt, v.url, v.outlet, v.tier]), e.rel === "teacher" ? 1 : 0]), // [5th] 1 = teacher/mentor link
+  e: influences.map(e => [ai[e.from], ai[e.to], e.sourceIds.map(s => si[s]), e.verified.map(v => [v.excerpt, v.url, v.outlet, v.tier]), e.taught ? 1 : 0]), // [5th] 1 = the evidence includes a teaching statement (still an influence)
   s: srcList.map(s => [s.title, s.section || "", s.excerpt, s.cites.map(c => [c.outlet || "", c.title || "", c.date || "", c.url || "", c.archiveUrl || "", c.author || "", c.note || ""]), s.citeAttached === "paragraph" ? 1 : 0, s.kind === "wikidata" ? "wd" : s.kind === "yt" ? "yt" : s.kind === "web" ? "web" : "wp", s.url, s.verified || null])
 };
 // ---- lens data (Genres / River / Atlas views): loaded only when one of those views opens

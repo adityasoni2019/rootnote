@@ -5,7 +5,7 @@
   // excerpts and verified passages live in data/d/<bucket>.json and load when an artist or a link is opened.
   const R = window.ROOTNOTE, BK = R.bucket || 16;
   const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, seed: !!x[4], desc: x[5], genres: "", wiki: "", qid: "", listen: null, det: false }));
-  const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], n: x[2], t: x[3] || "", teach: x[4] === 1, src: null, ver: null })); // teach: teacher/mentor -> student, shown apart from influences
+  const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], n: x[2], t: x[3] || "", teach: false, taught: x[4] === 1, src: null, ver: null })); // teachers count as influences (user decision 2026-11-25); taught: the evidence is a teaching statement, kept for wording only. teach is always false. Teacher -> student, shown apart from influences
   const S = []; // filled from shards as they load
   const toS = x => ({ page: x[0], section: x[1], excerpt: x[2], cites: x[3].map(c => ({ outlet: c[0], title: c[1], date: c[2], url: c[3], archive: c[4], author: c[5], note: c[6] })), para: !!x[4], kind: x[5] || "wp", url: x[6], ver: x[7] || null });
   const shardP = new Map();
@@ -161,7 +161,7 @@
   const tip = $("tip");
   function tipNode(ev, i) { tip.innerHTML = `<b>${esc(A[i].name)}</b><small>influenced by ${inn[i].length} · influenced ${out[i].length}</small>`; tip.style.opacity = 1; moveTip(ev); }
   let tipE = null;
-  function drawTipLink(e) { const s = e.src && S[e.src[0]]; tip.innerHTML = `<b>${esc(A[e.from].name)} ${e.teach ? "taught" : "→"} ${esc(A[e.to].name)}</b>${s ? `<i>“${esc(s.excerpt.length > 180 ? s.excerpt.slice(0, 180) + "…" : s.excerpt)}”</i>` : ""}<small>${e.n} source${e.n > 1 ? "s" : ""} · click to open</small>`; }
+  function drawTipLink(e) { const s = e.src && S[e.src[0]]; tip.innerHTML = `<b>${esc(A[e.from].name)} ${e.taught ? "taught" : "→"} ${esc(A[e.to].name)}</b>${s ? `<i>“${esc(s.excerpt.length > 180 ? s.excerpt.slice(0, 180) + "…" : s.excerpt)}”</i>` : ""}<small>${e.n} source${e.n > 1 ? "s" : ""} · click to open</small>`; }
   function tipLink(ev, e) { tipE = e; drawTipLink(e); tip.style.opacity = 1; moveTip(ev); if (!e.src) loadEdge(e).then(() => { if (tipE === e) drawTipLink(e); }).catch(() => {}); }
   function moveTip(ev) { const b = stage.getBoundingClientRect(); let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14; if (x > b.width - 350) x -= 360; tip.style.left = x + "px"; tip.style.top = y + "px"; }
   function hideTip() { tipE = null; tip.style.opacity = 0; }
@@ -169,8 +169,8 @@
   function showEdge(ev, e) {
     if (!e.src) { const pt = { clientX: ev.clientX, clientY: ev.clientY }; loadEdge(e).then(() => showEdge(pt, e)).catch(() => {}); return; }
     const b = stage.getBoundingClientRect();
-    card.innerHTML = `<button class="x" id="ex" aria-label="Close">✕</button><div class="eyebrow">${e.teach ? "Teacher / mentor" : "Influence"} · ${e.n} source${e.n > 1 ? "s" : ""}</div>
-      <h2><button class="lnk" data-go="${e.from}">${esc(A[e.from].name)}</button> <span>${e.teach ? "taught" : "→"}</span> <button class="lnk" data-go="${e.to}">${esc(A[e.to].name)}</button></h2>
+    card.innerHTML = `<button class="x" id="ex" aria-label="Close">✕</button><div class="eyebrow">${e.taught ? "Influence · teacher / mentor" : "Influence"} · ${e.n} source${e.n > 1 ? "s" : ""}</div>
+      <h2><button class="lnk" data-go="${e.from}">${esc(A[e.from].name)}</button> <span>${e.taught ? "taught" : "→"}</span> <button class="lnk" data-go="${e.to}">${esc(A[e.to].name)}</button></h2>
       ${e.ver.length ? `<div class="confirmed"><div class="eyebrow">Confirmed in the original article</div>${verHTML(e)}</div>` : ""}
       ${e.src.map(k => { const s = S[k]; return `<div class="note"><span class="n">${e.src.indexOf(k) + 1}</span><div><p>“${esc(s.excerpt)}”</p>${srcHTML(s)}</div></div>`; }).join("")}`;
     let x = ev.clientX - b.left + 16, y = ev.clientY - b.top - 20; card.hidden = false;
@@ -221,8 +221,8 @@
     rows.forEach(({ e }) => (e.src || []).forEach(s => { if (!noteNo.has(s)) { noteNo.set(s, notes.length + 1); notes.push(s); } }));
     const meta = [a.seed ? '<span class="s">Seed</span>' : "", `<span>${a.group ? "Band / group" : "Artist"}</span>`, a.origin ? `<button class="eyl" data-atlas="${i}" title="Show on the Atlas">${esc(a.origin)}</button>` : "", a.from ? `<span>Since ${a.from}</span>` : ""].join("");
     const showN = notes.slice(0, 60);
-    const edgesOfNote = s => rows.filter(x => (x.e.src || []).includes(s)).map(x => { const [f, t] = mode === "by" ? [A[x.j].name, a.name] : [a.name, A[x.j].name]; return `${f} ${x.e.teach ? "taught" : "→"} ${t}`; });
-    const rowHTML = ({ e, j }) => `<button class="row" data-go="${j}"><span class="nm">${esc(A[j].name)}<sup>${(e.src || []).map(s => noteNo.get(s)).join(",")}</sup></span><small>${esc([A[j].origin, A[j].from].filter(Boolean).join(" · "))}</small><em>${edgeTier(e) !== "C" ? `<b class="tb t${edgeTier(e)}">${edgeTier(e)}</b> ` : ""}${deg[j]}</em></button>`;
+    const edgesOfNote = s => rows.filter(x => (x.e.src || []).includes(s)).map(x => { const [f, t] = mode === "by" ? [A[x.j].name, a.name] : [a.name, A[x.j].name]; return `${f} ${x.e.taught ? "taught" : "→"} ${t}`; });
+    const rowHTML = ({ e, j }) => `<button class="row" data-go="${j}"><span class="nm">${esc(A[j].name)}<sup>${(e.src || []).map(s => noteNo.get(s)).join(",")}</sup></span><small>${esc([e.taught ? (mode === "by" ? "teacher" : "student") : "", A[j].origin, A[j].from].filter(Boolean).join(" · "))}</small><em>${edgeTier(e) !== "C" ? `<b class="tb t${edgeTier(e)}">${edgeTier(e)}</b> ` : ""}${deg[j]}</em></button>`;
     const tchHTML = tch.length ? `<div class="grp"><span>${mode === "by" ? "Teachers &amp; mentors" : "Students"}</span><span>${tch.length}</span></div>` + tch.slice(0, 40).map(rowHTML).join("") : "";
     insp.innerHTML = `<button class="x" id="close" aria-label="Close panel">✕</button>
       <div class="ih"><div class="eyebrow">${meta}</div><h1>${esc(a.name)}</h1>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ""}
@@ -236,7 +236,7 @@
           return `<div class="note"><span class="n">${k + 1}</span><div><p>“${esc(src.excerpt)}”</p><div class="who">${esc(edgesOfNote(s).slice(0, 4).join(" · "))}${edgesOfNote(s).length > 4 ? ` · +${edgesOfNote(s).length - 4}` : ""}</div>
           ${srcHTML(src)}</div></div>`; }).join("")}
           ${notes.length > showN.length ? `<div class="empty">${notes.length - showN.length} more notes. Open a row to see its sources.</div>` : ""}</div>` : ""}
-        <div class="method"><b>How this is sourced.</b> Each link comes from a sentence that explicitly states the influence and carries a citation. The sentence is quoted word for word and linked, along with the article it cites, so you can check it yourself. Tier C means a cited reference work. Links get upgraded to A (the artist's own words) or B (press) as the underlying interviews are opened and quoted. Teacher and mentor links (dashed on the canvas) are listed separately: they record who taught whom, not a stated influence.</div></div>`;
+        <div class="method"><b>How this is sourced.</b> Each link comes from a sentence that explicitly states the influence and carries a citation. The sentence is quoted word for word and linked, along with the article it cites, so you can check it yourself. Tier C means a cited reference work. Links get upgraded to A (the artist's own words) or B (press) as the underlying interviews are opened and quoted. Teachers and mentors count as influences: when the source says who taught whom, the row is marked teacher or student.</div></div>`;
     insp.classList.remove("closed");
     $("close").onclick = () => { insp.classList.add("closed"); };
     $("rev").onclick = () => { expand(i, mode, true); render(0.5); inspect(i, 0); };

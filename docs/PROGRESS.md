@@ -10,6 +10,11 @@ _Update this at the end of every session: what was done, current counts, what's 
 - **Data:** built by the Wikipedia pipeline (see SOURCING_POLICY, "The v1 pipeline"). All edges are currently **Tier C** (a cited reference sentence). Counts are in "Session history".
 - **Design:** the user picked **01 Liner Notes + 02 Signal + 04 Observatory (minus the space theme)**. The app merges them: Liner Notes type, paper and footnotes; Signal's chrome and inspector; Observatory's click-to-reveal.
 
+## Teachers are influencers (2026-11-25, user decision)
+- "Treat the teachers as influencers. If a person is taught by a certain teacher, that person is influenced by that teacher." Before this, 10,756 artists had only teacher links, which the app kept apart: they were missing from the influence counts, the Genres, River and Atlas views, and lineage radio, so they looked disconnected.
+- build.mjs now makes **one influence edge per pair**. Teacher evidence merges into it, and `taught: true` records that the source is a teaching statement (64 pairs that had both kinds of link were merged). The app counts every edge as an influence everywhere. Rows say "teacher" or "student", and the evidence card says "taught", so the wording stays faithful to the source.
+- Result: 83,058 influence edges (14,992 with teaching evidence). The only artists with no links are the **42 new seeds that have no evidence at all** (Indian Ocean, Bloodywood, Badshah, Diljit Dosanjh, Jovanotti…). Nothing can connect them without a source. They need interview research.
+
 ## Growth push toward 100k (2026-11-24, session 3)
 - **The user asked for:** about 200 seeds (Indian, Italian, French, Sufi, ghazal) and a recursive crawl of influences until no more turn up, with a goal of 50k and then 100k artists.
 - **Seeds:** `data/seeds.json` now has 199. The original 20 are unchanged, and 179 were added with a `scene` field (India 67, Sufi & qawwali 20, Ghazal 15, Italy 39, France 38). Every one was checked as a Wikipedia musician page. The app's landing ring still shows only the original 20 (`HOME` in build.mjs). The scene seeds are crawl roots.
