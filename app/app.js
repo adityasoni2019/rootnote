@@ -4,14 +4,14 @@
   // Lazy data (scripts/lazy.mjs): data/core.js has what the canvas, search and lists need. Genres, links out, source
   // excerpts and verified passages live in data/d/<bucket>.json and load when an artist or a link is opened.
   const R = window.ROOTNOTE, BK = R.bucket || 16;
-  const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, seed: !!x[4], desc: x[5], genres: "", wiki: "", qid: "", det: false }));
+  const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, seed: !!x[4], desc: x[5], genres: "", wiki: "", qid: "", listen: null, det: false }));
   const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], n: x[2], t: x[3] || "", teach: x[4] === 1, src: null, ver: null })); // teach: teacher/mentor -> student, shown apart from influences
   const S = []; // filled from shards as they load
   const toS = x => ({ page: x[0], section: x[1], excerpt: x[2], cites: x[3].map(c => ({ outlet: c[0], title: c[1], date: c[2], url: c[3], archive: c[4], author: c[5], note: c[6] })), para: !!x[4], kind: x[5] || "wp", url: x[6], ver: x[7] || null });
   const shardP = new Map();
   function loadShard(b) {
     if (!shardP.has(b)) shardP.set(b, fetch(`data/d/${b}.json?v=${encodeURIComponent(R.built)}`).then(r => { if (!r.ok) throw new Error("shard " + b + ": " + r.status); return r.json(); }).then(d => {
-      for (const [i, x] of Object.entries(d.a)) Object.assign(A[i], { genres: x[0] || "", wiki: x[1] || "", qid: x[2] || "", det: true });
+      for (const [i, x] of Object.entries(d.a)) Object.assign(A[i], { genres: x[0] || "", wiki: x[1] || "", qid: x[2] || "", listen: x[3] || null, det: true });
       for (const [si, x] of Object.entries(d.s)) if (!S[si]) S[si] = toS(x);
       for (const [k, x] of Object.entries(d.e)) if (!E[k].src) { E[k].src = x[0]; E[k].ver = x[1] || []; }
     }).catch(err => { shardP.delete(b); throw err; }));
@@ -143,6 +143,7 @@
       g.select(".cnt").attr("x", -(r(d.i) + 6)).attr("y", -(r(d.i) + 3)).attr("text-anchor", "end").text(hidden && (d.i === focus || A[d.i].seed) ? "+" + hidden : "");
       g.select(".lab").attr("x", r(d.i) + 6);
       const gc = RN.nodeColor && RN.nodeColor(d.i); g.classed("gc", !!gc); g.select(".c").style("--gc", gc || null);
+      g.classed("playing", RN.playing === d.i);
     });
     gLinks.selectAll("path.link").each(function (d) {
       const on = focus != null && (d.e.from === focus || d.e.to === focus), dirOn = on && (mode === "by" ? d.e.to === focus : d.e.from === focus);
@@ -244,6 +245,7 @@
     insp.querySelectorAll("[data-genre]").forEach(b => b.onclick = () => RN.go && RN.go("genres", { genre: b.dataset.genre, artist: i }));
     insp.querySelectorAll("[data-atlas]").forEach(b => b.onclick = () => RN.go && RN.go("atlas", { artist: i }));
     if ($("flip")) $("flip").onclick = () => setMode(mode === "by" ? "on" : "by");
+    RN.onInspect.forEach(f => f(i, insp));
     insp.querySelectorAll("[data-go]").forEach(b => {
       const j = +b.dataset.go;
       b.onclick = () => select(j, { near: i });
@@ -332,13 +334,13 @@
   syncF();
 
   // ---------- shared with lens.js (Genres, River and Atlas views). The graph never depends on it.
-  const RN = window.RN = { A, E, inn, out, deg, fmt, esc, norm, built: R.built, view: "graph", onMode: [], onPick: null, lensFit: null, nodeColor: null, go: null,
+  const RN = window.RN = { A, E, inn, out, deg, fmt, esc, norm, built: R.built, view: "graph", onMode: [], onInspect: [], playing: null, onPick: null, lensFit: null, nodeColor: null, go: null,
     get mode() { return mode; }, setMode, select, loadArtist, repaint: () => paint(), showEdge, isOnCanvas: i => vis.has(i) };
 
   // ---------- boot
   const nConf = E.filter(e => e.t).length;
   const nTeach = E.filter(e => e.teach).length;
-  $("stats").textContent = `${fmt(A.length)} artists · ${fmt(E.length - nTeach)} sourced influences${nTeach ? ` · ${fmt(nTeach)} teacher links` : ""}${nConf ? ` · ${fmt(nConf)} confirmed in original articles` : ""}`;
+  $("stats").textContent = `${fmt(A.length)} artists · ${fmt(E.length - nTeach)} sourced influences${nConf ? ` · ${fmt(nConf)} confirmed in original articles` : ""}`;
   seedLayout(); center(); render(0.6); sim.tick(160); tick(); setMode("by");
   const h = decodeURIComponent(location.hash.slice(1));
   if (h && h[0] !== "/") { const i = A.findIndex(a => a.name === h); if (i >= 0) setTimeout(() => select(i), 300); } // "#/genres", "#/river", "#/atlas" belong to lens.js

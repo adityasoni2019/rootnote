@@ -10,6 +10,20 @@ _Update this at the end of every session: what was done, current counts, what's 
 - **Data:** built by the Wikipedia pipeline (see SOURCING_POLICY, "The v1 pipeline"). All edges are currently **Tier C** (a cited reference sentence). Counts are in "Session history".
 - **Design:** the user picked **01 Liner Notes + 02 Signal + 04 Observatory (minus the space theme)**. The app merges them: Liner Notes type, paper and footnotes; Signal's chrome and inspector; Observatory's click-to-reveal.
 
+## Music player (2026-11-24, session 3)
+- The user asked to "play some of their best music on the website itself" for every band. `app/player.js` and `app/player.css` add this on top of everything, talking to the graph only through `window.RN` (`RN.onInspect`, `RN.playing`, `RN.player`).
+  - **Sources:** `scripts/listen.mjs` takes streaming IDs from Wikidata: Apple Music P2850 (7,628 artists), Spotify P1902 (11,652) and Deezer P2722 (13,060). They ship in the shards as `listen`. At runtime the iTunes Lookup API (CORS, no key) returns the artist's songs in Apple's popularity order with 30-second previews.
+  - **No Apple ID:** iTunes Search by exact name. It's accepted only if exactly one artist matches, or exactly one matches and its genre agrees. It's rejected when the genres disagree, and it's always labelled "matched by name" in the UI.
+  - **No previews:** if the artist has a Spotify ID, Spotify's embedded artist player opens automatically (full songs if the listener is signed in to Spotify), with a YouTube search link as the last resort.
+  - Deezer previews were rejected: the Deezer API returns empty results from India ("open": false).
+  - **UI:**
+    - **Inspector:** a "Listen" block with the top 5 (up to 10) songs and artwork, "Play top tracks", "Lineage radio" (one song from the artist, then one from each of its top 24 influences, or the artists it influenced, following the direction toggle) and "Full songs on Spotify".
+    - **Bottom bar:** artwork, title, artist plus context ("influenced Radiohead"), previous/play/next, seek, source link, queue popover and close. Also Media Session (OS media keys), Space to play/pause, a fade-in, and a pulsing ring on the playing node in the graph. On mobile it becomes a compact bar with a progress line.
+    - **Lens views:** "Play the scene" on genres, "Play the family", "Play <city>/<country>" on the Atlas, "Play this route" and "Play this crossing" on the River, and Play / Lineage radio in the artist panels. Each plays one song from each of up to 30 artists, most cited first.
+  - Track lists are cached in localStorage for 4 days, and iTunes requests are queued 320 ms apart with backoff.
+- The header no longer shows the teacher-link count.
+- Next ideas: Apple Music IDs from MusicBrainz url-rels (P434 MBID to music.apple.com) to cut name matching; a "now playing" chip in the Genres and Atlas canvases.
+
 ## Genre & geography views (2026-11-23, session 3)
 - **Checkpoint before this work:** tag `checkpoint-2026-11-23-pre-genre`, branch `checkpoint/pre-genre-features`, GitHub release "Checkpoint: working build before genre features". To return there: `git checkout checkpoint/pre-genre-features`.
 - The user picked feature mocks **01 Genre Galaxy, 07 Atlas, 17 Genre River** ("I'm really interested in genre segregation"). All three were built into the real app as views next to the graph (top bar: Graph · Genres · River · Atlas). The graph itself is unchanged; its only additions are an optional **Genre colour** toggle and inspector links (genre chips open Genres, origin opens the Atlas).

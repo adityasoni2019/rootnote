@@ -97,6 +97,10 @@
   const artRow = (i, extra = "") => `<button class="arow" data-art="${i}"><b>${esc(A[i].name)}</b><small>${esc(extra || [A[i].origin, A[i].from].filter(Boolean).join(" · "))}</small><em>${deg[i]}</em></button>`;
   function wireArtists(root, onPick) { root.querySelectorAll("[data-art]").forEach(b => b.onclick = () => onPick(+b.dataset.art)); }
   function openArtist(i) { RN.select(i, { pan: false }); }
+  // play buttons: app/player.js handles every [data-radio] / [data-play] / [data-lineage] click
+  const byDeg = ids => [...ids].sort((a, b) => deg[b] - deg[a]);
+  const radioBtn = (ids, label, txt = "Play the scene") => ids.length ? `<div class="radio-row"><button class="radio-btn" data-radio="${[...new Set(ids)].slice(0, 30).join(",")}" data-rlabel="${esc(label)}" title="One song from each of up to 30 artists, most cited first (Apple Music previews)">${txt}</button></div>` : "";
+  const artistPlay = i => `<div class="radio-row"><button class="radio-btn" data-play="${i}" title="Their top songs (Apple Music previews)">Play ${esc(A[i].name)}</button>${(RN.mode === "by" ? inn[i] : out[i]).some(e => !e.teach) ? `<button class="radio-btn ghost" data-lineage="${i}" title="${RN.mode === "by" ? "One song from each artist that influenced them" : "One song from each artist they influenced"}">Lineage radio</button>` : ""}</div>`;
   function loading(el, msg) { let n = el.querySelector(".lload"); if (!n) { n = document.createElement("div"); n.className = "lload"; el.append(n); } n.innerHTML = msg; n.hidden = false; return n; }
 
   // ---------- view switching
@@ -294,6 +298,7 @@
         panel.innerHTML = `<div class="crumb"><button data-home>All genres</button>›${f >= 0 ? `<button data-f="${f}">${esc(FAM[f].name)}</button>›` : ""}<span>${esc(G[g].name)}</span></div>
           <h2>${esc(G[g].name)}</h2>
           <div class="big2">${fmt(G[g].n)}<small>artists tagged${prim && prim !== G[g].n ? ` · ${fmt(prim)} with it as their main genre` : ""}</small></div>
+          ${radioBtn([...s.top.map(x => x[0]), ...s.mem], `${G[g].name}: the scene`)}
           ${f >= 0 ? `<div class="chips2" style="margin-top:8px">${fchip(f, 1, 1).replace(/<em>.*<\/em>/, "<em>family</em>")}</div>` : ""}
           ${decades(s.mem)}
           ${s.from.length ? `<h3><span>Where it comes from</span><span>${fmt(s.fromT)} links</span></h3><div class="chips2">${s.from.map(([k, n]) => gchip(k, n)).join("")}</div>` : ""}
@@ -311,6 +316,7 @@
         panel.innerHTML = `<div class="crumb"><button data-home>All genres</button>›<span>${esc(FAM[f].name)}</span></div>
           <h2 style="color:${famVar(f)}">${esc(FAM[f].name)}</h2>
           <div class="big2">${fmt(famN[f])}<small>artists · ${fmt(subs.length + rest.length)} genres</small></div>
+          ${radioBtn([...s.top.map(x => x[0]), ...byDeg(fam)], `${FAM[f].name}: the essentials`, "Play the family")}
           ${decades(fam)}
           <h3><span>Draws from</span><span>${fmt(s.inT)} links in</span></h3><div class="chips2">${ord(s.inC, s.inT)}</div>
           <h3><span>Feeds into</span><span>${fmt(s.outT)} links out</span></h3><div class="chips2">${ord(s.outC, s.outT)}</div>
@@ -335,7 +341,7 @@
     function renderArtist() {
       const i = selA, ids = GEN.ag[i], f = GEN.pf[i], dir = RN.mode, list = (dir === "by" ? inn[i] : out[i]).filter(infl).map(e => dir === "by" ? e.from : e.to);
       panel.innerHTML = `<div class="crumb"><button data-home>All genres</button>›${f >= 0 ? `<button data-f="${f}">${esc(GEN.FAM[f].name)}</button>›` : ""}<span>${esc(A[i].name)}</span></div>
-        <h2>${esc(A[i].name)}</h2><div class="sub">${esc(A[i].desc || "")}</div>
+        <h2>${esc(A[i].name)}</h2><div class="sub">${esc(A[i].desc || "")}</div>${artistPlay(i)}
         ${ids.length ? `<div class="chips2" style="margin-top:8px">${ids.slice(0, 8).map(g => gchip(g, GEN.G[g].n)).join("")}</div>` : `<div class="sub" style="margin-top:8px">No genre tags yet.</div>`}
         <h3><span>${dir === "by" ? "Its influences, by genre" : "Who it influenced, by genre"}</span><span>${list.length}</span></h3>${mixHTML(list, 6)}
         <div class="sub" style="margin-top:8px">The lines on the map run to every ${dir === "by" ? "influence" : "artist it influenced"}. Switch direction with the toggle at the top.</div>
@@ -511,7 +517,7 @@
       if (sel) {
         const ks = sel.ks.map(k => E[k]).sort((a, b) => b.n - a.n || (deg[b.from] + deg[b.to]) - (deg[a.from] + deg[a.to]));
         panel.innerHTML = `<div class="crumb"><button data-clear>All crossings</button></div><div class="eyebrow">Crossing</div><h2>${esc(label(sel.l))} <em>→</em> ${esc(label(sel.r))}</h2>
-          <div class="big2">${fmt(sel.v)}<small>sourced links${ERA}</small></div>
+          <div class="big2">${fmt(sel.v)}<small>sourced links${ERA}</small></div>${radioBtn(ks.flatMap(e => [e.from, e.to]), `${label(sel.l)} → ${label(sel.r)}`, "Play this crossing")}
           <div class="sub" style="margin-top:6px">${pct(sel.v, R.get(sel.r))}% of everything ${esc(label(sel.r))} draws from ${S.cross && S.right < 0 ? "outside itself" : "these genres"} in this view.</div>
           <h3><span>The links</span><span>sources</span></h3>
           ${ks.slice(0, 60).map(e => `<button class="arow" data-art="${e.to}" data-from="${e.from}"><b>${esc(A[e.from].name)}<span class="ar">→</span>${esc(A[e.to].name)}</b><small>${esc([GEN.ps[e.from] >= 0 ? GEN.G[GEN.ps[e.from]].name : "", GEN.ps[e.to] >= 0 ? GEN.G[GEN.ps[e.to]].name : ""].join(" → "))}</small><em>${e.n}</em></button>`).join("")}
@@ -681,14 +687,14 @@
         const i = sel.i, p = GEO.pa[i], list = shown, ag2 = agg(list, RN.mode === "by" ? "a" : "b"), total = list.reduce((t, r) => t + r.n, 0);
         const basis = ["", "formed in", "born in", "from"][GEO.basis[i]];
         h = `<div class="crumb"><button data-home>World</button>›<span>${esc(A[i].name)}</span></div><h2>${esc(A[i].name)}</h2>
-          <div class="sub">${p >= 0 ? `${basis} <button class="eyl" data-p="${p}">${esc(P[p].name)}</button>${P[p].cl ? "" : `, ${esc(C[P[p].c].name)}`}` : "No place on record yet."}</div>${DIRN()}
+          <div class="sub">${p >= 0 ? `${basis} <button class="eyl" data-p="${p}">${esc(P[p].name)}</button>${P[p].cl ? "" : `, ${esc(C[P[p].c].name)}`}` : "No place on record yet."}</div>${artistPlay(i)}${DIRN()}
           <h3><span>${RN.mode === "by" ? "Its influences came from" : "Its influence reached"}</span><span>${fmt(total)} placed</span></h3>${ag2.co.slice(0, 8).map(([c, n]) => countryRow(c, n)).join("") || `<div class="sub">No placed ${RN.mode === "by" ? "influences" : "descendants"}.</div>`}
           <h3><span>Cities</span></h3>${ag2.pl.slice(0, 10).map(([q, n]) => placeRow(q, n)).join("")}
           <h3><span>${RN.mode === "by" ? "Influenced by" : "Influenced"}</span></h3>${list.flatMap(r => r.ks).map(k => RN.mode === "by" ? E[k].from : E[k].to).sort((a, b) => deg[b] - deg[a]).slice(0, 30).map(j => artRow(j, GEO.pa[j] >= 0 ? P[GEO.pa[j]].name + (P[GEO.pa[j]].cl ? "" : ", " + C[P[GEO.pa[j]].c].name) : "")).join("")}`;
       } else if (sel?.t === "place") {
         const p = P[sel.p], arts = p.arts.filter(artistOk), inR = routesFor(r => r.b === p.k), outR = routesFor(r => r.a === p.k), fr = agg(inR, "a"), to = agg(outR, "b");
         h = `<div class="crumb"><button data-home>World</button>›<button data-c="${p.c}">${esc(C[p.c].name)}</button>›<span>${esc(p.name)}</span></div>
-          <h2>${esc(p.name)}</h2><div class="big2">${fmt(arts.length)}<small>artists formed or born here${bad}</small></div>${mixHTML(arts)}${DIRN()}
+          <h2>${esc(p.name)}</h2><div class="big2">${fmt(arts.length)}<small>artists formed or born here${bad}</small></div>${radioBtn(byDeg(arts), `Sounds of ${p.name}`, `Play ${esc(p.name)}`)}${mixHTML(arts)}${DIRN()}
           <h3><span>Influence arrived from</span><span>${fmt(inR.reduce((t, r) => t + r.n, 0))}</span></h3>${fr.pl.slice(0, 6).map(([q, n]) => placeRow(q, n)).join("") || `<div class="sub">Nothing placed yet.</div>`}
           <h3><span>Influence went to</span><span>${fmt(outR.reduce((t, r) => t + r.n, 0))}</span></h3>${to.pl.slice(0, 6).map(([q, n]) => placeRow(q, n)).join("") || `<div class="sub">Nothing placed yet.</div>`}
           <h3><span>Artists from here</span><span>links</span></h3>${arts.slice(0, 40).map(i => artRow(i, GEN.pf[i] >= 0 ? GEN.FAM[GEN.pf[i]].name : "")).join("")}${arts.length > 40 ? `<div class="sub">…and ${fmt(arts.length - 40)} more.</div>` : ""}`;
@@ -696,7 +702,7 @@
         const c = C[sel.c], arts = c.places.flatMap(k => P[k].arts).filter(artistOk).sort((a, b) => deg[b] - deg[a]);
         const inR = routesFor(r => r.cross && P[r.b].c === c.k), outR = routesFor(r => r.cross && P[r.a].c === c.k), fr = agg(inR, "a"), to = agg(outR, "b");
         h = `<div class="crumb"><button data-home>World</button>›<span>${esc(c.name)}</span></div>
-          <h2>${esc(c.name)}</h2><div class="big2">${fmt(arts.length)}<small>artists${bad}</small></div>${mixHTML(arts)}${DIRN()}
+          <h2>${esc(c.name)}</h2><div class="big2">${fmt(arts.length)}<small>artists${bad}</small></div>${radioBtn(arts, `Sounds of ${c.name}`, `Play ${esc(c.name)}`)}${mixHTML(arts)}${DIRN()}
           <h3><span>Took influence from</span><span>${fmt(inR.reduce((t, r) => t + r.n, 0))}</span></h3>${fr.co.slice(0, 6).map(([q, n]) => countryRow(q, n)).join("") || `<div class="sub">Nothing placed yet.</div>`}
           <h3><span>Gave influence to</span><span>${fmt(outR.reduce((t, r) => t + r.n, 0))}</span></h3>${to.co.slice(0, 6).map(([q, n]) => countryRow(q, n)).join("") || `<div class="sub">Nothing placed yet.</div>`}
           <h3><span>Scenes</span><span>artists</span></h3>${c.places.filter(k => !P[k].cl).map(k => [k, P[k].arts.filter(artistOk).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, n]) => placeRow(k, n, "")).join("")}
@@ -705,7 +711,7 @@
         const ks = shown.flatMap(r => r.ks.filter(keep)).map(k => E[k]).sort((a, b) => b.n - a.n || (deg[b.from] + deg[b.to]) - (deg[a.from] + deg[a.to]));
         const pl = e => { const p = P[GEO.pa[e.from]], q = P[GEO.pa[e.to]]; return `${p.name} → ${q.name}`; };
         h = `<div class="crumb"><button data-home>World</button>›<span>Route</span></div><h2>${esc(C[sel.a].name)} <em>→</em> ${esc(C[sel.b].name)}</h2>
-          <div class="big2">${fmt(ks.length)}<small>sourced links${bad}</small></div>
+          <div class="big2">${fmt(ks.length)}<small>sourced links${bad}</small></div>${radioBtn(ks.flatMap(e => [e.from, e.to]), `${C[sel.a].name} → ${C[sel.b].name}`, "Play this route")}
           <h3><span>The links</span><span>sources</span></h3>${ks.slice(0, 60).map(e => `<button class="arow" data-art="${e.to}"><b>${esc(A[e.from].name)}<span class="ar">→</span>${esc(A[e.to].name)}</b><small>${esc(pl(e))}</small><em>${e.n}</em></button>`).join("")}`;
       } else {
         const cr = new Map(); let cross = 0;

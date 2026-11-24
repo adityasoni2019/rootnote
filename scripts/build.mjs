@@ -8,7 +8,8 @@ import { writeLazy } from "./lazy.mjs";
 import { FAMILIES, canon, familyOf, primaryFamily } from "./genres.mjs";
 const readCache = f => { const p = path.join(ROOT, "data/cache", f); try { return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; } catch (e) { console.log(f, "unreadable, skipped"); return null; } };
 const PLACES = readCache("places.json")?.byQid || {};   // scripts/places.mjs (Wikidata P740 / P19, coordinates, current country)
-const WDGEN = readCache("wdgenres.json")?.byQid || {};  // scripts/wdgenres.mjs (Wikidata P136), used only when the infobox gave no genres
+const WDGEN = readCache("wdgenres.json")?.byQid || {};
+const LISTEN = readCache("listen.json")?.byQid || {};   // scripts/listen.mjs (Wikidata P2850 Apple Music, P1902 Spotify, P2722 Deezer artist IDs)  // scripts/wdgenres.mjs (Wikidata P136), used only when the infobox gave no genres
 // album articles (scripts/albums.mjs): same claim shape and the same reference rule as the artist crawl
 { const af = path.join(ROOT, "data/cache/albums.json"); if (fs.existsSync(af)) { try { const al = JSON.parse(fs.readFileSync(af, "utf8")); for (const [t, a] of Object.entries(al.artists || {})) if (!st.artists[t]) st.artists[t] = a; st.claims.push(...(al.claims || [])); } catch (e) { console.log("albums.json unreadable, skipped"); } } }
 for (const [t, a] of Object.entries(st.artists)) if (a.isArtist && conceptDesc(a.shortDesc || "")) delete st.artists[t]; // concept pages caught after the fact
@@ -119,7 +120,7 @@ const artists = [...used].map(t => { const a = st.artists[t], q = a.wikidata, pl
   ...(!infobox && genres.length ? { genresFrom: "wikidata" } : {}),
   genreFamily: (() => { const f = primaryFamily(genres); return f >= 0 ? FAMILIES[f][0] : null; })(),
   place: pl ? { name: pl.name, lat: +pl.lat.toFixed(3), lon: +pl.lon.toFixed(3), country: COUNTRY[pl.country] || pl.country, countryId: pl.cq, wikidata: pl.p, basis: pl.prec === "country" || pl.p === pl.cq ? "country" : pl.prop === "P740" ? "formed" : "born" } : null,
-  ids: { wikidata: a.wikidata || null }, isSeed: !!a.seed, research: { status: st.done[t] ? "done" : "leaf", lastResearched: st.done[t] ? today : null } }; })
+  ids: { wikidata: a.wikidata || null, ...(() => { const L = q && LISTEN[q]; if (!L) return {}; const o = {}; if (L.am) o.appleMusic = [L.am, ...(L["am+"] || [])]; if (L.sp) o.spotify = L.sp; if (L.dz) o.deezer = L.dz; return o; })() }, isSeed: !!a.seed, research: { status: st.done[t] ? "done" : "leaf", lastResearched: st.done[t] ? today : null } }; })
   .sort((a, b) => a.name.localeCompare(b.name));
 const verFile = path.join(ROOT, "data/cache/verify.json");
 const VER = fs.existsSync(verFile) ? JSON.parse(fs.readFileSync(verFile, "utf8")).hits : {};
@@ -142,7 +143,8 @@ const ai = {}; artists.forEach((a, i) => ai[a.id] = i);
 const si = {}; srcList.forEach((s, i) => si[s.id] = i);
 const bundle = {
   built: today,
-  a: artists.map(a => [a.name, a.kind === "group" ? 1 : 0, a.origin || "", a.activeFrom || 0, (a.genres || []).join(", "), a.isSeed ? 1 : 0, a.description || "", a.wikiTitle || "", a.ids.wikidata || ""]),
+  a: artists.map(a => [a.name, a.kind === "group" ? 1 : 0, a.origin || "", a.activeFrom || 0, (a.genres || []).join(", "), a.isSeed ? 1 : 0, a.description || "", a.wikiTitle || "", a.ids.wikidata || "",
+    a.ids.appleMusic || a.ids.spotify ? { ...(a.ids.appleMusic ? { am: a.ids.appleMusic } : {}), ...(a.ids.spotify ? { sp: a.ids.spotify } : {}) } : 0]),
   e: influences.map(e => [ai[e.from], ai[e.to], e.sourceIds.map(s => si[s]), e.verified.map(v => [v.excerpt, v.url, v.outlet, v.tier]), e.rel === "teacher" ? 1 : 0]), // [5th] 1 = teacher/mentor link
   s: srcList.map(s => [s.title, s.section || "", s.excerpt, s.cites.map(c => [c.outlet || "", c.title || "", c.date || "", c.url || "", c.archiveUrl || "", c.author || "", c.note || ""]), s.citeAttached === "paragraph" ? 1 : 0, s.kind === "wikidata" ? "wd" : s.kind === "yt" ? "yt" : s.kind === "web" ? "web" : "wp", s.url, s.verified || null])
 };

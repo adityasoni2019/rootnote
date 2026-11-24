@@ -35,6 +35,7 @@ node scripts/research.mjs --lane=yt|web   # open-web research: YouTube transcrip
 node scripts/manual.mjs         # resolve hand-researched claims in data/manual.json (use scripts/grab.mjs <url> names... to find verbatim sentences)
 node scripts/places.mjs         # Wikidata place of formation / birth + coordinates for every artist (Atlas view; resumable)
 node scripts/wdgenres.mjs       # Wikidata genres for artists whose infobox lists none (resumable)
+node scripts/listen.mjs         # Wikidata Apple Music / Spotify / Deezer artist IDs for the music player (resumable)
 node scripts/coverage.mjs       # where the graph is thin
 node scripts/discover.mjs       # EXPERIMENTAL, not merged: new links from opened articles (audit was ~45% wrong; needs work)
 ```
@@ -53,7 +54,7 @@ data/                     ← the dataset (JSON). Source of truth.
   curation.json           ← manual rejects (edges/artists) applied by build.mjs
   cache/                  ← wikitext cache + crawl state (not committed; regenerable)
 scripts/                  ← wiki.mjs (API + cache), extract.mjs (rules), crawl.mjs, build.mjs, validate.mjs
-app/                      ← THE APP: index.html, styles.css, app.js (graph), lens.js + lens.css (Genres / River / Atlas views),
+app/                      ← THE APP: index.html, styles.css, app.js (graph), lens.js + lens.css (Genres / River / Atlas views), player.js + player.css (music player),
                             vendor/ (Natural Earth country shapes), data/ (generated, lazy: core.js on first paint, d/<bucket>.json on click,
                             genre.json + geo.json when a lens view opens)
 design/concepts/          ← 15 look-and-feel concepts (index.html is the gallery); the picks were 01, 02 and 04
