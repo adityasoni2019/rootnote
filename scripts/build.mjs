@@ -13,6 +13,18 @@ const LISTEN = readCache("listen.json")?.byQid || {};   // scripts/listen.mjs (W
 // album articles (scripts/albums.mjs): same claim shape and the same reference rule as the artist crawl
 { const af = path.join(ROOT, "data/cache/albums.json"); if (fs.existsSync(af)) { try { const al = JSON.parse(fs.readFileSync(af, "utf8")); for (const [t, a] of Object.entries(al.artists || {})) if (!st.artists[t]) st.artists[t] = a; st.claims.push(...(al.claims || [])); } catch (e) { console.log("albums.json unreadable, skipped"); } } }
 for (const [t, a] of Object.entries(st.artists)) if (a.isArtist && conceptDesc(a.shortDesc || "")) delete st.artists[t]; // concept pages caught after the fact
+// two Wikipedia titles for one Wikidata item (a redirect pair, or a renamed page): keep one node, the title that isn't a redirect
+{ const ALIAS0 = readCache("aliases.json") || {}, byQ0 = {}, nClaims = {};
+  for (const c of st.claims) { nClaims[c.from] = (nClaims[c.from] || 0) + 1; nClaims[c.to] = (nClaims[c.to] || 0) + 1; }
+  for (const [t, a] of Object.entries(st.artists)) if (a.wikidata) (byQ0[a.wikidata] ||= []).push(t);
+  const to = {};
+  for (const ts of Object.values(byQ0)) if (ts.length > 1) {
+    const keep = ts.find(t => Object.values(ALIAS0).includes(t) && !ALIAS0[t]) || ts.find(t => !ALIAS0[t] || ALIAS0[t] === t) && ts.sort((x, y) => (nClaims[y] || 0) - (nClaims[x] || 0))[0] || ts[0];
+    for (const t of ts) if (t !== keep) { to[t] = keep; if (st.artists[t].seed) st.artists[keep].seed = true; delete st.artists[t]; }
+  }
+  for (const c of st.claims) { if (to[c.from]) c.from = to[c.from]; if (to[c.to]) c.to = to[c.to]; }
+  if (Object.keys(to).length) console.log("merged duplicate titles:", Object.keys(to).length);
+}
 const today = new Date().toISOString().slice(0, 10);
 const curation = fs.existsSync(path.join(ROOT, "data/curation.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/curation.json"), "utf8")) : { rejectEdges: [], rejectArtists: [] };
 const rejE = new Set(curation.rejectEdges), rejA = new Set(curation.rejectArtists);
@@ -71,6 +83,37 @@ if (fs.existsSync(wdFile)) {
     const e = edges.get(ek); if (!e.sourceIds.includes(sId)) e.sourceIds.push(sId);
   }
 }
+// ---- other-language Wikipedias (scripts/xwiki.mjs): the same rule (explicit statement + citation in the sentence); artists matched by QID
+const xwStats = {}, ALIAS = readCache("aliases.json") || {};
+for (const f of fs.readdirSync(path.join(ROOT, "data/cache")).filter(f => /^xwiki-[a-z]+\.json$/.test(f))) {
+  let X; try { X = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache", f), "utf8")); } catch (e) { console.log(f, "unreadable, skipped"); continue; }
+  const L = X.lang, S = (xwStats[L] = { edges: 0, artists: 0 });
+  const keyOf = q => {
+    if (byQ[q]) return byQ[q];
+    const a = X.artists[q]; if (!a) return null;
+    const en = a.en && (st.artists[a.en] ? a.en : st.artists[ALIAS[a.en]] ? ALIAS[a.en] : null); // the English title may be a redirect
+    if (en) { byQ[q] = en; return en; }
+    const key = a.label + " [" + q + "]";
+    if (!st.artists[key]) { st.artists[key] = { isArtist: true, shortDesc: "", kind: a.kind || "person", origin: a.origin || null, activeFrom: a.activeFrom || null, genres: a.genres || [], wikidata: q, noWiki: true, label: a.label, xwiki: L + ":" + a.title }; S.artists++; }
+    else if (!st.artists[key].xwiki) st.artists[key].xwiki = L + ":" + a.title;
+    byQ[q] = key; return key;
+  };
+  for (const c of X.claims) {
+    if (c.rel === "teacher" && !TEACHERS) continue;
+    const from = keyOf(c.from), to = keyOf(c.to);
+    if (!from || !to || from === to || rejA.has(from) || rejA.has(to)) continue;
+    const base = from + "→" + to, ek = base + (c.rel === "teacher" ? "§teacher" : "");
+    if (rejE.has(base) || rejE.has(ek)) continue;
+    const k = L + "§" + c.page + "§" + c.sentence;
+    if (!sources.has(k)) sources.set(k, { id: "src-" + (sources.size + 1).toString(36), type: "reference", outlet: X.outlet, title: c.page, section: c.section || null,
+      url: `https://${L}.wikipedia.org/wiki/` + encodeURIComponent(c.page.replace(/ /g, "_")) + (c.section ? "#" + encodeURIComponent(c.section.replace(/ /g, "_")) : ""),
+      excerpt: c.sentence, cites: c.refs.map(r => ({ url: r.url || null, title: r.title || null, outlet: r.outlet || null, date: r.date || null, author: r.author || null, archiveUrl: r.archiveUrl || null, note: r.url ? null : r.raw || null })),
+      citeAttached: c.refInferred ? "paragraph" : "sentence", tier: "C", lang: L, accessedOn: today });
+    if (!edges.has(ek)) { edges.set(ek, { from, to, sourceIds: [], ...(c.rel === "teacher" ? { rel: "teacher" } : {}) }); S.edges++; }
+    const e = edges.get(ek), sid = sources.get(k).id; if (!e.sourceIds.includes(sid)) e.sourceIds.push(sid);
+  }
+}
+if (Object.keys(xwStats).length) console.log("other-language Wikipedias:", JSON.stringify(xwStats));
 // ---- merge open-web research (research.mjs lanes): YouTube transcripts, interviews, articles, podcasts
 const webVer = {}; let webEdges = 0, webArtists = 0;
 const REV = fs.existsSync(path.join(ROOT, "data/reviews.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "data/reviews.json"), "utf8")).verdicts : {};
@@ -110,13 +153,16 @@ if (fs.existsSync(manF)) {
 // ---- artists that appear in at least one edge (plus seeds)
 const used = new Set(); for (const e of edges.values()) { used.add(e.from); used.add(e.to); }
 Object.entries(st.artists).forEach(([t, a]) => a.seed && used.add(t));
+// the app's landing view shows the original seeds only; seeds added later with a "scene" (India, Italy, ...) are crawl roots, not the home ring
+const SEEDS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/seeds.json"), "utf8")).seeds;
+const HOME = new Set(SEEDS.filter(x => !x.scene).map(x => x.wiki || x.name));
 const idOf = {}, taken = new Set();
 for (const t of [...used].sort()) { const nm = st.artists[t].noWiki ? st.artists[t].label : display(t); let id = slug(nm); if (taken.has(id)) id = slug(t); let k = 2; while (taken.has(id)) id = slug(t) + "-" + k++; taken.add(id); idOf[t] = id; }
 const COUNTRY = { "United States of America": "United States", "People's Republic of China": "China", "Kingdom of the Netherlands": "Netherlands", "Kingdom of Denmark": "Denmark", "Russian Federation": "Russia", "Republic of Ireland": "Ireland", "State of Palestine": "Palestine", "Kingdom of Norway": "Norway", "Republic of the Congo": "Congo", "Democratic Republic of the Congo": "DR Congo", "Czech Republic": "Czechia" };
 const artists = [...used].map(t => { const a = st.artists[t], q = a.wikidata, pl = q && PLACES[q];
   const infobox = (a.genres || []).length, genres = infobox ? a.genres : (q && WDGEN[q]) || [];
   return {
-  id: idOf[t], name: a.noWiki ? a.label : display(t), wikiTitle: a.noWiki ? null : t, kind: a.kind, description: a.shortDesc || null, origin: a.origin, activeFrom: a.activeFrom, genres,
+  id: idOf[t], name: a.noWiki ? a.label : display(t), wikiTitle: a.noWiki ? (a.xwiki || null) : t, kind: a.kind, description: a.shortDesc || null, origin: a.origin, activeFrom: a.activeFrom, genres,
   ...(!infobox && genres.length ? { genresFrom: "wikidata" } : {}),
   genreFamily: (() => { const f = primaryFamily(genres); return f >= 0 ? FAMILIES[f][0] : null; })(),
   place: pl ? { name: pl.name, lat: +pl.lat.toFixed(3), lon: +pl.lon.toFixed(3), country: COUNTRY[pl.country] || pl.country, countryId: pl.cq, wikidata: pl.p, basis: pl.prec === "country" || pl.p === pl.cq ? "country" : pl.prop === "P740" ? "formed" : "born" } : null,
@@ -143,7 +189,7 @@ const ai = {}; artists.forEach((a, i) => ai[a.id] = i);
 const si = {}; srcList.forEach((s, i) => si[s.id] = i);
 const bundle = {
   built: today,
-  a: artists.map(a => [a.name, a.kind === "group" ? 1 : 0, a.origin || "", a.activeFrom || 0, (a.genres || []).join(", "), a.isSeed ? 1 : 0, a.description || "", a.wikiTitle || "", a.ids.wikidata || "",
+  a: artists.map(a => [a.name, a.kind === "group" ? 1 : 0, a.origin || "", a.activeFrom || 0, (a.genres || []).join(", "), a.isSeed && HOME.has(a.wikiTitle) ? 1 : 0, a.description || "", a.wikiTitle || "", a.ids.wikidata || "",
     a.ids.appleMusic || a.ids.spotify ? { ...(a.ids.appleMusic ? { am: a.ids.appleMusic } : {}), ...(a.ids.spotify ? { sp: a.ids.spotify } : {}) } : 0]),
   e: influences.map(e => [ai[e.from], ai[e.to], e.sourceIds.map(s => si[s]), e.verified.map(v => [v.excerpt, v.url, v.outlet, v.tier]), e.rel === "teacher" ? 1 : 0]), // [5th] 1 = teacher/mentor link
   s: srcList.map(s => [s.title, s.section || "", s.excerpt, s.cites.map(c => [c.outlet || "", c.title || "", c.date || "", c.url || "", c.archiveUrl || "", c.author || "", c.note || ""]), s.citeAttached === "paragraph" ? 1 : 0, s.kind === "wikidata" ? "wd" : s.kind === "yt" ? "yt" : s.kind === "web" ? "web" : "wp", s.url, s.verified || null])

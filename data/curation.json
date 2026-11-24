@@ -1,14 +1,21 @@
 {
- "note": "Manual corrections applied by scripts/build.mjs. Edge keys use Wikipedia titles: \"From→To\".",
- "rejectEdges": [
-  "Galaxie 500→The Velvet Underground",
-  "DJ Shadow→Passenger (singer)"
- ],
- "rejectArtists": [
-  "Extended technique",
-  "Misogyny in rap music",
-  "Band (rock and pop)",
-  "Incidental music",
-  "Verse–chorus form"
- ]
+  "note": "Manual corrections applied by scripts/build.mjs. Edge keys use Wikipedia titles: \"From→To\".",
+  "rejectEdges": [
+    "Galaxie 500→The Velvet Underground",
+    "DJ Shadow→Passenger (singer)"
+  ],
+  "rejectArtists": [
+    "Extended technique",
+    "Misogyny in rap music",
+    "Band (rock and pop)",
+    "Incidental music",
+    "Verse–chorus form",
+    "AllHipHop",
+    "Electronic dance music",
+    "Opera",
+    "Program music",
+    "Pulitzer Prize for Music",
+    "Tastemaker Music",
+    "Ultimate Guitar"
+  ]
 }

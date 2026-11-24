@@ -1,5 +1,5 @@
 {
-  "status": "approved by the user (2026-11-19)",
+  "status": "20 approved by the user (2026-11-19); 180 more added at the user's request (2026-11-24): India, Sufi & qawwali, ghazal, Italy, France",
   "note": "Diverse across genre and era so lineages converge in interesting places.",
   "seeds": [
     {
@@ -83,6 +83,1080 @@
       "name": "Fred again..",
       "kind": "producer",
       "wiki": "Fred Again"
+    },
+    {
+      "name": "Lata Mangeshkar",
+      "kind": "solo",
+      "wiki": "Lata Mangeshkar",
+      "scene": "India"
+    },
+    {
+      "name": "Asha Bhosle",
+      "kind": "solo",
+      "wiki": "Asha Bhosle",
+      "scene": "India"
+    },
+    {
+      "name": "Mohammed Rafi",
+      "kind": "solo",
+      "wiki": "Mohammed Rafi",
+      "scene": "India"
+    },
+    {
+      "name": "Kishore Kumar",
+      "kind": "solo",
+      "wiki": "Kishore Kumar",
+      "scene": "India"
+    },
+    {
+      "name": "Mukesh",
+      "kind": "solo",
+      "wiki": "Mukesh (singer)",
+      "scene": "India"
+    },
+    {
+      "name": "Manna Dey",
+      "kind": "solo",
+      "wiki": "Manna Dey",
+      "scene": "India"
+    },
+    {
+      "name": "R. D. Burman",
+      "kind": "solo",
+      "wiki": "R. D. Burman",
+      "scene": "India"
+    },
+    {
+      "name": "S. D. Burman",
+      "kind": "solo",
+      "wiki": "S. D. Burman",
+      "scene": "India"
+    },
+    {
+      "name": "A. R. Rahman",
+      "kind": "solo",
+      "wiki": "A. R. Rahman",
+      "scene": "India"
+    },
+    {
+      "name": "Ilaiyaraaja",
+      "kind": "solo",
+      "wiki": "Ilaiyaraaja",
+      "scene": "India"
+    },
+    {
+      "name": "Shankar–Ehsaan–Loy",
+      "kind": "band",
+      "wiki": "Shankar–Ehsaan–Loy",
+      "scene": "India"
+    },
+    {
+      "name": "Vishal–Shekhar",
+      "kind": "band",
+      "wiki": "Vishal–Shekhar",
+      "scene": "India"
+    },
+    {
+      "name": "Amit Trivedi",
+      "kind": "solo",
+      "wiki": "Amit Trivedi",
+      "scene": "India"
+    },
+    {
+      "name": "Arijit Singh",
+      "kind": "solo",
+      "wiki": "Arijit Singh",
+      "scene": "India"
+    },
+    {
+      "name": "Shreya Ghoshal",
+      "kind": "solo",
+      "wiki": "Shreya Ghoshal",
+      "scene": "India"
+    },
+    {
+      "name": "Sonu Nigam",
+      "kind": "solo",
+      "wiki": "Sonu Nigam",
+      "scene": "India"
+    },
+    {
+      "name": "KK",
+      "kind": "solo",
+      "wiki": "KK (singer)",
+      "scene": "India"
+    },
+    {
+      "name": "Mohit Chauhan",
+      "kind": "solo",
+      "wiki": "Mohit Chauhan",
+      "scene": "India"
+    },
+    {
+      "name": "Sunidhi Chauhan",
+      "kind": "solo",
+      "wiki": "Sunidhi Chauhan",
+      "scene": "India"
+    },
+    {
+      "name": "Udit Narayan",
+      "kind": "solo",
+      "wiki": "Udit Narayan",
+      "scene": "India"
+    },
+    {
+      "name": "S. P. Balasubrahmanyam",
+      "kind": "solo",
+      "wiki": "S. P. Balasubrahmanyam",
+      "scene": "India"
+    },
+    {
+      "name": "K. J. Yesudas",
+      "kind": "solo",
+      "wiki": "K. J. Yesudas",
+      "scene": "India"
+    },
+    {
+      "name": "Hariharan",
+      "kind": "solo",
+      "wiki": "Hariharan (singer)",
+      "scene": "India"
+    },
+    {
+      "name": "Shankar Mahadevan",
+      "kind": "solo",
+      "wiki": "Shankar Mahadevan",
+      "scene": "India"
+    },
+    {
+      "name": "Anirudh Ravichander",
+      "kind": "solo",
+      "wiki": "Anirudh Ravichander",
+      "scene": "India"
+    },
+    {
+      "name": "Badshah",
+      "kind": "solo",
+      "wiki": "Badshah (rapper)",
+      "scene": "India"
+    },
+    {
+      "name": "Divine",
+      "kind": "solo",
+      "wiki": "Divine (rapper)",
+      "scene": "India"
+    },
+    {
+      "name": "Diljit Dosanjh",
+      "kind": "solo",
+      "wiki": "Diljit Dosanjh",
+      "scene": "India"
+    },
+    {
+      "name": "Sidhu Moose Wala",
+      "kind": "solo",
+      "wiki": "Sidhu Moose Wala",
+      "scene": "India"
+    },
+    {
+      "name": "Gurdas Maan",
+      "kind": "solo",
+      "wiki": "Gurdas Maan",
+      "scene": "India"
+    },
+    {
+      "name": "AP Dhillon",
+      "kind": "solo",
+      "wiki": "AP Dhillon",
+      "scene": "India"
+    },
+    {
+      "name": "Daler Mehndi",
+      "kind": "solo",
+      "wiki": "Daler Mehndi",
+      "scene": "India"
+    },
+    {
+      "name": "Lucky Ali",
+      "kind": "solo",
+      "wiki": "Lucky Ali",
+      "scene": "India"
+    },
+    {
+      "name": "Papon",
+      "kind": "solo",
+      "wiki": "Papon (singer)",
+      "scene": "India"
+    },
+    {
+      "name": "Kailash Kher",
+      "kind": "solo",
+      "wiki": "Kailash Kher",
+      "scene": "India"
+    },
+    {
+      "name": "Indian Ocean",
+      "kind": "band",
+      "wiki": "Indian Ocean (band)",
+      "scene": "India"
+    },
+    {
+      "name": "Parikrama",
+      "kind": "band",
+      "wiki": "Parikrama (band)",
+      "scene": "India"
+    },
+    {
+      "name": "The Local Train",
+      "kind": "band",
+      "wiki": "The Local Train",
+      "scene": "India"
+    },
+    {
+      "name": "Prateek Kuhad",
+      "kind": "solo",
+      "wiki": "Prateek Kuhad",
+      "scene": "India"
+    },
+    {
+      "name": "Ritviz",
+      "kind": "solo",
+      "wiki": "Ritviz",
+      "scene": "India"
+    },
+    {
+      "name": "Nucleya",
+      "kind": "solo",
+      "wiki": "Nucleya",
+      "scene": "India"
+    },
+    {
+      "name": "Thaikkudam Bridge",
+      "kind": "band",
+      "wiki": "Thaikkudam Bridge",
+      "scene": "India"
+    },
+    {
+      "name": "Raghu Dixit",
+      "kind": "solo",
+      "wiki": "Raghu Dixit",
+      "scene": "India"
+    },
+    {
+      "name": "Agam",
+      "kind": "band",
+      "wiki": "Agam (band)",
+      "scene": "India"
+    },
+    {
+      "name": "Euphoria",
+      "kind": "band",
+      "wiki": "Euphoria (Indian band)",
+      "scene": "India"
+    },
+    {
+      "name": "Bloodywood",
+      "kind": "band",
+      "wiki": "Bloodywood",
+      "scene": "India"
+    },
+    {
+      "name": "Anoushka Shankar",
+      "kind": "solo",
+      "wiki": "Anoushka Shankar",
+      "scene": "India"
+    },
+    {
+      "name": "Ravi Shankar",
+      "kind": "solo",
+      "wiki": "Ravi Shankar",
+      "scene": "India"
+    },
+    {
+      "name": "Zakir Hussain",
+      "kind": "solo",
+      "wiki": "Zakir Hussain (musician)",
+      "scene": "India"
+    },
+    {
+      "name": "Shivkumar Sharma",
+      "kind": "solo",
+      "wiki": "Shivkumar Sharma",
+      "scene": "India"
+    },
+    {
+      "name": "Bismillah Khan",
+      "kind": "solo",
+      "wiki": "Bismillah Khan",
+      "scene": "India"
+    },
+    {
+      "name": "Ali Akbar Khan",
+      "kind": "solo",
+      "wiki": "Ali Akbar Khan",
+      "scene": "India"
+    },
+    {
+      "name": "Bhimsen Joshi",
+      "kind": "solo",
+      "wiki": "Bhimsen Joshi",
+      "scene": "India"
+    },
+    {
+      "name": "Kishori Amonkar",
+      "kind": "solo",
+      "wiki": "Kishori Amonkar",
+      "scene": "India"
+    },
+    {
+      "name": "Kumar Gandharva",
+      "kind": "solo",
+      "wiki": "Kumar Gandharva",
+      "scene": "India"
+    },
+    {
+      "name": "Pandit Jasraj",
+      "kind": "solo",
+      "wiki": "Pandit Jasraj",
+      "scene": "India"
+    },
+    {
+      "name": "M. S. Subbulakshmi",
+      "kind": "solo",
+      "wiki": "M. S. Subbulakshmi",
+      "scene": "India"
+    },
+    {
+      "name": "L. Subramaniam",
+      "kind": "solo",
+      "wiki": "L. Subramaniam",
+      "scene": "India"
+    },
+    {
+      "name": "U. Srinivas",
+      "kind": "solo",
+      "wiki": "U. Srinivas",
+      "scene": "India"
+    },
+    {
+      "name": "Amjad Ali Khan",
+      "kind": "solo",
+      "wiki": "Amjad Ali Khan",
+      "scene": "India"
+    },
+    {
+      "name": "Vilayat Khan",
+      "kind": "solo",
+      "wiki": "Vilayat Khan",
+      "scene": "India"
+    },
+    {
+      "name": "Bade Ghulam Ali Khan",
+      "kind": "solo",
+      "wiki": "Bade Ghulam Ali Khan",
+      "scene": "India"
+    },
+    {
+      "name": "Gangubai Hangal",
+      "kind": "solo",
+      "wiki": "Gangubai Hangal",
+      "scene": "India"
+    },
+    {
+      "name": "Shubha Mudgal",
+      "kind": "solo",
+      "wiki": "Shubha Mudgal",
+      "scene": "India"
+    },
+    {
+      "name": "Kaushiki Chakraborty",
+      "kind": "solo",
+      "wiki": "Kaushiki Chakraborty",
+      "scene": "India"
+    },
+    {
+      "name": "Rashid Khan",
+      "kind": "solo",
+      "wiki": "Rashid Khan (musician)",
+      "scene": "India"
+    },
+    {
+      "name": "Nusrat Fateh Ali Khan",
+      "kind": "solo",
+      "wiki": "Nusrat Fateh Ali Khan",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Rahat Fateh Ali Khan",
+      "kind": "solo",
+      "wiki": "Rahat Fateh Ali Khan",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Abida Parveen",
+      "kind": "solo",
+      "wiki": "Abida Parveen",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Sabri Brothers",
+      "kind": "band",
+      "wiki": "Sabri Brothers",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Aziz Mian",
+      "kind": "solo",
+      "wiki": "Aziz Mian",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Wadali Brothers",
+      "kind": "band",
+      "wiki": "Wadali Brothers",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Nooran Sisters",
+      "kind": "band",
+      "wiki": "Nooran Sisters",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Rabbi Shergill",
+      "kind": "solo",
+      "wiki": "Rabbi Shergill",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Junoon",
+      "kind": "band",
+      "wiki": "Junoon (band)",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Sain Zahoor",
+      "kind": "solo",
+      "wiki": "Sain Zahoor",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Fareed Ayaz",
+      "kind": "solo",
+      "wiki": "Fareed Ayaz",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Hans Raj Hans",
+      "kind": "solo",
+      "wiki": "Hans Raj Hans",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Sanam Marvi",
+      "kind": "solo",
+      "wiki": "Sanam Marvi",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Arif Lohar",
+      "kind": "solo",
+      "wiki": "Arif Lohar",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Alam Lohar",
+      "kind": "solo",
+      "wiki": "Alam Lohar",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Atif Aslam",
+      "kind": "solo",
+      "wiki": "Atif Aslam",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Ali Zafar",
+      "kind": "solo",
+      "wiki": "Ali Zafar",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Nazia Hassan",
+      "kind": "solo",
+      "wiki": "Nazia Hassan",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Vital Signs",
+      "kind": "band",
+      "wiki": "Vital Signs (band)",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Strings",
+      "kind": "band",
+      "wiki": "Strings (band)",
+      "scene": "Sufi & qawwali"
+    },
+    {
+      "name": "Jagjit Singh",
+      "kind": "solo",
+      "wiki": "Jagjit Singh",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Mehdi Hassan",
+      "kind": "solo",
+      "wiki": "Mehdi Hassan",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Ghulam Ali",
+      "kind": "solo",
+      "wiki": "Ghulam Ali (singer)",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Begum Akhtar",
+      "kind": "solo",
+      "wiki": "Begum Akhtar",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Farida Khanum",
+      "kind": "solo",
+      "wiki": "Farida Khanum",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Iqbal Bano",
+      "kind": "solo",
+      "wiki": "Iqbal Bano",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Pankaj Udhas",
+      "kind": "solo",
+      "wiki": "Pankaj Udhas",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Anup Jalota",
+      "kind": "solo",
+      "wiki": "Anup Jalota",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Chitra Singh",
+      "kind": "solo",
+      "wiki": "Chitra Singh",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Talat Mahmood",
+      "kind": "solo",
+      "wiki": "Talat Mahmood",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Noor Jehan",
+      "kind": "solo",
+      "wiki": "Noor Jehan",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Ahmed Rushdi",
+      "kind": "solo",
+      "wiki": "Ahmed Rushdi",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Malika Pukhraj",
+      "kind": "solo",
+      "wiki": "Malika Pukhraj",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Bhupinder Singh",
+      "kind": "solo",
+      "wiki": "Bhupinder Singh (musician)",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Runa Laila",
+      "kind": "solo",
+      "wiki": "Runa Laila",
+      "scene": "Ghazal"
+    },
+    {
+      "name": "Lucio Battisti",
+      "kind": "solo",
+      "wiki": "Lucio Battisti",
+      "scene": "Italy"
+    },
+    {
+      "name": "Fabrizio De André",
+      "kind": "solo",
+      "wiki": "Fabrizio De André",
+      "scene": "Italy"
+    },
+    {
+      "name": "Mina",
+      "kind": "solo",
+      "wiki": "Mina (Italian singer)",
+      "scene": "Italy"
+    },
+    {
+      "name": "Adriano Celentano",
+      "kind": "solo",
+      "wiki": "Adriano Celentano",
+      "scene": "Italy"
+    },
+    {
+      "name": "Franco Battiato",
+      "kind": "solo",
+      "wiki": "Franco Battiato",
+      "scene": "Italy"
+    },
+    {
+      "name": "Lucio Dalla",
+      "kind": "solo",
+      "wiki": "Lucio Dalla",
+      "scene": "Italy"
+    },
+    {
+      "name": "Francesco De Gregori",
+      "kind": "solo",
+      "wiki": "Francesco De Gregori",
+      "scene": "Italy"
+    },
+    {
+      "name": "Vasco Rossi",
+      "kind": "solo",
+      "wiki": "Vasco Rossi",
+      "scene": "Italy"
+    },
+    {
+      "name": "Zucchero Fornaciari",
+      "kind": "solo",
+      "wiki": "Zucchero Fornaciari",
+      "scene": "Italy"
+    },
+    {
+      "name": "Ennio Morricone",
+      "kind": "solo",
+      "wiki": "Ennio Morricone",
+      "scene": "Italy"
+    },
+    {
+      "name": "Paolo Conte",
+      "kind": "solo",
+      "wiki": "Paolo Conte",
+      "scene": "Italy"
+    },
+    {
+      "name": "Domenico Modugno",
+      "kind": "solo",
+      "wiki": "Domenico Modugno",
+      "scene": "Italy"
+    },
+    {
+      "name": "Pino Daniele",
+      "kind": "solo",
+      "wiki": "Pino Daniele",
+      "scene": "Italy"
+    },
+    {
+      "name": "Gianna Nannini",
+      "kind": "solo",
+      "wiki": "Gianna Nannini",
+      "scene": "Italy"
+    },
+    {
+      "name": "Laura Pausini",
+      "kind": "solo",
+      "wiki": "Laura Pausini",
+      "scene": "Italy"
+    },
+    {
+      "name": "Eros Ramazzotti",
+      "kind": "solo",
+      "wiki": "Eros Ramazzotti",
+      "scene": "Italy"
+    },
+    {
+      "name": "Andrea Bocelli",
+      "kind": "solo",
+      "wiki": "Andrea Bocelli",
+      "scene": "Italy"
+    },
+    {
+      "name": "Giorgio Moroder",
+      "kind": "solo",
+      "wiki": "Giorgio Moroder",
+      "scene": "Italy"
+    },
+    {
+      "name": "Premiata Forneria Marconi",
+      "kind": "band",
+      "wiki": "Premiata Forneria Marconi",
+      "scene": "Italy"
+    },
+    {
+      "name": "Banco del Mutuo Soccorso",
+      "kind": "band",
+      "wiki": "Banco del Mutuo Soccorso",
+      "scene": "Italy"
+    },
+    {
+      "name": "Goblin",
+      "kind": "band",
+      "wiki": "Goblin (band)",
+      "scene": "Italy"
+    },
+    {
+      "name": "Måneskin",
+      "kind": "band",
+      "wiki": "Måneskin",
+      "scene": "Italy"
+    },
+    {
+      "name": "Jovanotti",
+      "kind": "solo",
+      "wiki": "Jovanotti",
+      "scene": "Italy"
+    },
+    {
+      "name": "Luciano Ligabue",
+      "kind": "solo",
+      "wiki": "Luciano Ligabue",
+      "scene": "Italy"
+    },
+    {
+      "name": "Litfiba",
+      "kind": "band",
+      "wiki": "Litfiba",
+      "scene": "Italy"
+    },
+    {
+      "name": "Afterhours",
+      "kind": "band",
+      "wiki": "Afterhours (band)",
+      "scene": "Italy"
+    },
+    {
+      "name": "Subsonica",
+      "kind": "band",
+      "wiki": "Subsonica",
+      "scene": "Italy"
+    },
+    {
+      "name": "CCCP Fedeli alla linea",
+      "kind": "band",
+      "wiki": "CCCP Fedeli alla linea",
+      "scene": "Italy"
+    },
+    {
+      "name": "Caparezza",
+      "kind": "solo",
+      "wiki": "Caparezza",
+      "scene": "Italy"
+    },
+    {
+      "name": "Sfera Ebbasta",
+      "kind": "solo",
+      "wiki": "Sfera Ebbasta",
+      "scene": "Italy"
+    },
+    {
+      "name": "Mahmood",
+      "kind": "solo",
+      "wiki": "Mahmood (singer)",
+      "scene": "Italy"
+    },
+    {
+      "name": "Rino Gaetano",
+      "kind": "solo",
+      "wiki": "Rino Gaetano",
+      "scene": "Italy"
+    },
+    {
+      "name": "Giorgio Gaber",
+      "kind": "solo",
+      "wiki": "Giorgio Gaber",
+      "scene": "Italy"
+    },
+    {
+      "name": "Raffaella Carrà",
+      "kind": "solo",
+      "wiki": "Raffaella Carrà",
+      "scene": "Italy"
+    },
+    {
+      "name": "Mia Martini",
+      "kind": "solo",
+      "wiki": "Mia Martini",
+      "scene": "Italy"
+    },
+    {
+      "name": "Luigi Tenco",
+      "kind": "solo",
+      "wiki": "Luigi Tenco",
+      "scene": "Italy"
+    },
+    {
+      "name": "Ludovico Einaudi",
+      "kind": "solo",
+      "wiki": "Ludovico Einaudi",
+      "scene": "Italy"
+    },
+    {
+      "name": "Nino Rota",
+      "kind": "solo",
+      "wiki": "Nino Rota",
+      "scene": "Italy"
+    },
+    {
+      "name": "Édith Piaf",
+      "kind": "solo",
+      "wiki": "Édith Piaf",
+      "scene": "France"
+    },
+    {
+      "name": "Serge Gainsbourg",
+      "kind": "solo",
+      "wiki": "Serge Gainsbourg",
+      "scene": "France"
+    },
+    {
+      "name": "Jacques Brel",
+      "kind": "solo",
+      "wiki": "Jacques Brel",
+      "scene": "France"
+    },
+    {
+      "name": "Charles Aznavour",
+      "kind": "solo",
+      "wiki": "Charles Aznavour",
+      "scene": "France"
+    },
+    {
+      "name": "Georges Brassens",
+      "kind": "solo",
+      "wiki": "Georges Brassens",
+      "scene": "France"
+    },
+    {
+      "name": "Léo Ferré",
+      "kind": "solo",
+      "wiki": "Léo Ferré",
+      "scene": "France"
+    },
+    {
+      "name": "Barbara",
+      "kind": "solo",
+      "wiki": "Barbara (singer)",
+      "scene": "France"
+    },
+    {
+      "name": "Françoise Hardy",
+      "kind": "solo",
+      "wiki": "Françoise Hardy",
+      "scene": "France"
+    },
+    {
+      "name": "Jane Birkin",
+      "kind": "solo",
+      "wiki": "Jane Birkin",
+      "scene": "France"
+    },
+    {
+      "name": "Johnny Hallyday",
+      "kind": "solo",
+      "wiki": "Johnny Hallyday",
+      "scene": "France"
+    },
+    {
+      "name": "Michel Polnareff",
+      "kind": "solo",
+      "wiki": "Michel Polnareff",
+      "scene": "France"
+    },
+    {
+      "name": "Alain Bashung",
+      "kind": "solo",
+      "wiki": "Alain Bashung",
+      "scene": "France"
+    },
+    {
+      "name": "Air",
+      "kind": "band",
+      "wiki": "Air (French band)",
+      "scene": "France"
+    },
+    {
+      "name": "Justice",
+      "kind": "band",
+      "wiki": "Justice (band)",
+      "scene": "France"
+    },
+    {
+      "name": "M83",
+      "kind": "band",
+      "wiki": "M83 (band)",
+      "scene": "France"
+    },
+    {
+      "name": "Christine and the Queens",
+      "kind": "solo",
+      "wiki": "Christine and the Queens",
+      "scene": "France"
+    },
+    {
+      "name": "Stromae",
+      "kind": "solo",
+      "wiki": "Stromae",
+      "scene": "France"
+    },
+    {
+      "name": "Indochine",
+      "kind": "band",
+      "wiki": "Indochine (band)",
+      "scene": "France"
+    },
+    {
+      "name": "Noir Désir",
+      "kind": "band",
+      "wiki": "Noir Désir",
+      "scene": "France"
+    },
+    {
+      "name": "Manu Chao",
+      "kind": "solo",
+      "wiki": "Manu Chao",
+      "scene": "France"
+    },
+    {
+      "name": "IAM",
+      "kind": "band",
+      "wiki": "IAM (band)",
+      "scene": "France"
+    },
+    {
+      "name": "MC Solaar",
+      "kind": "solo",
+      "wiki": "MC Solaar",
+      "scene": "France"
+    },
+    {
+      "name": "Booba",
+      "kind": "solo",
+      "wiki": "Booba",
+      "scene": "France"
+    },
+    {
+      "name": "PNL",
+      "kind": "band",
+      "wiki": "PNL (band)",
+      "scene": "France"
+    },
+    {
+      "name": "Gojira",
+      "kind": "band",
+      "wiki": "Gojira (band)",
+      "scene": "France"
+    },
+    {
+      "name": "Alcest",
+      "kind": "band",
+      "wiki": "Alcest",
+      "scene": "France"
+    },
+    {
+      "name": "Jean-Michel Jarre",
+      "kind": "solo",
+      "wiki": "Jean-Michel Jarre",
+      "scene": "France"
+    },
+    {
+      "name": "Erik Satie",
+      "kind": "solo",
+      "wiki": "Erik Satie",
+      "scene": "France"
+    },
+    {
+      "name": "Claude Debussy",
+      "kind": "solo",
+      "wiki": "Claude Debussy",
+      "scene": "France"
+    },
+    {
+      "name": "Django Reinhardt",
+      "kind": "solo",
+      "wiki": "Django Reinhardt",
+      "scene": "France"
+    },
+    {
+      "name": "Yann Tiersen",
+      "kind": "solo",
+      "wiki": "Yann Tiersen",
+      "scene": "France"
+    },
+    {
+      "name": "Étienne Daho",
+      "kind": "solo",
+      "wiki": "Étienne Daho",
+      "scene": "France"
+    },
+    {
+      "name": "Dalida",
+      "kind": "solo",
+      "wiki": "Dalida",
+      "scene": "France"
+    },
+    {
+      "name": "France Gall",
+      "kind": "solo",
+      "wiki": "France Gall",
+      "scene": "France"
+    },
+    {
+      "name": "Magma",
+      "kind": "band",
+      "wiki": "Magma (band)",
+      "scene": "France"
+    },
+    {
+      "name": "Laurent Garnier",
+      "kind": "solo",
+      "wiki": "Laurent Garnier",
+      "scene": "France"
+    },
+    {
+      "name": "Kavinsky",
+      "kind": "solo",
+      "wiki": "Kavinsky",
+      "scene": "France"
+    },
+    {
+      "name": "Pritam Chakraborty",
+      "kind": "solo",
+      "wiki": "Pritam Chakraborty",
+      "scene": "India"
+    },
+    {
+      "name": "Area",
+      "kind": "band",
+      "wiki": "Area (Italian band)",
+      "scene": "Italy"
+    },
+    {
+      "name": "Phoenix",
+      "kind": "band",
+      "wiki": "Phoenix (French band)",
+      "scene": "France"
     }
   ]
 }

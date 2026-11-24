@@ -6,7 +6,7 @@ const NOT_ARTIST_DESC = /\b(album|song|single|record label|genre|film|television
 
 export function stripComments(t) { return t.replace(/<!--[\s\S]*?-->/g, ""); }
 
-function removeTemplates(s, keep) {
+export function removeTemplates(s, keep) {
   // innermost-first removal; keep text of a few inline templates
   let prev;
   do {
@@ -98,9 +98,17 @@ const TRIG = [
   { re: /\bunder\s+the\s+(?:tutelage|guidance|mentorship|instruction|wing)\s+of\b/gi, dir: "fwd", teach: true },
   { re: /\b(?:took|taking|received|had)\s+(?:\w+\s+){0,3}?lessons\s+(?:from|with)\b/gi, dir: "fwd", teach: true },
   { re: /\bapprenticed\s+(?:himself\s+|herself\s+)?(?:to|with|under)\b/gi, dir: "fwd", teach: true },
+  // Indian / Pakistani classical, Sufi and ghazal lineages (guru–shishya, ustad–shagird): user request 2026-11-24
+  { re: /\b(?:learnt|learned|learning|learns|learn)\s+(?:\w+\s+){0,5}?from\b(?!\s+(?:watching|listening|hearing|copying|imitating|playing|studying|reading|records|recordings|albums|the radio|radio)\b)(?!\s+(?:his|her|their|the|a|an|this|that|these|those|its|my|our)\s+(?:mistakes|experience|records|recordings|albums|radio|films?|movies|books|scratch|listening))/gi, dir: "fwd", teach: true },
+  { re: /\b(?:received|receiving|got|getting|took|taking|had|began|started|continued|underwent)\s+(?:\w+\s+){0,4}?(?:training|tutelage|taleem|talim|instruction|grounding|lessons|education)\s+(?:\w+\s+){0,3}?(?:from|under)\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:training|taleem|talim)\s+(?:\w+\s+){0,3}?(?:was\s+)?(?:from|under)\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:shagird|shishya|disciple|ganda[\s-]?bandh(?:an)?)\s+(?:of|with|to|under)\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:became|become|becoming|was|is)\s+(?:a\s+|the\s+)?(?:\w+\s+)?(?:disciple|shagird|shishya|student|pupil)\s+of\b/gi, dir: "fwd", teach: true },
+  { re: /\b(?:groomed|nurtured|initiated\s+into)\s+(?:\w+\s+){0,4}?by\b/gi, dir: "fwd", passive: true, teach: true },
+  { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:guru|gurus|ustad|ustads|guruji)\s+(?:was|is|were|included|include)\b/gi, dir: "fwd", teach: true },
   { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:teachers|mentors|instructors)\s+(?:included|include|were|are)\b/gi, dir: "fwd", teach: true },
   { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:teacher|mentor|instructor)\s+(?:was|is)\b/gi, dir: "fwd", teach: true },
-  { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:students|pupils|protégés|proteges|mentees)\s+(?:included|include|were|are|have included)\b/gi, dir: "rev", teach: true },
+  { re: /\b(?:his|her|their)\s+(?:\w+\s+)?(?:students|pupils|protégés|proteges|mentees|disciples|shagirds|shishyas)\s+(?:included|include|were|are|have included)\b/gi, dir: "rev", teach: true },
   { re: /\btaught\s+(?!(?:him|her|them|me|us|himself|herself|themselves|myself)\b)(?:\w+\s+){0,3}?to\b/gi, dir: "rev", teach: true },
   { re: /\b(?:taught|mentored|tutored|coached)\s+(?:students\s+(?:such as|including)\s+|(?:many|numerous|several)\s+(?:\w+\s+)?(?:students|musicians|artists)[^.]{0,30}?(?:including|such as)\s+)?(?=[⟪\[A-Z])/g, dir: "rev", teach: true },
   // reverse: links that follow were influenced BY the subject
@@ -112,7 +120,7 @@ const TRIG = [
   { re: /\b(?:artists|musicians|bands|acts|groups|singers|performers|rappers|producers)\s+(?:who\s+have\s+|that\s+have\s+)?(?:cited|influenced by|inspired by|citing)\b/gi, dir: "rev", list: true },
   { re: /\b(?:influential|inspirational)\s+(?:on|to|for|among|upon)\b/gi, dir: "rev" },
 ];
-const INF_WORD = /influen|inspir|idol|hero|favou?rite|fan of|grew up|admire|revere|homage|indebted|debt to|drew from|draws from|drawn from|modell?ed|studie[ds] (?:\w+ ){0,3}(?:under|with)|studying (?:\w+ ){0,3}(?:under|with)|pupil|student of|disciple|apprentice|protégée?|protege|mentor|tutelage|lessons (?:from|with)|apprenticed|teachers? (?:included|include|were|was)|students (?:included|include)|taught/i;
+const INF_WORD = /learn[ted]|training|tutelage|taleem|talim|shagird|shishya|ganda|guru|ustad|groomed|initiated into|nurtured|disciples?|influen|inspir|idol|hero|favou?rite|fan of|grew up|admire|revere|homage|indebted|debt to|drew from|draws from|drawn from|modell?ed|studie[ds] (?:\w+ ){0,3}(?:under|with)|studying (?:\w+ ){0,3}(?:under|with)|pupil|student of|disciple|apprentice|protégée?|protege|mentor|tutelage|lessons (?:from|with)|apprenticed|teachers? (?:included|include|were|was)|students (?:included|include)|taught/i;
 const CITE_TAIL = /\bas\s+(?:an?\s+|one of (?:his|her|their|the)\s+|his\s+|her\s+|their\s+|the\s+)?(?:(?:main|major|primary|key|big|biggest|early|strong|significant|important|formative|direct|huge|chief|favou?rite|personal|musical|greatest|important|lasting|seminal|initial|primary|principal|enormous|profound|crucial|particular)\s+)*(?:influences?|inspirations?|idols?|heroes|hero|favou?rites?|favou?rite\s+\w+)\b|\bamong\s+(?:his|her|their)\s+(?:\w+\s+)?(?:influences|inspirations|favou?rites)\b|\bfor\s+(?:inspiring|influencing)\b|\bas\s+having\s+(?:a\s+)?(?:great|big|huge|major|strong|profound|significant|lasting)?\s*(?:impact|influence)\b|\bas\s+influential\b/i;
 
 function sentencesOf(wt) {
@@ -140,7 +148,7 @@ function sentencesOf(wt) {
   return { sents: out, refs };
 }
 
-function plainWithLinks(raw) {
+export function plainWithLinks(raw) {
   const links = []; let plain = "";
   let i = 0; const re = /\[\[([^\]|#]*)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, s = raw.replace(/⟦\d+⟧/g, "");
   let m;
@@ -211,16 +219,25 @@ export function influenceCandidates(page, opts = {}) {
           if (/[;:]|\s[–—]\s/.test(between)) continue;
           // a new clause in which the subject acts ("…, Celentano started playing in a band with X") ends the trigger's reach
           if (new RegExp(",\\s+(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + subjShort.split(" ").pop().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|he|she|they|the band|the group)\\s+(?!(?:was|were|is|are|has|had|have|also|and)\\b)[a-z]+(?:ed|s)?\\b", "i").test(between)) continue;
+          const between0 = between;
           if (h.teach) {
+            const between = between0.replace(/\([^)]*\)/g, " "); // a bracketed aside inside a list ("(who wrote about him)") says nothing about who taught whom
             { const pre = plain.slice(0, h.at); if ((pre.match(/\(/g) || []).length > (pre.match(/\)/g) || []).length) continue; } // inside brackets: "(1905–1955, a pupil of X)" describes someone else
-            if (/\b(?:played|joined|performed|recorded|toured|worked|formed|founded|became|went on|moved|met|married|appeared|used|introduced|recommended|referred|brother-in-law|sister-in-law)\b/i.test(between)) continue;
+            if (/\b(?:played|joined|performed|recorded|toured|worked|formed|founded|became|went on|moved|met|married|appeared|used|introduced|recommended|referred|brother-in-law|sister-in-law|patterned|modell?ed|compared|cited|influenced|inspired|idoli[sz]ed|admired|carries|carried|tradition|member|members|known|working|married|conservatoire|conservatory|tapes?|records?|recordings?|albums?|videos?|cds?|cassettes?|radio|youtube|television|tv)\b/i.test(between)) continue;
+            if (/,\s+(?:a|an|the|himself|herself|itself|themselves)(?:\s+(?:a|an|the))?(?:\s+[\w-]+){0,2}\s*$/i.test(plain.slice(Math.max(0, h.at - 50), h.at))) continue; // "a disciple of P, a senior disciple of [[X]]": the phrase describes P, not the subject
+            if (/,\s+(?:the|a|an)\s+[^,]*\b(?:for|of|in|with|at|to)\b/i.test(between)) continue; // "from Jana Jae, the one-time wife of / player for [[X]]": an appositive about someone else
+            if (/\b(?:conservato(?:ry|ire)|academy|school|college|university|institute|orchestra|choir|festival|gharana|style|music)\b/i.test(l.label) || /^(?:charanga|gharana)\b/i.test(l.target)) continue; // institutions, schools of style and genres are not teachers
+            if (h.dir === "rev" && /\bwho\b/i.test(plain.slice(Math.max(0, h.at - 120), h.at).split(/[.;]\s/).pop())) continue; // "Lou Honig, who also taught [[X]]": a third person did the teaching
             if (/\s(?:and|then)\s/i.test(h.txt)) continue; // "studied violin and worked with X": the phrase spans two verbs // a later clause about something else
             if (/\b(?:classmates?|fellow|alongside|together with|with whom|contemporaries|peers|musicians such as|students such as|such musicians as|songs by|music (?:of|by)|works (?:of|by)|pieces by|methods?|treatise|repertoire)\b/i.test(between)) continue; // classmates, repertoire or methods, not teachers
+            if (/\b(?:father|mother|son|daughter|grandson|granddaughter|grandfather|grandmother|descendants?|ancestors?|nephew|niece|brother|sister|wife|husband|uncle|aunt|cousin|disciples?|students?|pupils?|founder|lineage|family)\s+of\b|\b(?:whose|who|which)\b/i.test(between)) continue; // "trained by X, the father of [[Y]]" / "descendants of [[Tansen]]": Y is a relative or ancestor, not the teacher
             if (/^['’]s\b/.test(plain.slice(l.at + l.label.length))) continue; // "taught Cherubini's methods": a possessive is a thing, not a person taught
             const sur = subjShort.split(" ").pop();
-            if (h.dir === "fwd" && new RegExp("\\b(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + sur.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b").test(between)) dir = "rev"; // "who studied with <Subject> were X": X is the student
+            { const sm = h.dir === "fwd" ? new RegExp("(?<!(?!(?:Pandit|Ustad|Smt|Shri|Sri|Begum|Guru|Vidwan|Sir|Dr|Mr|Mrs|Ms|Madame|Maestro)\\b)[A-Z][\\w.'’-]*\\s)\\b(?:" + subjShort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "|" + sur.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b").exec(between) : null;
+              if (sm) { if (sm.index <= 24) dir = "rev"; else continue; } } // "who studied with <Subject> were X": X is the student. "a disciple of Roach, <Subject> was compared to X": a new clause, drop
+            if (h.dir === "rev" && new RegExp("\\b" + sur.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(plain.slice(h.at, h.at + h.txt.length + 40))) continue; // "who taught <Subject>": the subject is the one taught // "who studied with <Subject> were X": X is the student
             const clause = plain.slice(Math.max(0, h.at - 120), h.at).split(/[.;]\s/).pop();
-            if (dir === "fwd" && /\b(?:grand(?:father|mother)|father|mother|brother|sister|uncle|aunt|wife|husband|son|daughter|cousin|parents?|who)\b/i.test(clause)) continue; // someone else (a relative, "who …") took the lessons
+            if (dir === "fwd" && /\b(?:grand(?:father|mother)|father|mother|brother|sister|uncle|aunt|wife|husband|son|daughter|cousin|parents?|who|married|spouse|partner)\b/i.test(clause)) continue; // someone else (a relative, "who …") took the lessons
           }
           // "the biggest influence on him (as a bassist) is X": the object of "influence on" is the subject, so X influenced the subject
           if (h.dir === "rev" && /\binfluence\s+on\b/i.test(h.txt) && /^\s*(?:him|her|them|me|us|his|their)\b[^.]{0,60}?\b(?:is|was|were|are|has been|have been)\b/i.test(between)) dir = "fwd";

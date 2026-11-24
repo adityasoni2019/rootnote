@@ -227,7 +227,7 @@
     insp.innerHTML = `<button class="x" id="close" aria-label="Close panel">✕</button>
       <div class="ih"><div class="eyebrow">${meta}</div><h1>${esc(a.name)}</h1>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ""}
         ${a.genres ? `<div class="chips">${a.genres.split(", ").map(g => `<button class="chip" data-genre="${esc(g)}" title="Open ${esc(g.toLowerCase())} in Genres">${esc(g.toLowerCase())}</button>`).join("")}</div>` : ""}
-        <div class="acts"><button class="btn pri" id="rev">${more ? `Reveal all ${list.length}` : expanded[mode].has(i) ? "Revealed on canvas" : "Reveal on canvas"}</button><button class="btn" id="hide">Hide what it revealed</button>${a.wiki ? `<a class="btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(a.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikipedia ↗</a>` : a.qid ? `<a class="btn" href="https://www.wikidata.org/wiki/${a.qid}" target="_blank" rel="noopener">Wikidata ↗</a>` : ""}</div></div>
+        <div class="acts"><button class="btn pri" id="rev">${more ? `Reveal all ${list.length}` : expanded[mode].has(i) ? "Revealed on canvas" : "Reveal on canvas"}</button><button class="btn" id="hide">Hide what it revealed</button>${a.wiki ? `<a class="btn" href="${wikiUrl(a.wiki)}" target="_blank" rel="noopener">Wikipedia${/^[a-z]{2,3}:/.test(a.wiki) ? " (" + a.wiki.slice(0, a.wiki.indexOf(":")) + ")" : ""} ↗</a>` : a.qid ? `<a class="btn" href="https://www.wikidata.org/wiki/${a.qid}" target="_blank" rel="noopener">Wikidata ↗</a>` : ""}</div></div>
       <div class="tabs" role="tablist"><button role="tab" data-mode="by" aria-selected="${mode === "by"}">Influenced by<span>${nInf("by")}</span></button><button role="tab" data-mode="on" aria-selected="${mode === "on"}">Influenced<span>${nInf("on")}</span></button></div>
       <div class="ib">${list.length ? inf.slice(0, SHOW).map(rowHTML).join("") + (inf.length > SHOW ? `<div class="empty">…and ${inf.length - SHOW} more. Use search to jump to any of them.</div>` : "") + (!inf.length ? `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.</div>` : "") + tchHTML
         : `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.${(mode === "by" ? out[i] : inn[i]).length ? `<button class="btn" id="flip">See ${mode === "by" ? "who it influenced" : "its influences"} (${(mode === "by" ? out[i] : inn[i]).length})</button>` : ""}</div>`}
@@ -253,11 +253,14 @@
       b.onmouseleave = () => { hover = null; paint(); };
     });
   }
+  // "fr:Noir Désir" -> French Wikipedia; plain titles are English
+  const wikiUrl = t => { const m = /^([a-z]{2,3}):(.+)$/.exec(t); return `https://${m ? m[1] : "en"}.wikipedia.org/wiki/${encodeURIComponent((m ? m[2] : t).replace(/ /g, "_"))}`; };
+  const LANG = { fr: "French", it: "Italian", es: "Spanish", pt: "Portuguese", de: "German" };
   function srcHTML(src) {
     const cites = src.cites.map(c => c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.outlet || hostOf(c.url))}${c.date ? ", " + esc(c.date) : ""}</a>${c.title && c.title !== c.outlet ? ` “${esc(c.title)}”` : ""}${c.archive ? ` · <a href="${esc(c.archive)}" target="_blank" rel="noopener">archive</a>` : ""}` : esc([c.outlet, c.title, c.date, c.note].filter(Boolean).join(", ") || "offline source")).join("; ");
     if (src.kind === "yt" || src.kind === "web") { const t = (src.url.match(/[?&]t=(\d+)s/) || [])[1]; const mmss = t ? ` at ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}` : "";
       return `<div class="src">${src.kind === "yt" ? "YouTube" : "Web"} · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc((src.cites[0] && src.cites[0].outlet) || hostOf(src.url))}${src.page ? ": " + esc(src.page) : ""}${mmss} ↗</a></div>`; }
-    const where = src.kind === "wd" ? `Wikidata, <a href="${esc(src.url)}" target="_blank" rel="noopener">statement ↗</a>` : `Wikipedia, <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.page)}${src.section ? " § " + esc(src.section) : ""}</a>`;
+    const where = src.kind === "wd" ? `Wikidata, <a href="${esc(src.url)}" target="_blank" rel="noopener">statement ↗</a>` : `Wikipedia${(() => { const l = (/^https:\/\/([a-z]{2,3})\.wikipedia/.exec(src.url) || [])[1]; return l && l !== "en" ? ` (${LANG[l] || l})` : ""; })()}, <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.page)}${src.section ? " § " + esc(src.section) : ""}</a>`;
     return `<div class="src"><span class="tier">C</span>${where}${src.para ? ' <span title="The citation sits at the end of the paragraph">(paragraph citation)</span>' : ""}<br>Cites: ${cites}</div>`;
   }
   const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; } };

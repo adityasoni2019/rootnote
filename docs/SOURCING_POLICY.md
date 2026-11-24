@@ -44,6 +44,14 @@
 
 **Upgrade path to Tier A/B:** open the cited URL, copy the artist's own words (A) or the outlet's statement (B) verbatim, and add a `sources.json` record of that type. The edge's tier then becomes the best tier among its sources.
 
+## Other-language Wikipedias (2026-11-24)
+`scripts/xwiki.mjs` applies the v1 rules to the French, Italian, Spanish and Portuguese Wikipedias:
+- The sentence must state the influence or the teaching explicitly ("influencé par", "influenzato da", "influenciado por", "élève de", "allievo di"...), and it must carry a `<ref>`. A paragraph-closing reference is accepted and flagged, as in English. Text tagged "référence nécessaire", "senza fonte" or "cita requerida" is never used.
+- The subject page and the linked page must both be musicians. That means a music infobox on that wiki, or a musician already in the published English graph (matched by Wikidata QID). The French visual-artist infobox ("Infobox Artiste") is **not** a music template.
+- Rejected: comparisons, negations, works ("the album/tour/single/musical was inspired by"), events ("inspired by the death of / relationship with"), relatives and appositives ("trained by X, the father of [[Y]]"), "fan of the group, including X" (the list is the fans), relative clauses before reverse triggers ("artists who influenced his style, including X"), and new clauses.
+- The excerpt is stored verbatim in its language. The source links to the exact section of that Wikipedia, and the cited reference is shown (short-form citations like `{{harvsp|Besse|2012|p=59}}` are rendered as "Besse, 2012, p. 59"). Tier C.
+- **Measured precision** (random samples, hand-checked, 2026-11-24): Italian 38/40, then 32/35 after fixes; French 40/45 before the painter-infobox fix, about 37/40 after; Spanish 27/28; Portuguese 25/28. Each error class found was fixed in the rules before the final run.
+
 ## Open-web sources (2026-11-20)
 - **YouTube transcripts:** accepted when the video is about the artist (their name is in the title or channel) and the statement uses strong wording ("influenced by", "inspired by", "my biggest influence", "grew up listening to", "big fan of") followed closely by the artist name. Interviewer speech ("your ...") is excluded. The tier is A, with a link to the exact timestamp.
 - **Articles and interviews found by search:** the same directional rules as verify.mjs. Single-word names that are dictionary words (including plurals and -ed forms) never match on their own. Names must keep their capitalisation in article text.

@@ -28,7 +28,7 @@ IDs are **kebab-case slugs** of the canonical name (`cigarettes-after-sex`, `the
     "ids": {                             // external identifiers, all optional; used to dedupe and link out
       "musicbrainz": "…",
       "wikidata": "Q…",
-      "appleMusic": ["…"],               // Wikidata P2850 (scripts/listen.mjs). The player loads 30-second previews of the top songs
+      "appleMusic": ["…"],               // (artist.wikiTitle may be "fr:Titre" / "it:Titolo" for musicians found only on another Wikipedia)               // Wikidata P2850 (scripts/listen.mjs). The player loads 30-second previews of the top songs
       "spotify": "…",                    // Wikidata P1902. Spotify's embedded artist player
       "deezer": "…"                      // Wikidata P2722 (link-out only; Deezer's API is closed in some countries)
     },

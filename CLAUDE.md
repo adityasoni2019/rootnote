@@ -36,6 +36,7 @@ node scripts/manual.mjs         # resolve hand-researched claims in data/manual.
 node scripts/places.mjs         # Wikidata place of formation / birth + coordinates for every artist (Atlas view; resumable)
 node scripts/wdgenres.mjs       # Wikidata genres for artists whose infobox lists none (resumable)
 node scripts/listen.mjs         # Wikidata Apple Music / Spotify / Deezer artist IDs for the music player (resumable)
+node scripts/xwiki.mjs fr|it|es|pt [list|fetch|extract]   # influence claims from other-language Wikipedias, same rules (cited sentence, musician link); build.mjs merges data/cache/xwiki-*.json by Wikidata QID
 node scripts/coverage.mjs       # where the graph is thin
 node scripts/discover.mjs       # EXPERIMENTAL, not merged: new links from opened articles (audit was ~45% wrong; needs work)
 ```

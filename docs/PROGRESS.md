@@ -10,6 +10,20 @@ _Update this at the end of every session: what was done, current counts, what's 
 - **Data:** built by the Wikipedia pipeline (see SOURCING_POLICY, "The v1 pipeline"). All edges are currently **Tier C** (a cited reference sentence). Counts are in "Session history".
 - **Design:** the user picked **01 Liner Notes + 02 Signal + 04 Observatory (minus the space theme)**. The app merges them: Liner Notes type, paper and footnotes; Signal's chrome and inspector; Observatory's click-to-reveal.
 
+## Growth push toward 100k (2026-11-24, session 3)
+- **The user asked for:** about 200 seeds (Indian, Italian, French, Sufi, ghazal) and a recursive crawl of influences until no more turn up, with a goal of 50k and then 100k artists.
+- **Seeds:** `data/seeds.json` now has 199. The original 20 are unchanged, and 179 were added with a `scene` field (India 67, Sufi & qawwali 20, Ghazal 15, Italy 39, France 38). Every one was checked as a Wikipedia musician page. The app's landing ring still shows only the original 20 (`HOME` in build.mjs). The scene seeds are crawl roots.
+- **Recursive crawl** (`crawl.mjs 60 2000000`): the English Wikipedia closure had **already converged**. 201,350 pages are processed and 161,647 musician pages known; the seeds added only 10 new pages and 3 claims. Every seed's ancestry was already crawled. The limit is evidence (cited influence sentences), not seeds.
+- **Guru–shishya lineages:** extract.mjs gained the phrasings "learnt from", "received training from", "taleem", "shagird / shishya / disciple of", "ganda bandhan", "initiated into music by", "his guru was" and "his disciples include". Three audits (45, 40, 40 random teacher claims) drove fixes for relatives and appositives ("X, the father of [[Y]]"), "Guided by Voices" read as "guided by", institutions and gharanas as teachers, recordings ("learned from a tape of"), shared surnames ("Krishna Chandra Dey" vs Manna Dey) and "who taught <subject>". Re-extraction removed about 820 old teacher claims that were wrong and added about 600 new ones. test-extract now has 72 cases.
+- **Other-language Wikipedias** (`scripts/xwiki.mjs`, see SOURCING_POLICY): French 2,472 edges (344 artists with no English page), Italian 1,024, Spanish 743 and Portuguese 627. Musicians found only on another Wikipedia link there ("Wikipedia (fr)").
+- **Curation:** concept pages that had slipped in as artists are rejected (Electronic dance music, Opera, Program music, Pulitzer Prize for Music, AllHipHop, Ultimate Guitar, Tastemaker Music). Artists with two titles for one QID are merged in build.
+- **Result:** **35,269 artists · 83,122 links** (from 33,889 · 78,553).
+- **Why not 100k, measured:**
+  1. Accepting uncited Wikipedia influence sentences would add about 27% more claims (10% sample: 9,256 vs 7,282) and about 25% more artists, so roughly 42k. It breaks the sourcing rule and needs the user's decision.
+  2. Wikidata P737 covers only about 2,300 musicians in total.
+  3. More languages (de, ja, ru, nl, pl, sv) would add a few hundred artists each.
+  4. The realistic routes past 50k are licensed editorial data (AllMusic "Influencers / Followers", Tier B; scraping is against their terms) or open-web interview research at scale with a paid search API (research.mjs lanes exist, but Brave's free tier throttles them).
+
 ## Music player (2026-11-24, session 3)
 - The user asked to "play some of their best music on the website itself" for every band. `app/player.js` and `app/player.css` add this on top of everything, talking to the graph only through `window.RN` (`RN.onInspect`, `RN.playing`, `RN.player`).
   - **Sources:** `scripts/listen.mjs` takes streaming IDs from Wikidata: Apple Music P2850 (7,628 artists), Spotify P1902 (11,652) and Deezer P2722 (13,060). They ship in the shards as `listen`. At runtime the iTunes Lookup API (CORS, no key) returns the artist's songs in Apple's popularity order with 30-second previews.
