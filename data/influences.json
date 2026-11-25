@@ -69894,13 +69894,22 @@
   "from": "tina-turner",
   "to": "beyonce",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-tz",
-   "src-qhw"
+   "src-qhw",
+   "src-s98"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "I think that Beyoncé would be the first person to say that without the influence of — yes, definitely Tina Turner, and I always want to add Donna Summer when I think about Beyoncé",
+    "url": "https://www.npr.org/2021/09/27/1040886138/janet-jackson-control-legacy-music",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2021/09/27/1040886138/janet-jackson-control-legacy-music"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -69963,12 +69972,21 @@
   "from": "donna-summer",
   "to": "beyonce",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-u1"
+   "src-u1",
+   "src-s99"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "I think that Beyoncé would be the first person to say that without the influence of — yes, definitely Tina Turner, and I always want to add Donna Summer when I think about Beyoncé",
+    "url": "https://www.npr.org/2021/09/27/1040886138/janet-jackson-control-legacy-music",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2021/09/27/1040886138/janet-jackson-control-legacy-music"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -372076,12 +372094,21 @@
   "from": "asha-puthli",
   "to": "raveena-aurora",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-5ns"
+   "src-5ns",
+   "src-s93"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Inspired by soul queen Minnie Riperton and Indian jazz fusion star Asha Puthli, Raveena worked for years on her melismatic runs.",
+    "url": "https://www.npr.org/2019/06/05/728644002/make-room-for-raveena-debut-album-lucid",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2019/06/05/728644002/make-room-for-raveena-debut-album-lucid"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -372102,14 +372129,23 @@
   "from": "minnie-riperton",
   "to": "raveena-aurora",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-5nt",
    "src-mld",
-   "src-mot"
+   "src-mot",
+   "src-s92"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Inspired by soul queen Minnie Riperton and Indian jazz fusion star Asha Puthli, Raveena worked for years on her melismatic runs.",
+    "url": "https://www.npr.org/2019/06/05/728644002/make-room-for-raveena-debut-album-lucid",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2019/06/05/728644002/make-room-for-raveena-debut-album-lucid"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -716479,12 +716515,21 @@
   "to": "vijay-sardeshmukh",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-e8g"
+   "src-e8g",
+   "src-s94"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "one of Kumar Gandharva’s closest disciples, the late Pandit Vijay Sardeshmukh",
+    "url": "https://www.livemint.com/mint-lounge/ideas/kumar-gandharva-birth-centenary-year-111686303784685.html",
+    "outlet": "Mint",
+    "tier": "B",
+    "citedUrl": "https://www.livemint.com/mint-lounge/ideas/kumar-gandharva-birth-centenary-year-111686303784685.html"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -791008,12 +791053,21 @@
   "to": "satyasheel-deshpande",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-g3y"
+   "src-g3y",
+   "src-s95"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Satyasheel Deshpande, his disciple for 18 years",
+    "url": "https://www.livemint.com/mint-lounge/ideas/kumar-gandharva-birth-centenary-year-111686303784685.html",
+    "outlet": "Mint",
+    "tier": "B",
+    "citedUrl": "https://www.livemint.com/mint-lounge/ideas/kumar-gandharva-birth-centenary-year-111686303784685.html"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -869051,12 +869105,21 @@
   "from": "jimi-hendrix",
   "to": "baiju-dharmajan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hvi"
+   "src-hvi",
+   "src-s8v"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Baiju has cited his influences as Jimi Hendrix, Jimmy Page, Jeff Beck, Steve Vai, Joe Satriani, Reb Beach, Brian May",
+    "url": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -869064,12 +869127,21 @@
   "from": "jimmy-page",
   "to": "baiju-dharmajan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hvi"
+   "src-hvi",
+   "src-s8w"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Baiju has cited his influences as Jimi Hendrix, Jimmy Page, Jeff Beck, Steve Vai, Joe Satriani, Reb Beach, Brian May",
+    "url": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -869077,12 +869149,21 @@
   "from": "jeff-beck",
   "to": "baiju-dharmajan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hvi"
+   "src-hvi",
+   "src-s8x"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Baiju has cited his influences as Jimi Hendrix, Jimmy Page, Jeff Beck, Steve Vai, Joe Satriani, Reb Beach, Brian May",
+    "url": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -869090,12 +869171,21 @@
   "from": "steve-vai",
   "to": "baiju-dharmajan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hvi"
+   "src-hvi",
+   "src-s8y"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Baiju has cited his influences as Jimi Hendrix, Jimmy Page, Jeff Beck, Steve Vai, Joe Satriani, Reb Beach, Brian May",
+    "url": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -869103,12 +869193,21 @@
   "from": "joe-satriani",
   "to": "baiju-dharmajan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hvi"
+   "src-hvi",
+   "src-s8z"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Baiju has cited his influences as Jimi Hendrix, Jimmy Page, Jeff Beck, Steve Vai, Joe Satriani, Reb Beach, Brian May",
+    "url": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -869116,12 +869215,21 @@
   "from": "reb-beach",
   "to": "baiju-dharmajan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hvi"
+   "src-hvi",
+   "src-s90"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Baiju has cited his influences as Jimi Hendrix, Jimmy Page, Jeff Beck, Steve Vai, Joe Satriani, Reb Beach, Brian May",
+    "url": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -869129,12 +869237,21 @@
   "from": "brian-may",
   "to": "baiju-dharmajan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hvi"
+   "src-hvi",
+   "src-s91"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Baiju has cited his influences as Jimi Hendrix, Jimmy Page, Jeff Beck, Steve Vai, Joe Satriani, Reb Beach, Brian May",
+    "url": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/kannada/music/baiju-dharmajan-to-perform-live-at-pheonix-marketcity/articleshow/40170611.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -895387,12 +895504,21 @@
   "to": "hafiz-ali-khan",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-ims"
+   "src-ims",
+   "src-s8n"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "One of Ustad Wazir Khan’s most celebrated disciples was Ustad Hafiz Ali Khan, who, because of his training under the Tanseniya rababiyas, was immediately accepted by Ustad Wazir Khan as a shagird .",
+    "url": "https://www.thehindu.com/entertainment/music/the-ustad-behind-senia-gharana/article34326666.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/the-ustad-behind-senia-gharana/article34326666.ece"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1125323,6 +1125449,195 @@
     "outlet": "Rolling Stone",
     "tier": "B",
     "citedUrl": "https://www.rollingstone.com/music/music-features/suga-interview-d-day-documentary-agust-d-ryuichi-sakamoto-1234722274"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-begum-akhtar--rekha-bhardwaj",
+  "from": "begum-akhtar",
+  "to": "rekha-bhardwaj",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s8o"
+  ],
+  "verified": [
+   {
+    "excerpt": "I grew up listening to the music of Begum Akhtar sahiba , Farida Khanum, Mehdi Hassan saheb , Girja Devi, Rasoolan Bai",
+    "url": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece",
+    "outlet": "The Hindu",
+    "tier": "A",
+    "citedUrl": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-farida-khanum--rekha-bhardwaj",
+  "from": "farida-khanum",
+  "to": "rekha-bhardwaj",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s8p"
+  ],
+  "verified": [
+   {
+    "excerpt": "I grew up listening to the music of Begum Akhtar sahiba , Farida Khanum, Mehdi Hassan saheb , Girja Devi, Rasoolan Bai",
+    "url": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece",
+    "outlet": "The Hindu",
+    "tier": "A",
+    "citedUrl": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-mehdi-hassan--rekha-bhardwaj",
+  "from": "mehdi-hassan",
+  "to": "rekha-bhardwaj",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s8q"
+  ],
+  "verified": [
+   {
+    "excerpt": "I grew up listening to the music of Begum Akhtar sahiba , Farida Khanum, Mehdi Hassan saheb , Girja Devi, Rasoolan Bai",
+    "url": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece",
+    "outlet": "The Hindu",
+    "tier": "A",
+    "citedUrl": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-girija-devi--rekha-bhardwaj",
+  "from": "girija-devi",
+  "to": "rekha-bhardwaj",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s8r"
+  ],
+  "verified": [
+   {
+    "excerpt": "I grew up listening to the music of Begum Akhtar sahiba , Farida Khanum, Mehdi Hassan saheb , Girja Devi, Rasoolan Bai",
+    "url": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece",
+    "outlet": "The Hindu",
+    "tier": "A",
+    "citedUrl": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-rasoolan-bai--rekha-bhardwaj",
+  "from": "rasoolan-bai",
+  "to": "rekha-bhardwaj",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s8s"
+  ],
+  "verified": [
+   {
+    "excerpt": "I grew up listening to the music of Begum Akhtar sahiba , Farida Khanum, Mehdi Hassan saheb , Girja Devi, Rasoolan Bai",
+    "url": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece",
+    "outlet": "The Hindu",
+    "tier": "A",
+    "citedUrl": "https://www.thehindu.com/november-fest/rekha-bhardwaj-on-her-musical-journey/article25358498.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-k-l-saigal--shamshad-begum",
+  "from": "k-l-saigal",
+  "to": "shamshad-begum",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s8t"
+  ],
+  "verified": [
+   {
+    "excerpt": "Begum was a huge fan of K L Saigal",
+    "url": "https://www.ndtv.com/entertainment/shamshad-begum-legendary-singer-dies-at-94-611723",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/entertainment/shamshad-begum-legendary-singer-dies-at-94-611723"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-mehdi-hassan--shilpa-rao",
+  "from": "mehdi-hassan",
+  "to": "shilpa-rao",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s8u"
+  ],
+  "verified": [
+   {
+    "excerpt": "But when we asked Shilpa who is that one artist who inspired her and her music, her instant reply was 'Mehdi Hassan Sahab'.",
+    "url": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/exclusive-the-artist-who-has-really-changed-my-life-is-mehdi-hassan-sahab-says-shilpa-rao-on-world-music-day-2020/articleshow/76490419.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/exclusive-the-artist-who-has-really-changed-my-life-is-mehdi-hassan-sahab-says-shilpa-rao-on-world-music-day-2020/articleshow/76490419.cms"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-sardar-malik--anu-malik",
+  "from": "sardar-malik",
+  "to": "anu-malik",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s96"
+  ],
+  "verified": [
+   {
+    "excerpt": "Over the years, Anu Malik has frequently spoken about the influence his father had on his life and career.",
+    "url": "https://www.bollywoodhungama.com/news/features/anu-malik-shares-rare-throwback-photo-of-father-sardar-malik-with-mohammed-rafi-and-prem-kishan",
+    "outlet": "Bollywood Hungama",
+    "tier": "B",
+    "citedUrl": "https://www.bollywoodhungama.com/news/features/anu-malik-shares-rare-throwback-photo-of-father-sardar-malik-with-mohammed-rafi-and-prem-kishan"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-daboo-malik--armaan-malik",
+  "from": "daboo-malik",
+  "to": "armaan-malik",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s97"
+  ],
+  "verified": [
+   {
+    "excerpt": "My dad, Daboo Malik, is my mentor and guiding light who supported and influenced me.",
+    "url": "https://www.thehindu.com/features/friday-review/music/armaan-malik-connecting-hearts/article7637493.ece",
+    "outlet": "The Hindu",
+    "tier": "A",
+    "citedUrl": "https://www.thehindu.com/features/friday-review/music/armaan-malik-connecting-hearts/article7637493.ece"
    }
   ],
   "addedOn": "2026-11-25"

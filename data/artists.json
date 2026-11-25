@@ -67349,6 +67349,29 @@
   }
  },
  {
+  "id": "anu-malik",
+  "name": "Anu Malik",
+  "wikiTitle": "Anu Malik",
+  "kind": "person",
+  "description": "Indian music director and singer (born 1960)",
+  "origin": "Mumbai, Maharashtra, India",
+  "activeFrom": 1974,
+  "genres": [
+   "Disco",
+   "Bollywood"
+  ],
+  "genreFamily": "R&B, soul & funk",
+  "place": null,
+  "ids": {
+   "wikidata": "Q612167"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "anuel-aa",
   "name": "Anuel AA",
   "wikiTitle": "Anuel AA",
@@ -215506,6 +215529,26 @@
   },
   "ids": {
    "wikidata": "Q20810844"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "daboo-malik",
+  "name": "Daboo Malik",
+  "wikiTitle": "Daboo Malik",
+  "kind": "person",
+  "description": "Indian singer & composer",
+  "origin": "Mumbai, Maharashtra, India",
+  "activeFrom": 1981,
+  "genres": [],
+  "genreFamily": null,
+  "place": null,
+  "ids": {
+   "wikidata": "Q16195026"
   },
   "isSeed": false,
   "research": {
@@ -827461,6 +827504,29 @@
   }
  },
  {
+  "id": "rasoolan-bai",
+  "name": "Rasoolan Bai",
+  "wikiTitle": "Rasoolan Bai",
+  "kind": "person",
+  "description": null,
+  "origin": null,
+  "activeFrom": 1920,
+  "genres": [
+   "Thumri",
+   "Hindustani classical music"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q7295154"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "raspberries",
   "name": "Raspberries",
   "wikiTitle": "Raspberries (band)",
@@ -903048,6 +903114,28 @@
   "place": null,
   "ids": {
    "wikidata": "Q138827362"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "shamshad-begum",
+  "name": "Shamshad Begum",
+  "wikiTitle": "Shamshad Begum",
+  "kind": "person",
+  "description": "Indian playback singer (1919–2013)",
+  "origin": "Lahore, Punjab, British India, Punjab]], Pakistan)",
+  "activeFrom": 1933,
+  "genres": [
+   "Filmi"
+  ],
+  "genreFamily": "World & traditional",
+  "place": null,
+  "ids": {
+   "wikidata": "Q3764762"
   },
   "isSeed": false,
   "research": {

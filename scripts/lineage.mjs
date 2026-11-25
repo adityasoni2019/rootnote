@@ -12,6 +12,10 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 try { process.loadEnvFile(path.join(ROOT, ".env")); } catch {}
 const [seed, nArg = "10"] = process.argv.slice(2).filter(a => !a.startsWith("--"));
 const MAXD = +(process.argv.find(a => a.startsWith("--depth="))?.slice(8) ?? 99);
+// --region=south-asia: only research artists whose place is in South Asia (the walk still passes through everyone else)
+const REGION = process.argv.find(a => a.startsWith("--region="))?.slice(9);
+const SA = new Set(["India", "Pakistan", "Nepal", "Bangladesh", "Sri Lanka", "Bhutan", "Afghanistan", "Maldives", "British Raj", "British India"]);
+const inRegion = a => !REGION || SA.has(a.place?.country) || /India|Pakistan|Nepal|Bangladesh|Sri Lanka|Bengal|Punjab|Lahore|Karachi|Mumbai|Bombay|Kolkata|Calcutta|Delhi|Chennai|Madras/.test(a.origin || "");
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
 const A = rd("data/artists.json"), I = rd("data/influences.json");
 const arts = Array.isArray(A) ? A : A.artists, infs = Array.isArray(I) ? I : I.influences;
@@ -73,6 +77,7 @@ for (const id of order) {
   if (worked >= n) break;
   if (S.done[id]) continue;
   const a = byId.get(id); if (!a || !a.wikiTitle || a.noWiki) { S.done[id] = "skip"; continue; }
+  if (!inRegion(a)) continue;
   const nm = a.name, parts = nm.split(" "), keys = [nm, ...(a.kind === "person" && parts.length > 1 ? [parts[0], parts.at(-1)].filter(w => w.length >= 4 && !/^(Singh|Khan|Kumar|Ali|Lal|Das|Devi|Ustad|Pandit)$/.test(w)) : [])];
   const seen = new Set(), found = [];
   for (const q of [`"${nm}" influences inspired by idolised grew up listening interview`, `"${nm}" inspired me singer musician says`]) {
