@@ -243240,12 +243240,21 @@
   "from": "jimmie-rodgers",
   "to": "ernest-tubb",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-33c"
+   "src-33c",
+   "src-s4v"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "With his brief but legendary career, the Mississippi native Rodgers revolutionized country music as a commercial venture, becoming not only an inspiration for future country icons including Hank Snow, Ernest Tubb, and Merle Haggard, but also blazing a trail by recording with a young jazz musician named Louis Armstrong.",
+    "url": "https://www.rollingstone.com/music/music-country/jimmie-rodgers-country-music-ken-burns-884631",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-country/jimmie-rodgers-country-music-ken-burns-884631"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -414222,12 +414231,21 @@
   "from": "kishore-kumar",
   "to": "vinod-rathod",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-6jf"
+   "src-6jf",
+   "src-s52"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Vinod Rathod credits Kishore Kumar for influencing him in his life.",
+    "url": "https://www.thehindu.com/entertainment/remembering-kishore-kumar/article6279444.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/remembering-kishore-kumar/article6279444.ece"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -471904,12 +471922,21 @@
   "from": "amir-khan",
   "to": "bhimsen-joshi",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-7vs"
+   "src-7vs",
+   "src-s4q"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Apart from his guru, Bhimsen Joshi had three important influences in his life — Kesarbai Kerkar, Ustad Amir Khan, and Bal Gandharva.",
+    "url": "https://www.thehindu.com/entertainment/music/pt-bhimsen-joshi-the-making-of-a-maestro/article37446411.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/pt-bhimsen-joshi-the-making-of-a-maestro/article37446411.ece"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -632041,12 +632068,21 @@
   "to": "mahesh-kale",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "self-stated",
+  "tier": "A",
   "sourceIds": [
-   "src-c25"
+   "src-c25",
+   "src-s4f"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "“I am missing my mother Meenal Kale — my first music teacher — the most, and Guru Pandit Jitendra Abhishekiji who would have been so proud of me today,”",
+    "url": "https://indianexpress.com/article/cities/pune/vocalist-mahesh-kale-brings-national-award-to-pune",
+    "outlet": "The Indian Express",
+    "tier": "A",
+    "citedUrl": "https://indianexpress.com/article/cities/pune/vocalist-mahesh-kale-brings-national-award-to-pune"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -658796,12 +658832,21 @@
   "to": "jagdish-prasad",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-crv"
+   "src-crv",
+   "src-s4g"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "The second track features Jagdish Prasad, a disciple of Bade Ghulam Ali Khan and a prominent representative of the Patiala gharana.",
+    "url": "https://scroll.in/article/874537/listen-bade-ghulam-ali-khan-jagdish-prasad-and-shobha-gurtu-perform-thumris-set-to-kaharvaa-taal",
+    "outlet": "Scroll.in",
+    "tier": "B",
+    "citedUrl": "https://scroll.in/article/874537/listen-bade-ghulam-ali-khan-jagdish-prasad-and-shobha-gurtu-perform-thumris-set-to-kaharvaa-taal"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -873447,12 +873492,21 @@
   "to": "amit-kavthekar",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-i01"
+   "src-i01",
+   "src-s4t"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "He was accompanied on tabla by Amit Kavthekar, a distinguished disciple of Alla Rakha and Zakir Hussain.",
+    "url": "https://www.sruti.com/articles/newsnotes/of-ragas-reflections-and-resonant-nights",
+    "outlet": "Sruti",
+    "tier": "B",
+    "citedUrl": "https://www.sruti.com/articles/newsnotes/of-ragas-reflections-and-resonant-nights"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -892777,7 +892831,8 @@
   "tier": "B",
   "sourceIds": [
    "src-ijr",
-   "src-s3q"
+   "src-s3q",
+   "src-s4m"
   ],
   "verified": [
    {
@@ -892786,6 +892841,13 @@
     "outlet": "Darbar",
     "tier": "B",
     "citedUrl": "https://darbar.org/dr-prabha-atre"
+   },
+   {
+    "excerpt": "Prabha with her guru Hirabai Barodekar",
+    "url": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece"
    }
   ],
   "addedOn": "2026-11-25"
@@ -1122411,7 +1122473,8 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-s3o"
+   "src-s3o",
+   "src-s4n"
   ],
   "verified": [
    {
@@ -1122420,6 +1122483,13 @@
     "outlet": "Darbar",
     "tier": "B",
     "citedUrl": "https://darbar.org/dr-prabha-atre"
+   },
+   {
+    "excerpt": "Singing is a better option I think,” says Atre, who also acknowledges the influence of Khan and Bade Ghulam Ali Khan, which equipped her in",
+    "url": "https://indianexpress.com/article/cities/mumbai/in-conversation-with-the-soul",
+    "outlet": "The Indian Express",
+    "tier": "B",
+    "citedUrl": "https://indianexpress.com/article/cities/mumbai/in-conversation-with-the-soul"
    }
   ],
   "addedOn": "2026-11-25"
@@ -1122432,7 +1122502,8 @@
   "claimType": "press-attributed",
   "tier": "B",
   "sourceIds": [
-   "src-s3t"
+   "src-s3t",
+   "src-s4y"
   ],
   "verified": [
    {
@@ -1122441,6 +1122512,13 @@
     "outlet": "Hindustan Times",
     "tier": "B",
     "citedUrl": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999-amp.html"
+   },
+   {
+    "excerpt": "Saigal's distinctive singing was revered and idolised by Hindi Film playback singers, including Lata Mangeshkar, Kishore Kumar, Mohammad Rafi, and Mukesh.",
+    "url": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950"
    }
   ],
   "addedOn": "2026-11-25"
@@ -1122777,6 +1122855,321 @@
     "outlet": "Rolling Stone",
     "tier": "B",
     "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ajoy-chakraborty--monali-thakur",
+  "from": "ajoy-chakraborty",
+  "to": "monali-thakur",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4h"
+  ],
+  "verified": [
+   {
+    "excerpt": "With musical influences that are as varied as Pandit Ajoy Chakraborty, Pandit Jagdish Prasad, Lata Mangeshkar, Asha Bhosle and Celine Dion, versatility is",
+    "url": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615",
+    "outlet": "The Telegraph (India)",
+    "tier": "B",
+    "citedUrl": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-jagdish-prasad--monali-thakur",
+  "from": "jagdish-prasad",
+  "to": "monali-thakur",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4i"
+  ],
+  "verified": [
+   {
+    "excerpt": "With musical influences that are as varied as Pandit Ajoy Chakraborty, Pandit Jagdish Prasad, Lata Mangeshkar, Asha Bhosle and Celine Dion, versatility is",
+    "url": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615",
+    "outlet": "The Telegraph (India)",
+    "tier": "B",
+    "citedUrl": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-lata-mangeshkar--monali-thakur",
+  "from": "lata-mangeshkar",
+  "to": "monali-thakur",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4j"
+  ],
+  "verified": [
+   {
+    "excerpt": "With musical influences that are as varied as Pandit Ajoy Chakraborty, Pandit Jagdish Prasad, Lata Mangeshkar, Asha Bhosle and Celine Dion, versatility is",
+    "url": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615",
+    "outlet": "The Telegraph (India)",
+    "tier": "B",
+    "citedUrl": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-asha-bhosle--monali-thakur",
+  "from": "asha-bhosle",
+  "to": "monali-thakur",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4k"
+  ],
+  "verified": [
+   {
+    "excerpt": "With musical influences that are as varied as Pandit Ajoy Chakraborty, Pandit Jagdish Prasad, Lata Mangeshkar, Asha Bhosle and Celine Dion, versatility is",
+    "url": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615",
+    "outlet": "The Telegraph (India)",
+    "tier": "B",
+    "citedUrl": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-celine-dion--monali-thakur",
+  "from": "celine-dion",
+  "to": "monali-thakur",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4l"
+  ],
+  "verified": [
+   {
+    "excerpt": "With musical influences that are as varied as Pandit Ajoy Chakraborty, Pandit Jagdish Prasad, Lata Mangeshkar, Asha Bhosle and Celine Dion, versatility is",
+    "url": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615",
+    "outlet": "The Telegraph (India)",
+    "tier": "B",
+    "citedUrl": "https://www.telegraphindia.com/entertainment/keeping-the-faith-monali-thakur-on-making-it/cid/591615"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bhimsen-joshi--shrinivas-joshi",
+  "from": "bhimsen-joshi",
+  "to": "shrinivas-joshi",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4o"
+  ],
+  "verified": [
+   {
+    "excerpt": "says Shrinivas Joshi, the son and disciple of Pandit Bhimsen Joshi",
+    "url": "https://indianexpress.com/article/cities/pune/hindustani-vocal-maestro-prabha-atre-dies-at-92-9107973",
+    "outlet": "The Indian Express",
+    "tier": "B",
+    "citedUrl": "https://indianexpress.com/article/cities/pune/hindustani-vocal-maestro-prabha-atre-dies-at-92-9107973"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-kesarbai-kerkar--bhimsen-joshi",
+  "from": "kesarbai-kerkar",
+  "to": "bhimsen-joshi",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4p"
+  ],
+  "verified": [
+   {
+    "excerpt": "Apart from his guru, Bhimsen Joshi had three important influences in his life — Kesarbai Kerkar, Ustad Amir Khan, and Bal Gandharva.",
+    "url": "https://www.thehindu.com/entertainment/music/pt-bhimsen-joshi-the-making-of-a-maestro/article37446411.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/pt-bhimsen-joshi-the-making-of-a-maestro/article37446411.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bal-gandharva--bhimsen-joshi",
+  "from": "bal-gandharva",
+  "to": "bhimsen-joshi",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4r"
+  ],
+  "verified": [
+   {
+    "excerpt": "Apart from his guru, Bhimsen Joshi had three important influences in his life — Kesarbai Kerkar, Ustad Amir Khan, and Bal Gandharva.",
+    "url": "https://www.thehindu.com/entertainment/music/pt-bhimsen-joshi-the-making-of-a-maestro/article37446411.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/pt-bhimsen-joshi-the-making-of-a-maestro/article37446411.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-vilayat-khan--arvind-parikh",
+  "from": "vilayat-khan",
+  "to": "arvind-parikh",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4s"
+  ],
+  "verified": [
+   {
+    "excerpt": "Arvind Parikh learnt to play many instruments until inspired by Ustad Vilayat Khan, whom he first listened to on radio, decided to learn the sitar from the Ustad, maestro of the Etawa Imdadkhani gharana.",
+    "url": "https://www.thehindu.com/entertainment/music/how-pt-arvind-parikh-has-kept-the-vilayat-khans-style-alive/article66005910.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/how-pt-arvind-parikh-has-kept-the-vilayat-khans-style-alive/article66005910.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-jimmie-rodgers--hank-snow",
+  "from": "jimmie-rodgers",
+  "to": "hank-snow",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4u"
+  ],
+  "verified": [
+   {
+    "excerpt": "With his brief but legendary career, the Mississippi native Rodgers revolutionized country music as a commercial venture, becoming not only an inspiration for future country icons including Hank Snow, Ernest Tubb, and Merle Haggard, but also blazing a trail by recording with a young jazz musician named Louis Armstrong.",
+    "url": "https://www.rollingstone.com/music/music-country/jimmie-rodgers-country-music-ken-burns-884631",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-country/jimmie-rodgers-country-music-ken-burns-884631"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-jimmie-rodgers--merle-haggard",
+  "from": "jimmie-rodgers",
+  "to": "merle-haggard",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4w"
+  ],
+  "verified": [
+   {
+    "excerpt": "With his brief but legendary career, the Mississippi native Rodgers revolutionized country music as a commercial venture, becoming not only an inspiration for future country icons including Hank Snow, Ernest Tubb, and Merle Haggard, but also blazing a trail by recording with a young jazz musician named Louis Armstrong.",
+    "url": "https://www.rollingstone.com/music/music-country/jimmie-rodgers-country-music-ken-burns-884631",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-country/jimmie-rodgers-country-music-ken-burns-884631"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-k-l-saigal--lata-mangeshkar",
+  "from": "k-l-saigal",
+  "to": "lata-mangeshkar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4x"
+  ],
+  "verified": [
+   {
+    "excerpt": "Saigal's distinctive singing was revered and idolised by Hindi Film playback singers, including Lata Mangeshkar, Kishore Kumar, Mohammad Rafi, and Mukesh.",
+    "url": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-k-l-saigal--mohammed-rafi",
+  "from": "k-l-saigal",
+  "to": "mohammed-rafi",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4z"
+  ],
+  "verified": [
+   {
+    "excerpt": "Saigal's distinctive singing was revered and idolised by Hindi Film playback singers, including Lata Mangeshkar, Kishore Kumar, Mohammad Rafi, and Mukesh.",
+    "url": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-k-l-saigal--mukesh",
+  "from": "k-l-saigal",
+  "to": "mukesh",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s50"
+  ],
+  "verified": [
+   {
+    "excerpt": "Saigal's distinctive singing was revered and idolised by Hindi Film playback singers, including Lata Mangeshkar, Kishore Kumar, Mohammad Rafi, and Mukesh.",
+    "url": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/india-news/k-l-saigal-s-journey-from-railway-timekeeper-to-bollywood-s-first-superstar-1835950"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-asha-bhosle--ayushmann-khurrana",
+  "from": "asha-bhosle",
+  "to": "ayushmann-khurrana",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s51"
+  ],
+  "verified": [
+   {
+    "excerpt": "Grew up on her voice and it will live on",
+    "url": "https://www.dnaindia.com/bollywood/report-ayushmann-khurrana-sings-asha-bhosle-lesser-known-punjabi-song-grew-up-on-her-voice-and-it-will-live-on-watch-viral-video-3206562/amp",
+    "outlet": "DNA India",
+    "tier": "A",
+    "citedUrl": "https://www.dnaindia.com/bollywood/report-ayushmann-khurrana-sings-asha-bhosle-lesser-known-punjabi-song-grew-up-on-her-voice-and-it-will-live-on-watch-viral-video-3206562/amp"
    }
   ],
   "addedOn": "2026-11-25"

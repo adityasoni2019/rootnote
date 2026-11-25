@@ -713340,6 +713340,31 @@
   }
  },
  {
+  "id": "monali-thakur",
+  "name": "Monali Thakur",
+  "wikiTitle": "Monali Thakur",
+  "kind": "person",
+  "description": "Indian singer and actress (born 1985)",
+  "origin": "Calcutta (now Kolkata), West Bengal, India",
+  "activeFrom": 2006,
+  "genres": [
+   "Filmi",
+   "Pop",
+   "Hindustani classical",
+   "Thumri"
+  ],
+  "genreFamily": "World & traditional",
+  "place": null,
+  "ids": {
+   "wikidata": "Q6897935"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "monarch",
   "name": "Monarch",
   "wikiTitle": "Monarch (French band)",
@@ -909481,6 +909506,28 @@
   },
   "ids": {
    "wikidata": "Q7503982"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "shrinivas-joshi",
+  "name": "Shrinivas Joshi",
+  "wikiTitle": "Shrinivas Joshi",
+  "kind": "person",
+  "description": "Indian singer",
+  "origin": null,
+  "activeFrom": 2000,
+  "genres": [
+   "Hindustani classical music"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q7504120"
   },
   "isSeed": false,
   "research": {
