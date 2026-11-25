@@ -22,6 +22,7 @@ const today = new Date().toISOString().slice(0, 10);
 const have = new Set(M.claims.map(c => [c.from, c.to, c.url].join("|")));
 let ok = 0, bad = 0, dup = 0;
 for (const c of input) {
+  c.url = c.url.replace(/^http:\/\//, "https://");
   if (have.has([c.from, c.to, c.url].join("|"))) { dup++; continue; }
   const p = await page(c.url), e = norm(c.excerpt);
   if (!p || !p.includes(e)) { bad++; console.log("NOT FOUND on page, skipped:", c.from, "→", c.to, "|", c.url, p ? "" : "(page did not open)"); continue; }
