@@ -120,3 +120,9 @@ The app now has a **Forces** panel (link distance, repel, elasticity, centre pul
 - **2026-11-19:** Wrote the plan, data model, and sourcing policy. Proposed seeds. Built the 15 UI concepts and the gallery.
 - **2026-11-19 (round 2):** The user said round 1 read as wireframes and asked for finished visuals without reading. Rebuilt all 15 at full craft and made the gallery image-first. Feedback to remember: show, don't tell.
 - **2026-11-19 (round 3):** The user picked 01, 02 and 04, dropped generations, and asked for the real app plus an extensive dataset. Built the Wikipedia pipeline (wiki/extract/crawl/build/validate), ran two audits with rule fixes, and crawled to depth 3. Built the app and published v1 (1,456 artists · 2,234 links · 625 cited sentences, 3 audits, latest ~97% precision). Started a larger two-direction crawl (`crawl.mjs 5 2500 both`); depth-3 state saved as `data/cache/crawl-d3.json`.
+
+## Arijit Singh web research (2026-11-25)
+Hand research via Tavily, restricted to Indian press (TOI, Filmfare, Indian Express, News18, Rolling Stone India…), every excerpt re-fetched and checked verbatim, recorded in data/manual.json.
+- New: Lata Mangeshkar → Arijit (TOI ×2). Arijit → Asees Kaur, Armaan Malik (TOI + Indian Express), Stebin Ben (Filmfare), Anurag Saikia (TOI).
+- Side edges from the same interviews: Noor Jehan → Asees Kaur; Sonu Nigam, KK, Atif Aslam → Stebin Ben; Papon → Anurag Saikia.
+- Found but NOT addable (no English Wikipedia page, so no node): teachers Rajendra/Birendra/Dhirendra Prasad Hazari, percussionist Anand Chatterjee, THEMXXNLIGHT, sister Amrita Singh. Rejected as non-musical or too weak: Tagore (ideology/literature), Sourav Ganguly, Rahat Fateh Ali Khan "admires", "favourite music directors", fan sites (wikibio "Coldplay favourite band", musicgoln "Mohit Chauhan, Atif Aslam").
