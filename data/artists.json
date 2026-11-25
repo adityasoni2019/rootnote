@@ -1161,6 +1161,31 @@
   }
  },
  {
+  "id": "1974-ad",
+  "name": "1974 AD",
+  "wikiTitle": "1974 AD",
+  "kind": "group",
+  "description": "Nepalese rock band",
+  "origin": "Kathmandu, Nepal",
+  "activeFrom": null,
+  "genres": [
+   "Blues-rock",
+   "rock and roll",
+   "folk",
+   "ragas"
+  ],
+  "genreFamily": "Rock & indie",
+  "place": null,
+  "ids": {
+   "wikidata": "Q4575973"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "1995",
   "name": "1995",
   "wikiTitle": "1995 (band)",
@@ -35375,6 +35400,29 @@
   }
  },
  {
+  "id": "ali-campbell",
+  "name": "Ali Campbell",
+  "wikiTitle": "Ali Campbell",
+  "kind": "person",
+  "description": "English singer & songwriter (born 1959)",
+  "origin": "Birmingham, Warwickshire, England",
+  "activeFrom": 1977,
+  "genres": [
+   "Reggae",
+   "dub"
+  ],
+  "genreFamily": "Reggae & Caribbean",
+  "place": null,
+  "ids": {
+   "wikidata": "Q1375809"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "ali-darmar",
   "name": "Ali Darmar",
   "wikiTitle": "Ali Darmar",
@@ -67428,6 +67476,29 @@
   "ids": {
    "wikidata": "Q4777875",
    "deezer": "105133"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "anuradha-paudwal",
+  "name": "Anuradha Paudwal",
+  "wikiTitle": "Anuradha Paudwal",
+  "kind": "person",
+  "description": "Indian playback singer (born 1954)",
+  "origin": "Karwar, Mysore State, India",
+  "activeFrom": 1973,
+  "genres": [
+   "Filmi",
+   "Bhajan"
+  ],
+  "genreFamily": "World & traditional",
+  "place": null,
+  "ids": {
+   "wikidata": "Q42018"
   },
   "isSeed": false,
   "research": {
@@ -477726,6 +477797,29 @@
   }
  },
  {
+  "id": "javed-ali",
+  "name": "Javed Ali",
+  "wikiTitle": "Javed Ali",
+  "kind": "person",
+  "description": "Indian playback singer",
+  "origin": "Delhi, India",
+  "activeFrom": 2000,
+  "genres": [
+   "Playback",
+   "Romantic/Sufi etc"
+  ],
+  "genreFamily": null,
+  "place": null,
+  "ids": {
+   "wikidata": "Q6165291"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "javed-bashir",
   "name": "Javed Bashir",
   "wikiTitle": "Javed Bashir",
@@ -511197,7 +511291,7 @@
   "ids": {
    "wikidata": "Q141145089"
   },
-  "isSeed": false,
+  "isSeed": true,
   "research": {
    "status": "done",
    "lastResearched": "2026-11-25"
@@ -549587,6 +549681,29 @@
     "338439458"
    ],
    "spotify": "19j0iFmJ5A6CMT0MVZZU4O"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "kandara",
+  "name": "Kandara",
+  "wikiTitle": "Kandara (band)",
+  "kind": "group",
+  "description": "Nepali music group",
+  "origin": "Pokhara, Nepal",
+  "activeFrom": null,
+  "genres": [
+   "Folk pop",
+   "Soft rock"
+  ],
+  "genreFamily": "Pop",
+  "place": null,
+  "ids": {
+   "wikidata": "Q26211472"
   },
   "isSeed": false,
   "research": {
@@ -649081,6 +649198,30 @@
   }
  },
  {
+  "id": "mantra-band",
+  "name": "Mantra Band",
+  "wikiTitle": "ne:मन्त्र ब्यान्ड",
+  "kind": "group",
+  "description": "Nepali rock band from Darjeeling",
+  "origin": "Darjeeling, India",
+  "activeFrom": 1999,
+  "genres": [
+   "Rock",
+   "Blues rock",
+   "Folk rock"
+  ],
+  "genreFamily": "Rock & indie",
+  "place": null,
+  "ids": {
+   "wikidata": "Q6752179"
+  },
+  "isSeed": true,
+  "research": {
+   "status": "leaf",
+   "lastResearched": null
+  }
+ },
+ {
   "id": "mantronix",
   "name": "Mantronix",
   "wikiTitle": "Mantronix",
@@ -720545,6 +720686,26 @@
   }
  },
  {
+  "id": "mukti-and-revival",
+  "name": "Mukti and Revival",
+  "wikiTitle": "Mukti and Revival",
+  "kind": "group",
+  "description": "Nepalese Blues band",
+  "origin": "Kathmandu, Nepal",
+  "activeFrom": null,
+  "genres": [],
+  "genreFamily": null,
+  "place": null,
+  "ids": {
+   "wikidata": "Q124434539"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "mukul-kulkarni",
   "name": "Mukul Kulkarni",
   "wikiTitle": "Mukul Kulkarni",
@@ -736393,6 +736554,28 @@
    ],
    "spotify": "0RpddSzUHfncUWNJXKOsjy",
    "deezer": "361398"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "nepathya",
+  "name": "Nepathya",
+  "wikiTitle": "Nepathya",
+  "kind": "group",
+  "description": "Nepalese band",
+  "origin": "Pokhara, Nepal",
+  "activeFrom": null,
+  "genres": [
+   "Folk rock"
+  ],
+  "genreFamily": "Rock & indie",
+  "place": null,
+  "ids": {
+   "wikidata": "Q6994583"
   },
   "isSeed": false,
   "research": {

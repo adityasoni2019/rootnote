@@ -157,6 +157,10 @@ if (fs.existsSync(manF)) {
 }
 // ---- artists that appear in at least one edge (plus seeds)
 const used = new Set(); for (const e of edges.values()) { used.add(e.from); used.add(e.to); }
+// every data/seeds.json entry is a seed, even one added after the last crawl (by English title, or by Wikidata QID for no-English-page nodes)
+for (const sd of JSON.parse(fs.readFileSync(path.join(ROOT, "data/seeds.json"), "utf8")).seeds) {
+  const t = sd.qid ? Object.keys(st.artists).find(k => st.artists[k].wikidata === sd.qid) : st.artists[sd.wiki || sd.name] ? sd.wiki || sd.name : null;
+  if (t) st.artists[t].seed = true; }
 Object.entries(st.artists).forEach(([t, a]) => a.seed && used.add(t));
 // the app's landing view shows the original seeds only; seeds added later with a "scene" (India, Italy, ...) are crawl roots, not the home ring
 const SEEDS = JSON.parse(fs.readFileSync(path.join(ROOT, "data/seeds.json"), "utf8")).seeds;

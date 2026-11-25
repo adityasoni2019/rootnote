@@ -1,5 +1,5 @@
 {
-  "status": "20 approved by the user (2026-11-19); 180 more added at the user's request (2026-11-24): India, Sufi & qawwali, ghazal, Italy, France",
+  "status": "20 approved by the user (2026-11-19); 180 more added at the user's request (2026-11-24): India, Sufi & qawwali, ghazal, Italy, France; John Rai and Mantra Band added at the user's request (2026-11-25)",
   "note": "Diverse across genre and era so lineages converge in interesting places.",
   "seeds": [
     {
@@ -1157,6 +1157,19 @@
       "kind": "band",
       "wiki": "Phoenix (French band)",
       "scene": "France"
+    },
+    {
+      "name": "John Rai",
+      "wiki": "John Chamling Rai",
+      "kind": "person",
+      "scene": "Nepal"
+    },
+    {
+      "name": "Mantra Band",
+      "qid": "Q6752179",
+      "kind": "band",
+      "scene": "Nepal",
+      "note": "no English Wikipedia page; node from Wikidata + Nepali Wikipedia"
     }
   ]
 }

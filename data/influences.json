@@ -57367,12 +57367,21 @@
   "from": "stone-temple-pilots",
   "to": "chester-bennington",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "self-stated",
+  "tier": "A",
   "sourceIds": [
-   "src-p3"
+   "src-p3",
+   "src-s4d"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "”I grew up listening to these guys,”",
+    "url": "http://www.billboard.com/articles/columns/rock/7873904/chester-bennington-suicide-chris-cornell-scott-weiland-death",
+    "outlet": "Billboard",
+    "tier": "A",
+    "citedUrl": "http://www.billboard.com/articles/columns/rock/7873904/chester-bennington-suicide-chris-cornell-scott-weiland-death"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -414103,12 +414112,21 @@
   "from": "ahmed-rushdi",
   "to": "kishore-kumar",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-6jd"
+   "src-6jd",
+   "src-s3u"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "After acting in many successful films, during his initial years as a singer, Kishore styled himself after the iconic KL Saigal, but in later years was reportedly influenced by Pakistani great Ahmed Rushdi.",
+    "url": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999-amp.html",
+    "outlet": "Hindustan Times",
+    "tier": "B",
+    "citedUrl": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999-amp.html"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -414116,12 +414134,21 @@
   "from": "jimmie-rodgers",
   "to": "kishore-kumar",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-6je"
+   "src-6je",
+   "src-s3v"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Kishore took the advice, picked yodeling skills from American singer Jimmie Rodgers and Tex Morton, the New Zealand and Australian country music great, and developed his unique style.",
+    "url": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999.html",
+    "outlet": "Hindustan Times",
+    "tier": "B",
+    "citedUrl": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999.html"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -435901,12 +435928,21 @@
   "from": "mehdi-hassan",
   "to": "jagjit-singh",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-71n"
+   "src-71n",
+   "src-s42"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Mr Hassan was also a guru of sorts to Indian ghazal singer Jagjit Singh.",
+    "url": "https://www.ndtv.com/people/who-was-mehdi-hassan-488066",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/people/who-was-mehdi-hassan-488066"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -457625,13 +457661,22 @@
   "from": "amir-khan",
   "to": "rashid-khan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-7jo",
-   "src-7vs"
+   "src-7vs",
+   "src-s3r"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Known for his rich, resonant voice and deeply introspective vilambit khayal, Rashid also excelled in tarana, sargam, and emotional expression, blending influences from Amir Khan and Bhimsen Joshi into his own distinctive style.",
+    "url": "https://darbar.org/ustad-rashid-khan",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/ustad-rashid-khan"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -457639,12 +457684,21 @@
   "from": "bhimsen-joshi",
   "to": "rashid-khan",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-7jo"
+   "src-7jo",
+   "src-s3s"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Known for his rich, resonant voice and deeply introspective vilambit khayal, Rashid also excelled in tarana, sargam, and emotional expression, blending influences from Amir Khan and Bhimsen Joshi into his own distinctive style.",
+    "url": "https://darbar.org/ustad-rashid-khan",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/ustad-rashid-khan"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -471876,12 +471930,21 @@
   "from": "amir-khan",
   "to": "prabha-atre",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-7vs"
+   "src-7vs",
+   "src-s3n"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Under the tutelage of Sureshbabu Mane and Hirabai Badodekar, she honed her craft, drawing additional inspiration from maestros Amir Khan and Bade Ghulam Ali Khan, which has significantly influenced her distinctive gayaki style.",
+    "url": "https://darbar.org/dr-prabha-atre",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/dr-prabha-atre"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -861336,12 +861399,21 @@
   "from": "ghulam-ali",
   "to": "jazim-sharma",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-hph"
+   "src-hph",
+   "src-s3z"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "And so for this special presentation the only choice was Jazim Sharma, a protegee and inspired by living legend esteemed Ustad Ghulam Ali.",
+    "url": "https://radioandmusic.com/news/sufi-score-recreated-the-magic-of-beautiful-ghazal-kahaan-aake-rukne-the-raaste-with-singer-jazim-sharma",
+    "outlet": "Radioandmusic",
+    "tier": "B",
+    "citedUrl": "https://radioandmusic.com/news/sufi-score-recreated-the-magic-of-beautiful-ghazal-kahaan-aake-rukne-the-raaste-with-singer-jazim-sharma"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -892678,12 +892750,21 @@
   "to": "prabha-atre",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-ijr"
+   "src-ijr",
+   "src-s3p"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Under the tutelage of Sureshbabu Mane and Hirabai Badodekar, she honed her craft, drawing additional inspiration from maestros Amir Khan and Bade Ghulam Ali Khan, which has significantly influenced her distinctive gayaki style.",
+    "url": "https://darbar.org/dr-prabha-atre",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/dr-prabha-atre"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -892692,12 +892773,21 @@
   "to": "prabha-atre",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-ijr"
+   "src-ijr",
+   "src-s3q"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Under the tutelage of Sureshbabu Mane and Hirabai Badodekar, she honed her craft, drawing additional inspiration from maestros Amir Khan and Bade Ghulam Ali Khan, which has significantly influenced her distinctive gayaki style.",
+    "url": "https://darbar.org/dr-prabha-atre",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/dr-prabha-atre"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1122288,6 +1122378,405 @@
     "outlet": "The Times of India",
     "tier": "A",
     "citedUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/anurag-saikia-reveals-how-he-got-the-opportunity-to-compose-music-for-mulk/articleshow/64987350.cms"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bade-ghulam-ali-khan--lata-mangeshkar",
+  "from": "bade-ghulam-ali-khan",
+  "to": "lata-mangeshkar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s3m"
+  ],
+  "verified": [
+   {
+    "excerpt": "Bharat Ratna singer Lata Mangeshkar idolised Bade Ghulam Ali Khan as a singer.",
+    "url": "https://www.indiatoday.in/movies/celebrities/story/when-bade-ghulam-ali-khan-said-lata-mangeshkar-was-god-s-gift-1909471-2022-02-06",
+    "outlet": "India Today",
+    "tier": "B",
+    "citedUrl": "https://www.indiatoday.in/movies/celebrities/story/when-bade-ghulam-ali-khan-said-lata-mangeshkar-was-god-s-gift-1909471-2022-02-06"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bade-ghulam-ali-khan--prabha-atre",
+  "from": "bade-ghulam-ali-khan",
+  "to": "prabha-atre",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s3o"
+  ],
+  "verified": [
+   {
+    "excerpt": "Under the tutelage of Sureshbabu Mane and Hirabai Badodekar, she honed her craft, drawing additional inspiration from maestros Amir Khan and Bade Ghulam Ali Khan, which has significantly influenced her distinctive gayaki style.",
+    "url": "https://darbar.org/dr-prabha-atre",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/dr-prabha-atre"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-k-l-saigal--kishore-kumar",
+  "from": "k-l-saigal",
+  "to": "kishore-kumar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s3t"
+  ],
+  "verified": [
+   {
+    "excerpt": "After acting in many successful films, during his initial years as a singer, Kishore styled himself after the iconic KL Saigal, but in later years was reportedly influenced by Pakistani great Ahmed Rushdi.",
+    "url": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999-amp.html",
+    "outlet": "Hindustan Times",
+    "tier": "B",
+    "citedUrl": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999-amp.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-s-d-burman--kishore-kumar",
+  "from": "s-d-burman",
+  "to": "kishore-kumar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s3w"
+  ],
+  "verified": [
+   {
+    "excerpt": "Thanks to SD Burman’s training and mentoring, Kishore would become the voice of Dev Anand from 1950s till the 1970s.",
+    "url": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999.html",
+    "outlet": "Hindustan Times",
+    "tier": "B",
+    "citedUrl": "https://www.hindustantimes.com/entertainment/bollywood/kishore-kumar-birth-anniversary-5-interesting-facts-legendary-singer-4-marriages-bappi-lahiri-uncle-101722758362999.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-johann-sebastian-bach--hemant-kumar",
+  "from": "johann-sebastian-bach",
+  "to": "hemant-kumar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s3x"
+  ],
+  "verified": [
+   {
+    "excerpt": "Extremely knowledgeable about the western classical music and a die-hard fan of Sebastian Bach’s reverberations, Hemant da’s music has the same quality of ‘coming from a distance to assimilate into heartbeats’ (Trevor Malinx’s description of Bach’s ethereal compositions).",
+    "url": "https://indianexpress.com/article/lifestyle/art-and-culture/hemant-kumar-death-anniversary-old-hindi-songs-films-6007711",
+    "outlet": "The Indian Express",
+    "tier": "B",
+    "citedUrl": "https://indianexpress.com/article/lifestyle/art-and-culture/hemant-kumar-death-anniversary-old-hindi-songs-films-6007711"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ghulam-ali--javed-ali",
+  "from": "ghulam-ali",
+  "to": "javed-ali",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s3y"
+  ],
+  "verified": [
+   {
+    "excerpt": "His talent was recognized early by legendary ghazal singer Ghulam Ali, who mentored him and inspired him to adopt the name Javed Ali.",
+    "url": "https://www.outlookindia.com/entertainment-spotlight/profiles/javed-ali",
+    "outlet": "Outlook India",
+    "tier": "B",
+    "citedUrl": "https://www.outlookindia.com/entertainment-spotlight/profiles/javed-ali"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-jagjit-singh--papon",
+  "from": "jagjit-singh",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s40"
+  ],
+  "verified": [
+   {
+    "excerpt": "Papon gives a tribute to Jagjit Singh: His music has shaped my understanding of depth and soul in singing",
+    "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/papon-gives-a-tribute-to-jagjit-singh-his-music-has-shaped-my-understanding-of-depth-and-soul-in-singing/articleshow/118060160.cms",
+    "outlet": "The Times of India",
+    "tier": "A",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/papon-gives-a-tribute-to-jagjit-singh-his-music-has-shaped-my-understanding-of-depth-and-soul-in-singing/articleshow/118060160.cms"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-jagjit-singh--chitra-singh",
+  "from": "jagjit-singh",
+  "to": "chitra-singh",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s41"
+  ],
+  "verified": [
+   {
+    "excerpt": "He doesn’t have a single disciple, I am his only disciple.”",
+    "url": "https://www.filmfare.com/features/chitra-singh-remembers-her-husband-the-unforgettable-jagjit-singh-27720.html",
+    "outlet": "Filmfare",
+    "tier": "A",
+    "citedUrl": "https://www.filmfare.com/features/chitra-singh-remembers-her-husband-the-unforgettable-jagjit-singh-27720.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-mehdi-hassan--hariharan",
+  "from": "mehdi-hassan",
+  "to": "hariharan",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s43"
+  ],
+  "verified": [
+   {
+    "excerpt": "“I was inspired by Mehdi Hassan's ghazals,” says Hariharan, who trained under Ustad Ghulam Mustafa Khan.",
+    "url": "https://www.mid-day.com/lifestyle/health-and-fitness/article/an-artiste-remembered-through-his-music-174298",
+    "outlet": "Mid-Day",
+    "tier": "A",
+    "citedUrl": "https://www.mid-day.com/lifestyle/health-and-fitness/article/an-artiste-remembered-through-his-music-174298"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ghulam-mustafa-khan--hariharan",
+  "from": "ghulam-mustafa-khan",
+  "to": "hariharan",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s44"
+  ],
+  "verified": [
+   {
+    "excerpt": "“I was inspired by Mehdi Hassan's ghazals,” says Hariharan, who trained under Ustad Ghulam Mustafa Khan.",
+    "url": "https://www.mid-day.com/lifestyle/health-and-fitness/article/an-artiste-remembered-through-his-music-174298",
+    "outlet": "Mid-Day",
+    "tier": "B",
+    "citedUrl": "https://www.mid-day.com/lifestyle/health-and-fitness/article/an-artiste-remembered-through-his-music-174298"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-naushad--madan-mohan",
+  "from": "naushad",
+  "to": "madan-mohan",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s45"
+  ],
+  "verified": [
+   {
+    "excerpt": "One day, Naushad saab, who was one of Dad’s mentors, was known to have said:",
+    "url": "https://scroll.in/reel/916111/madan-mohan-tribute-each-word-of-the-lyric-gained-significance-through-the-way-he-tuned-the-song",
+    "outlet": "Scroll.in",
+    "tier": "B",
+    "citedUrl": "https://scroll.in/reel/916111/madan-mohan-tribute-each-word-of-the-lyric-gained-significance-through-the-way-he-tuned-the-song"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-lata-mangeshkar--ali-campbell",
+  "from": "lata-mangeshkar",
+  "to": "ali-campbell",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s46"
+  ],
+  "verified": [
+   {
+    "excerpt": "We were accustomed to listening to Lata Mangeshkar, Asha Bhosle, Mohd Rafi and other beautiful Indian singers as these songs would play on the jukebox in cafes where we spent our youth,\" he said.",
+    "url": "https://www.outlookindia.com/art-entertainment/ali-campbell-grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-news-318348",
+    "outlet": "Outlook India",
+    "tier": "A",
+    "citedUrl": "https://www.outlookindia.com/art-entertainment/ali-campbell-grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-news-318348"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-asha-bhosle--ali-campbell",
+  "from": "asha-bhosle",
+  "to": "ali-campbell",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s47"
+  ],
+  "verified": [
+   {
+    "excerpt": "We were accustomed to listening to Lata Mangeshkar, Asha Bhosle, Mohd Rafi and other beautiful Indian singers as these songs would play on the jukebox in cafes where we spent our youth,\" he said.",
+    "url": "https://www.outlookindia.com/art-entertainment/ali-campbell-grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-news-318348",
+    "outlet": "Outlook India",
+    "tier": "A",
+    "citedUrl": "https://www.outlookindia.com/art-entertainment/ali-campbell-grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-news-318348"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-lata-mangeshkar--anuradha-paudwal",
+  "from": "lata-mangeshkar",
+  "to": "anuradha-paudwal",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s48"
+  ],
+  "verified": [
+   {
+    "excerpt": "Anuradha Paudwal: I Consider Lata Mangeshkar As My Guru, I Learnt Singing By Listening And Singing Her Songs",
+    "url": "https://www.outlookindia.com/topic/lata-mangeshkar",
+    "outlet": "Outlook India",
+    "tier": "A",
+    "citedUrl": "https://www.outlookindia.com/topic/lata-mangeshkar"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-nepathya--mantra-band",
+  "from": "nepathya",
+  "to": "mantra-band",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s49"
+  ],
+  "verified": [
+   {
+    "excerpt": "And they also looked Nepali bands such as Nepathya, 1974 AD, Kandara, Mukti & Revival, and Robin & Looza as their inspiration.",
+    "url": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas",
+    "outlet": "myRepublica",
+    "tier": "B",
+    "citedUrl": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-1974-ad--mantra-band",
+  "from": "1974-ad",
+  "to": "mantra-band",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4a"
+  ],
+  "verified": [
+   {
+    "excerpt": "And they also looked Nepali bands such as Nepathya, 1974 AD, Kandara, Mukti & Revival, and Robin & Looza as their inspiration.",
+    "url": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas",
+    "outlet": "myRepublica",
+    "tier": "B",
+    "citedUrl": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-kandara--mantra-band",
+  "from": "kandara",
+  "to": "mantra-band",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4b"
+  ],
+  "verified": [
+   {
+    "excerpt": "And they also looked Nepali bands such as Nepathya, 1974 AD, Kandara, Mukti & Revival, and Robin & Looza as their inspiration.",
+    "url": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas",
+    "outlet": "myRepublica",
+    "tier": "B",
+    "citedUrl": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-mukti-and-revival--mantra-band",
+  "from": "mukti-and-revival",
+  "to": "mantra-band",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4c"
+  ],
+  "verified": [
+   {
+    "excerpt": "And they also looked Nepali bands such as Nepathya, 1974 AD, Kandara, Mukti & Revival, and Robin & Looza as their inspiration.",
+    "url": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas",
+    "outlet": "myRepublica",
+    "tier": "B",
+    "citedUrl": "https://myrepublica.nagariknetwork.com/news/mantra-sounds-of-himalayas"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-axl-rose--chester-bennington",
+  "from": "axl-rose",
+  "to": "chester-bennington",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s4e"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"November Rain\" Influenced Josh Todd (Buckcherry), Marilyn Manson, Chester Bennington",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
    }
   ],
   "addedOn": "2026-11-25"

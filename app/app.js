@@ -255,7 +255,7 @@
   }
   // "fr:Noir Désir" -> French Wikipedia; plain titles are English
   const wikiUrl = t => { const m = /^([a-z]{2,3}):(.+)$/.exec(t); return `https://${m ? m[1] : "en"}.wikipedia.org/wiki/${encodeURIComponent((m ? m[2] : t).replace(/ /g, "_"))}`; };
-  const LANG = { fr: "French", it: "Italian", es: "Spanish", pt: "Portuguese", de: "German" };
+  const LANG = { fr: "French", it: "Italian", es: "Spanish", pt: "Portuguese", de: "German", ne: "Nepali" };
   function srcHTML(src) {
     const cites = src.cites.map(c => c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.outlet || hostOf(c.url))}${c.date ? ", " + esc(c.date) : ""}</a>${c.title && c.title !== c.outlet ? ` “${esc(c.title)}”` : ""}${c.archive ? ` · <a href="${esc(c.archive)}" target="_blank" rel="noopener">archive</a>` : ""}` : esc([c.outlet, c.title, c.date, c.note].filter(Boolean).join(", ") || "offline source")).join("; ");
     if (src.kind === "yt" || src.kind === "web") { const t = (src.url.match(/[?&]t=(\d+)s/) || [])[1]; const mmss = t ? ` at ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}` : "";

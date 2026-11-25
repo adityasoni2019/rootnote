@@ -6,7 +6,7 @@ import { getPages } from "./wiki.mjs";
 import { influenceCandidates, artistMeta } from "./extract.mjs";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const MAXD = +(process.argv[2] || 3), MAXP = +(process.argv[3] || 1500), EXPAND_REV = process.argv[4] === "both";
-const seeds = JSON.parse(fs.readFileSync(path.join(ROOT, "data/seeds.json"), "utf8")).seeds.map(s => s.wiki || s.name);
+const seeds = JSON.parse(fs.readFileSync(path.join(ROOT, "data/seeds.json"), "utf8")).seeds.filter(s => !s.qid || s.wiki).map(s => s.wiki || s.name); // QID-only seeds have no English page to crawl
 const OUT = path.join(ROOT, "data/cache/crawl.json");
 const st = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : { artists: {}, claims: [], done: {}, depth: {} };
 const meta = {}; // title -> meta (artists only)
