@@ -23559,12 +23559,21 @@
   "from": "johann-sebastian-bach",
   "to": "nina-simone",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-9c"
+   "src-9c",
+   "src-s56"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "They look at how the counterpoint technique of Johann Sebastian Bach may have inspired Nina Simone",
+    "url": "https://www.npr.org/tags/597005537/johann-sebastian-bach",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/tags/597005537/johann-sebastian-bach"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -409543,12 +409552,29 @@
   "from": "asha-bhosle",
   "to": "shreya-ghoshal",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "self-stated",
+  "tier": "A",
   "sourceIds": [
-   "src-6g9"
+   "src-6g9",
+   "src-s58",
+   "src-s5a"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "I grew up listening to her, learning from her, being in awe of",
+    "url": "https://www.ndtv.com/entertainment/shreya-ghoshal-remembers-the-limitless-asha-bhosle-she-did-it-all-like-only-she-could-11346592?pfrom=movies-topstories",
+    "outlet": "NDTV",
+    "tier": "A",
+    "citedUrl": "https://www.ndtv.com/entertainment/shreya-ghoshal-remembers-the-limitless-asha-bhosle-she-did-it-all-like-only-she-could-11346592?pfrom=movies-topstories"
+   },
+   {
+    "excerpt": "Shreya says she looks up to Lata and Asha Bhosle in particular as her \"gurus\".",
+    "url": "https://www.bbc.com/news/newsbeat-68341584",
+    "outlet": "BBC",
+    "tier": "B",
+    "citedUrl": "https://www.bbc.com/news/newsbeat-68341584"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -438977,13 +439003,22 @@
   "to": "malini-awasthi",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-73o",
-   "src-73p"
+   "src-73p",
+   "src-s54"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Malini Awasthi (disciple of Girija Devi)",
+    "url": "https://radioandmusic.com/news/hariharan-and-roopkumar-rathod-gear-for-the-legends",
+    "outlet": "Radioandmusic",
+    "tier": "B",
+    "citedUrl": "https://radioandmusic.com/news/hariharan-and-roopkumar-rathod-gear-for-the-legends"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1122699,7 +1122734,8 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-s46"
+   "src-s46",
+   "src-s5g"
   ],
   "verified": [
    {
@@ -1122708,6 +1122744,13 @@
     "outlet": "Outlook India",
     "tier": "A",
     "citedUrl": "https://www.outlookindia.com/art-entertainment/ali-campbell-grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-news-318348"
+   },
+   {
+    "excerpt": "Popular singer-songwriter Ali Campbell says he grew up listening to iconic playback singers Lata Mangeshkar and Asha Bhosle as Hindi music",
+    "url": "https://www.ndtv.com/entertainment/grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-singer-ali-campbell-4392159",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/entertainment/grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-singer-ali-campbell-4392159"
    }
   ],
   "addedOn": "2026-11-25"
@@ -1122720,7 +1122763,8 @@
   "claimType": "self-stated",
   "tier": "A",
   "sourceIds": [
-   "src-s47"
+   "src-s47",
+   "src-s5h"
   ],
   "verified": [
    {
@@ -1122729,6 +1122773,13 @@
     "outlet": "Outlook India",
     "tier": "A",
     "citedUrl": "https://www.outlookindia.com/art-entertainment/ali-campbell-grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-news-318348"
+   },
+   {
+    "excerpt": "Popular singer-songwriter Ali Campbell says he grew up listening to iconic playback singers Lata Mangeshkar and Asha Bhosle as Hindi music",
+    "url": "https://www.ndtv.com/entertainment/grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-singer-ali-campbell-4392159",
+    "outlet": "NDTV",
+    "tier": "B",
+    "citedUrl": "https://www.ndtv.com/entertainment/grew-up-listening-to-lata-mangeshkar-asha-bhosle-songs-on-jukebox-singer-ali-campbell-4392159"
    }
   ],
   "addedOn": "2026-11-25"
@@ -1123170,6 +1123221,195 @@
     "outlet": "DNA India",
     "tier": "A",
     "citedUrl": "https://www.dnaindia.com/bollywood/report-ayushmann-khurrana-sings-asha-bhosle-lesser-known-punjabi-song-grew-up-on-her-voice-and-it-will-live-on-watch-viral-video-3206562/amp"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-anup-jalota--roopkumar-rathod",
+  "from": "anup-jalota",
+  "to": "roopkumar-rathod",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s53"
+  ],
+  "verified": [
+   {
+    "excerpt": "Roopkumar looked up to Anup Jalota as his guru and used to frequent his home.",
+    "url": "https://www.news18.com/movies/playback-hits-to-ghazal-greats-the-story-of-roopkumar-rathods-musical-career-8990587.html",
+    "outlet": "News18",
+    "tier": "B",
+    "citedUrl": "https://www.news18.com/movies/playback-hits-to-ghazal-greats-the-story-of-roopkumar-rathods-musical-career-8990587.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-a-r-rahman--neeti-mohan",
+  "from": "a-r-rahman",
+  "to": "neeti-mohan",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s55"
+  ],
+  "verified": [
+   {
+    "excerpt": "Singer Neeti Mohan expresses her gratitude towards composer AR Rahman, calling him her guru",
+    "url": "https://www.hindustantimes.com/entertainment/music/ar-rahman-the-guru-who-transformed-my-life-and-career-101688383001599.html",
+    "outlet": "Hindustan Times",
+    "tier": "B",
+    "citedUrl": "https://www.hindustantimes.com/entertainment/music/ar-rahman-the-guru-who-transformed-my-life-and-career-101688383001599.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-a-r-rahman--shashaa-tirupati",
+  "from": "a-r-rahman",
+  "to": "shashaa-tirupati",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s57"
+  ],
+  "verified": [
+   {
+    "excerpt": "The music of Kaatru Veliyidai is composed by Rahman, whom Shashaa considers her mentor.",
+    "url": "https://www.hindustantimes.com/music/shashaa-tirupati-on-her-national-award-this-award-belongs-to-rahman-sir/story-FS5WwGhWMI0Ln8vNw9CLLK.html",
+    "outlet": "Hindustan Times",
+    "tier": "B",
+    "citedUrl": "https://www.hindustantimes.com/music/shashaa-tirupati-on-her-national-award-this-award-belongs-to-rahman-sir/story-FS5WwGhWMI0Ln8vNw9CLLK.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-lata-mangeshkar--shreya-ghoshal",
+  "from": "lata-mangeshkar",
+  "to": "shreya-ghoshal",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s59"
+  ],
+  "verified": [
+   {
+    "excerpt": "Shreya says she looks up to Lata and Asha Bhosle in particular as her \"gurus\".",
+    "url": "https://www.bbc.com/news/newsbeat-68341584",
+    "outlet": "BBC",
+    "tier": "B",
+    "citedUrl": "https://www.bbc.com/news/newsbeat-68341584"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bappi-lahiri--jamie-jones",
+  "from": "bappi-lahiri",
+  "to": "jamie-jones",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5b"
+  ],
+  "verified": [
+   {
+    "excerpt": "Bappi’s songs even inspired International artists Welsh DJ, producer Jamie Jones and New York-based DJ duo The Martinez Brothers.",
+    "url": "https://www.indiatoday.in/movies/celebrities/story/when-bappi-lahiri-took-dr-dre-to-court-for-kaliyon-ka-chaman-and-won-1913788-2022-02-16",
+    "outlet": "India Today",
+    "tier": "B",
+    "citedUrl": "https://www.indiatoday.in/movies/celebrities/story/when-bappi-lahiri-took-dr-dre-to-court-for-kaliyon-ka-chaman-and-won-1913788-2022-02-16"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bappi-lahiri--the-martinez-brothers",
+  "from": "bappi-lahiri",
+  "to": "the-martinez-brothers",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5c"
+  ],
+  "verified": [
+   {
+    "excerpt": "Bappi’s songs even inspired International artists Welsh DJ, producer Jamie Jones and New York-based DJ duo The Martinez Brothers.",
+    "url": "https://www.indiatoday.in/movies/celebrities/story/when-bappi-lahiri-took-dr-dre-to-court-for-kaliyon-ka-chaman-and-won-1913788-2022-02-16",
+    "outlet": "India Today",
+    "tier": "B",
+    "citedUrl": "https://www.indiatoday.in/movies/celebrities/story/when-bappi-lahiri-took-dr-dre-to-court-for-kaliyon-ka-chaman-and-won-1913788-2022-02-16"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-paul-rodgers--freddie-mercury",
+  "from": "paul-rodgers",
+  "to": "freddie-mercury",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5d"
+  ],
+  "verified": [
+   {
+    "excerpt": "Rodgers was idolized by the late Freddie Mercury (whom he is now replacing in Queen) and Lynyrd Skynyrd's Ronnie Van Zant.",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-paul-rodgers--ronnie-van-zant",
+  "from": "paul-rodgers",
+  "to": "ronnie-van-zant",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5e"
+  ],
+  "verified": [
+   {
+    "excerpt": "Rodgers was idolized by the late Freddie Mercury (whom he is now replacing in Queen) and Lynyrd Skynyrd's Ronnie Van Zant.",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-elvis-presley--freddie-mercury",
+  "from": "elvis-presley",
+  "to": "freddie-mercury",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5f"
+  ],
+  "verified": [
+   {
+    "excerpt": "It had affectionate elements of the recently departed Elvis Presley, who had been a major vocal influence on the young Mercury.",
+    "url": "https://www.rollingstone.com/feature/freddie-mercury-10-things-you-didnt-know-queen-singer-did-114828",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/feature/freddie-mercury-10-things-you-didnt-know-queen-singer-did-114828"
    }
   ],
   "addedOn": "2026-11-25"

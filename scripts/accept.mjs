@@ -9,7 +9,7 @@ const M = JSON.parse(fs.readFileSync(MAN, "utf8"));
 const input = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36";
 const ent = s => s.replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&[a-z]+;/g, " ");
+  .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&hellip;/g, "…").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&[a-z]+;/g, " ");
 const norm = s => ent(s).replace(/\\u0026/g, "&").replace(/\\"/g, '"').replace(/<[^>]+>/g, " ").replace(/[*_#]/g, "").replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/["']/g, "").replace(/[–—]/g, "-").replace(/\s+/g, " ").toLowerCase().trim();
 const pages = new Map();
 async function page(u) {

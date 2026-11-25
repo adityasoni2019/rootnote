@@ -470596,6 +470596,28 @@
   }
  },
  {
+  "id": "jamie-jones",
+  "name": "Jamie Jones",
+  "wikiTitle": "Jamie Jones (DJ)",
+  "kind": "person",
+  "description": "Welsh DJ & producer (born 1980)",
+  "origin": "Bontnewydd, Wales",
+  "activeFrom": 2003,
+  "genres": [
+   "House"
+  ],
+  "genreFamily": "Electronic",
+  "place": null,
+  "ids": {
+   "wikidata": "Q13581065"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "jamie-kime",
   "name": "Jamie Kime",
   "wikiTitle": "Jamie Kime",
@@ -904391,6 +904413,31 @@
   "place": null,
   "ids": {
    "wikidata": "Q139497841"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "shashaa-tirupati",
+  "name": "Shashaa Tirupati",
+  "wikiTitle": "Shashaa Tirupati",
+  "kind": "person",
+  "description": "Canadian singer (born 1989)",
+  "origin": "Vancouver, Canada",
+  "activeFrom": 2010,
+  "genres": [
+   "Classical",
+   "Western",
+   "pop",
+   "playback"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q16914123"
   },
   "isSeed": false,
   "research": {
