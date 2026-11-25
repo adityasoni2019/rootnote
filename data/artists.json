@@ -822769,6 +822769,28 @@
   }
  },
  {
+  "id": "rahul-sharma",
+  "name": "Rahul Sharma",
+  "wikiTitle": "Rahul Sharma (musician)",
+  "kind": "person",
+  "description": "Indian musician and composer (born 1972)",
+  "origin": "Mumbai, Maharashtra, India",
+  "activeFrom": 1996,
+  "genres": [
+   "Indian classical music"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q7283626"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "rahul-suntah",
   "name": "Rahul Suntah",
   "wikiTitle": "Rahul Suntah",
@@ -1054629,6 +1054651,26 @@
   "ids": {
    "wikidata": "Q1197707",
    "deezer": "2921"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "upendra-bhat",
+  "name": "Upendra Bhat",
+  "wikiTitle": "Upendra Bhat",
+  "kind": "person",
+  "description": "Indian Classical Singer",
+  "origin": null,
+  "activeFrom": null,
+  "genres": [],
+  "genreFamily": null,
+  "place": null,
+  "ids": {
+   "wikidata": "Q7898241"
   },
   "isSeed": false,
   "research": {

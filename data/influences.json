@@ -29900,9 +29900,17 @@
   "tier": "A",
   "sourceIds": [
    "src-co",
-   "src-1b7"
+   "src-1b7",
+   "src-s76"
   ],
   "verified": [
+   {
+    "excerpt": "Lil Wayne never misses a chance to give Missy Elliott her flowers, and crowned her as one of his top influences when appearing on Fox Sports host Nick Wright’s podcast in 2022.",
+    "url": "https://www.billboard.com/music/rb-hip-hop/lil-wayne-top-5-rappers-ever-drake-jay-z-1235722423",
+    "outlet": "Billboard",
+    "tier": "B",
+    "citedUrl": "https://www.billboard.com/music/rb-hip-hop/lil-wayne-top-5-rappers-ever-drake-jay-z-1235722423"
+   },
    {
     "excerpt": "In 2o2o while chatting with fellow hitmaker DJ Khaled for the premiere episode of  The First One podcast, Tunechi said, “Missy Elliott, that was my favorite rapper because that would be why I was making so many sounds.",
     "url": "https://www.billboard.com/music/rb-hip-hop/lil-wayne-missy-elliott-best-rapper-1235067608/",
@@ -201853,13 +201861,22 @@
   "from": "frank-sinatra",
   "to": "willie-nelson",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "self-stated",
+  "tier": "A",
   "sourceIds": [
    "src-2h6",
-   "src-las"
+   "src-las",
+   "src-s6z"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "He was a big influence on my singing and he still is.",
+    "url": "https://www.npr.org/2010/09/01/129552075/willie-nelson-the-songwriter-reflects-on-his-hits",
+    "outlet": "NPR",
+    "tier": "A",
+    "citedUrl": "https://www.npr.org/2010/09/01/129552075/willie-nelson-the-songwriter-reflects-on-his-hits"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -244677,12 +244694,21 @@
   "from": "james-taylor",
   "to": "garth-brooks",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-343"
+   "src-343",
+   "src-s7d"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "\"You've Got a Friend\" Influenced Jack Johnson, Garth Brooks",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -245451,12 +245477,21 @@
   "from": "ray-charles",
   "to": "bryan-adams",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-34k"
+   "src-34k",
+   "src-s7a"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "\"Cry Me a River\" Influenced Bryan Adams, Brian Johnson",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -251234,14 +251269,23 @@
   "from": "lefty-frizzell",
   "to": "keith-whitley",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-38g",
    "src-q9f",
-   "src-r3x"
+   "src-r3x",
+   "src-s73"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Merle Haggard, Randy Travis, and the late Keith Whitley all cited Frizzell as an influence on their style.",
+    "url": "https://www.billboard.com/music/music-news/lefty-frizzells-brother-looks-to-change-singers-wild-reputation-465031",
+    "outlet": "Billboard",
+    "tier": "B",
+    "citedUrl": "https://www.billboard.com/music/music-news/lefty-frizzells-brother-looks-to-change-singers-wild-reputation-465031"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -592773,12 +592817,21 @@
   "to": "anand-bhate",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-ayt"
+   "src-ayt",
+   "src-s6u"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Pt Upendra Bhat, Shrinivas Joshi, Anand Bhate and Viraj Joshi -- disciples of Pt Bhimsen Joshi",
+    "url": "https://www.freepressjournal.in/pune/pune-photos-71st-sawai-gandharva-bhimsen-mahotsav-concludes-with-grand-musical-finale",
+    "outlet": "Free Press Journal",
+    "tier": "B",
+    "citedUrl": "https://www.freepressjournal.in/pune/pune-photos-71st-sawai-gandharva-bhimsen-mahotsav-concludes-with-grand-musical-finale"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -945481,12 +945534,21 @@
   "from": "adele",
   "to": "john-newman",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "self-stated",
+  "tier": "A",
   "sourceIds": [
-   "src-kln"
+   "src-kln",
+   "src-s7k"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "His influences, he says, span Michael Jackson, James Brown, Prince, Berry Gordy, Adele, Amy Winehouse, Florence and the Machine",
+    "url": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour",
+    "outlet": "The Guardian",
+    "tier": "A",
+    "citedUrl": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -974791,12 +974853,21 @@
   "from": "willie-nelson",
   "to": "matt-berninger",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-lng"
+   "src-lng",
+   "src-s70"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Matt Berninger's First Solo Album Was Inspired By Willie Nelson's 'Stardust'",
+    "url": "https://www.npr.org/sections/world-cafe/2021/01/22/959594196/matt-berningers-first-solo-album-was-inspired-by-willie-nelsons-stardust",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/sections/world-cafe/2021/01/22/959594196/matt-berningers-first-solo-album-was-inspired-by-willie-nelsons-stardust"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1124253,6 +1124324,476 @@
     "outlet": "Darbar",
     "tier": "B",
     "citedUrl": "https://darbar.org/ustad-abdul-kareem-khan"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bhimsen-joshi--upendra-bhat",
+  "from": "bhimsen-joshi",
+  "to": "upendra-bhat",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6t"
+  ],
+  "verified": [
+   {
+    "excerpt": "Pt Upendra Bhat, Shrinivas Joshi, Anand Bhate and Viraj Joshi -- disciples of Pt Bhimsen Joshi",
+    "url": "https://www.freepressjournal.in/pune/pune-photos-71st-sawai-gandharva-bhimsen-mahotsav-concludes-with-grand-musical-finale",
+    "outlet": "Free Press Journal",
+    "tier": "B",
+    "citedUrl": "https://www.freepressjournal.in/pune/pune-photos-71st-sawai-gandharva-bhimsen-mahotsav-concludes-with-grand-musical-finale"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-shivkumar-sharma--rahul-sharma",
+  "from": "shivkumar-sharma",
+  "to": "rahul-sharma",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s6v"
+  ],
+  "verified": [
+   {
+    "excerpt": "I have got many disciples but Rahul Sharma has done some path-breaking work in different genres of music on the santoor",
+    "url": "https://gulfnews.com/lifestyle/pandit-shivkumar-sharma-is-an-extraordinary-musician-1.716997",
+    "outlet": "gulfnews.com",
+    "tier": "A",
+    "citedUrl": "https://gulfnews.com/lifestyle/pandit-shivkumar-sharma-is-an-extraordinary-musician-1.716997"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-shivkumar-sharma--vishwa-mohan-bhatt",
+  "from": "shivkumar-sharma",
+  "to": "vishwa-mohan-bhatt",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s6w"
+  ],
+  "verified": [
+   {
+    "excerpt": "What I learnt from him was how to maintain the ragas, to distribute the beats",
+    "url": "https://indianexpress.com/article/opinion/columns/pandit-shivkumar-sharma-legacy-music-death-7910311",
+    "outlet": "The Indian Express",
+    "tier": "A",
+    "citedUrl": "https://indianexpress.com/article/opinion/columns/pandit-shivkumar-sharma-legacy-music-death-7910311"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-zakir-hussain--aditya-kalyanpur",
+  "from": "zakir-hussain",
+  "to": "aditya-kalyanpur",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6x"
+  ],
+  "verified": [
+   {
+    "excerpt": "Kalyanpur names Coryell, Zakir Hussain and his own guru Ustad Alla Rakha Khan as his influences to world music.",
+    "url": "https://rollingstoneindia.com/tabla-player-aditya-kalyanpur-begins-work-on-new-jazz-fusion-album",
+    "outlet": "Rolling Stone India",
+    "tier": "B",
+    "citedUrl": "https://rollingstoneindia.com/tabla-player-aditya-kalyanpur-begins-work-on-new-jazz-fusion-album"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-larry-coryell--aditya-kalyanpur",
+  "from": "larry-coryell",
+  "to": "aditya-kalyanpur",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6y"
+  ],
+  "verified": [
+   {
+    "excerpt": "Kalyanpur names Coryell, Zakir Hussain and his own guru Ustad Alla Rakha Khan as his influences to world music.",
+    "url": "https://rollingstoneindia.com/tabla-player-aditya-kalyanpur-begins-work-on-new-jazz-fusion-album",
+    "outlet": "Rolling Stone India",
+    "tier": "B",
+    "citedUrl": "https://rollingstoneindia.com/tabla-player-aditya-kalyanpur-begins-work-on-new-jazz-fusion-album"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-lefty-frizzell--merle-haggard",
+  "from": "lefty-frizzell",
+  "to": "merle-haggard",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s71",
+   "src-s7n"
+  ],
+  "verified": [
+   {
+    "excerpt": "Merle Haggard, Randy Travis, and the late Keith Whitley all cited Frizzell as an influence on their style.",
+    "url": "https://www.billboard.com/music/music-news/lefty-frizzells-brother-looks-to-change-singers-wild-reputation-465031",
+    "outlet": "Billboard",
+    "tier": "B",
+    "citedUrl": "https://www.billboard.com/music/music-news/lefty-frizzells-brother-looks-to-change-singers-wild-reputation-465031"
+   },
+   {
+    "excerpt": "But to Haggard, a bigger idol was Lefty Frizzell, whose craftsmanship left a huge impression on Haggard at least as early as his teenage years.",
+    "url": "https://www.npr.org/sections/thetwo-way/2016/04/06/473268549/5-things-you-should-know-about-merle-haggard",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/sections/thetwo-way/2016/04/06/473268549/5-things-you-should-know-about-merle-haggard"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-lefty-frizzell--randy-travis",
+  "from": "lefty-frizzell",
+  "to": "randy-travis",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s72"
+  ],
+  "verified": [
+   {
+    "excerpt": "Merle Haggard, Randy Travis, and the late Keith Whitley all cited Frizzell as an influence on their style.",
+    "url": "https://www.billboard.com/music/music-news/lefty-frizzells-brother-looks-to-change-singers-wild-reputation-465031",
+    "outlet": "Billboard",
+    "tier": "B",
+    "citedUrl": "https://www.billboard.com/music/music-news/lefty-frizzells-brother-looks-to-change-singers-wild-reputation-465031"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-big-bill-broonzy--phil-alvin",
+  "from": "big-bill-broonzy",
+  "to": "phil-alvin",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s74"
+  ],
+  "verified": [
+   {
+    "excerpt": "Dave and Phil Alvin have made their first full album together in nearly 30 years, a tribute to one of their early influences.",
+    "url": "https://www.npr.org/transcripts/321007438",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/transcripts/321007438"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-big-bill-broonzy--dave-alvin",
+  "from": "big-bill-broonzy",
+  "to": "dave-alvin",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s75"
+  ],
+  "verified": [
+   {
+    "excerpt": "Dave and Phil Alvin have made their first full album together in nearly 30 years, a tribute to one of their early influences.",
+    "url": "https://www.npr.org/transcripts/321007438",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/transcripts/321007438"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-roger-daltrey--ian-gillan",
+  "from": "roger-daltrey",
+  "to": "ian-gillan",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s77"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"Won't Get Fooled Again\" Influenced Ian Gillan (Deep Purple), Robin Zander, Eddie Vedder",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-roger-daltrey--robin-zander",
+  "from": "roger-daltrey",
+  "to": "robin-zander",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s78"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"Won't Get Fooled Again\" Influenced Ian Gillan (Deep Purple), Robin Zander, Eddie Vedder",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-roger-daltrey--eddie-vedder",
+  "from": "roger-daltrey",
+  "to": "eddie-vedder",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s79"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"Won't Get Fooled Again\" Influenced Ian Gillan (Deep Purple), Robin Zander, Eddie Vedder",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ray-charles--brian-johnson",
+  "from": "ray-charles",
+  "to": "brian-johnson",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7b"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"Cry Me a River\" Influenced Bryan Adams, Brian Johnson",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-james-taylor--jack-johnson",
+  "from": "james-taylor",
+  "to": "jack-johnson",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7c"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"You've Got a Friend\" Influenced Jack Johnson, Garth Brooks",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-paul-rodgers--lou-gramm",
+  "from": "paul-rodgers",
+  "to": "lou-gramm",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7e"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"Can't Get Enough\" Influenced Ronnie Van Zant, Lou Gramm, Brian Johnson",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-paul-rodgers--brian-johnson",
+  "from": "paul-rodgers",
+  "to": "brian-johnson",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7f"
+  ],
+  "verified": [
+   {
+    "excerpt": "\"Can't Get Enough\" Influenced Ronnie Van Zant, Lou Gramm, Brian Johnson",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-paul-rodgers--alison-krauss",
+  "from": "paul-rodgers",
+  "to": "alison-krauss",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7g"
+  ],
+  "verified": [
+   {
+    "excerpt": "says Alison Krauss, who grew up a big fan of Paul Rodgers",
+    "url": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-lists/100-greatest-singers-of-all-time-147019"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-michael-jackson--john-newman",
+  "from": "michael-jackson",
+  "to": "john-newman",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s7h"
+  ],
+  "verified": [
+   {
+    "excerpt": "His influences, he says, span Michael Jackson, James Brown, Prince, Berry Gordy, Adele, Amy Winehouse, Florence and the Machine",
+    "url": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour",
+    "outlet": "The Guardian",
+    "tier": "A",
+    "citedUrl": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-james-brown--john-newman",
+  "from": "james-brown",
+  "to": "john-newman",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s7i"
+  ],
+  "verified": [
+   {
+    "excerpt": "His influences, he says, span Michael Jackson, James Brown, Prince, Berry Gordy, Adele, Amy Winehouse, Florence and the Machine",
+    "url": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour",
+    "outlet": "The Guardian",
+    "tier": "A",
+    "citedUrl": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-prince--john-newman",
+  "from": "prince",
+  "to": "john-newman",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s7j"
+  ],
+  "verified": [
+   {
+    "excerpt": "His influences, he says, span Michael Jackson, James Brown, Prince, Berry Gordy, Adele, Amy Winehouse, Florence and the Machine",
+    "url": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour",
+    "outlet": "The Guardian",
+    "tier": "A",
+    "citedUrl": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-amy-winehouse--john-newman",
+  "from": "amy-winehouse",
+  "to": "john-newman",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s7l"
+  ],
+  "verified": [
+   {
+    "excerpt": "His influences, he says, span Michael Jackson, James Brown, Prince, Berry Gordy, Adele, Amy Winehouse, Florence and the Machine",
+    "url": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour",
+    "outlet": "The Guardian",
+    "tier": "A",
+    "citedUrl": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-florence-and-the-machine--john-newman",
+  "from": "florence-and-the-machine",
+  "to": "john-newman",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s7m"
+  ],
+  "verified": [
+   {
+    "excerpt": "His influences, he says, span Michael Jackson, James Brown, Prince, Berry Gordy, Adele, Amy Winehouse, Florence and the Machine",
+    "url": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour",
+    "outlet": "The Guardian",
+    "tier": "A",
+    "citedUrl": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour"
    }
   ],
   "addedOn": "2026-11-25"
