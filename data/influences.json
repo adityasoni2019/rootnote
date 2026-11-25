@@ -23736,13 +23736,22 @@
   "from": "mariah-carey",
   "to": "britney-spears",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-9k",
-   "src-rfu"
+   "src-rfu",
+   "src-s88"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Mariah Carey turned 50 years old on Friday (March 27), and Britney Spears took to Instagram to honor the pop icon who inspired her.",
+    "url": "https://www.billboard.com/music/pop/britney-spears-mariah-carey-happy-birthday-9345527",
+    "outlet": "Billboard",
+    "tier": "B",
+    "citedUrl": "https://www.billboard.com/music/pop/britney-spears-mariah-carey-happy-birthday-9345527"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -69835,14 +69844,23 @@
   "from": "michael-jackson",
   "to": "beyonce",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-ty",
    "src-jq7",
-   "src-pav"
+   "src-pav",
+   "src-s84"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "It has been nine years since the American’s death in Los Angeles, yet Jackson’s legacy lives on – influencing the stars of today such as Usher, Beyoncé, Pharrell Williams, Justin Bieber and Justin Timberlake",
+    "url": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic",
+    "outlet": "scmp.com",
+    "tier": "B",
+    "citedUrl": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -69959,12 +69977,21 @@
   "from": "michael-jackson",
   "to": "justin-timberlake",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-u3"
+   "src-u3",
+   "src-s87"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "It has been nine years since the American’s death in Los Angeles, yet Jackson’s legacy lives on – influencing the stars of today such as Usher, Beyoncé, Pharrell Williams, Justin Bieber and Justin Timberlake",
+    "url": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic",
+    "outlet": "scmp.com",
+    "tier": "B",
+    "citedUrl": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -70688,14 +70715,23 @@
   "from": "michael-jackson",
   "to": "usher",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-ub",
    "src-jki",
-   "src-pae"
+   "src-pae",
+   "src-s83"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "It has been nine years since the American’s death in Los Angeles, yet Jackson’s legacy lives on – influencing the stars of today such as Usher, Beyoncé, Pharrell Williams, Justin Bieber and Justin Timberlake",
+    "url": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic",
+    "outlet": "scmp.com",
+    "tier": "B",
+    "citedUrl": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -118637,13 +118673,22 @@
   "from": "sister-rosetta-tharpe",
   "to": "elvis-presley",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-1ei",
-   "src-rf7"
+   "src-rf7",
+   "src-s7x"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "who plays a key Presley influence, Sister Rosetta Tharpe",
+    "url": "https://www.rollingstone.com/music/music-news/elvis-presley-hound-dog-big-mama-thornton-stole-1376522",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-news/elvis-presley-hound-dog-big-mama-thornton-stole-1376522"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -408563,12 +408608,21 @@
   "to": "a-r-rahman",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-6fa"
+   "src-6fa",
+   "src-s7r"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Rahman trained under Master Dhanraj",
+    "url": "https://www.outlookindia.com/entertainment-spotlight/profiles/a-r-rahman",
+    "outlet": "Outlook India",
+    "tier": "B",
+    "citedUrl": "https://www.outlookindia.com/entertainment-spotlight/profiles/a-r-rahman"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -427645,12 +427699,21 @@
   "to": "bhupen-hazarika",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-6uz"
+   "src-6uz",
+   "src-s7p"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Inspired by Paul Robeson's classic Ol' Man River, Bhupen Hazarika gave a Hindi version of the Assamese song Bistirno Parore that served as an",
+    "url": "https://www.firstpost.com/entertainment/bhupen-hazarika-death-anniversary-here-are-some-unmissable-songs-by-the-legendary-singer-11567391.html",
+    "outlet": "Firstpost",
+    "tier": "B",
+    "citedUrl": "https://www.firstpost.com/entertainment/bhupen-hazarika-death-anniversary-here-are-some-unmissable-songs-by-the-legendary-singer-11567391.html"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -924476,13 +924539,22 @@
   "from": "michael-jackson",
   "to": "justin-bieber",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-jq7",
-   "src-n36"
+   "src-n36",
+   "src-s86"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "It has been nine years since the American’s death in Los Angeles, yet Jackson’s legacy lives on – influencing the stars of today such as Usher, Beyoncé, Pharrell Williams, Justin Bieber and Justin Timberlake",
+    "url": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic",
+    "outlet": "scmp.com",
+    "tier": "B",
+    "citedUrl": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -975201,12 +975273,21 @@
   "from": "hole",
   "to": "mariah-carey",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-lny"
+   "src-lny",
+   "src-s89"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Carey told Rolling Stone she was inspired by bands such as Hole and Green Day at the time.",
+    "url": "https://www.npr.org/2022/09/20/1124079484/mariah-carey-secret-grunge-album",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2022/09/20/1124079484/mariah-carey-secret-grunge-album"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1007331,14 +1007412,23 @@
   "from": "the-beatles",
   "to": "queen",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-mt4",
    "src-nv2",
-   "src-r5o"
+   "src-r5o",
+   "src-s7s"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "But Queen were just as influenced by tracks as early as 1964’s “This Boy,” and before that, the Beatles’ own heroes, from Buddy Holly to the Everly Brothers.",
+    "url": "https://www.rollingstone.com/music/music-features/queen-bohemian-rhapsody-50th-anniversary-1235423897",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-features/queen-bohemian-rhapsody-50th-anniversary-1235423897"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1118326,12 +1118416,21 @@
   "from": "michael-jackson",
   "to": "pharrell-williams",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-rwu"
+   "src-rwu",
+   "src-s85"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "It has been nine years since the American’s death in Los Angeles, yet Jackson’s legacy lives on – influencing the stars of today such as Usher, Beyoncé, Pharrell Williams, Justin Bieber and Justin Timberlake",
+    "url": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic",
+    "outlet": "scmp.com",
+    "tier": "B",
+    "citedUrl": "https://www.scmp.com/magazines/style/news-trends/article/2161780/whose-moves-and-looks-inspired-michael-jackson-iconic"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1124794,6 +1124893,279 @@
     "outlet": "The Guardian",
     "tier": "A",
     "citedUrl": "https://www.theguardian.com/music/2014/jan/20/john-newman-interview-uk-tour"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-allauddin-khan--nikhil-banerjee",
+  "from": "allauddin-khan",
+  "to": "nikhil-banerjee",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7o"
+  ],
+  "verified": [
+   {
+    "excerpt": "A legendary guru, Ustad Allauddin Khan taught an extraordinary lineage of musicians, known as the Maihar Brothers: sarod virtuoso Ali Akbar Khan, sitar maestro Ravi Shankar, flautist Pannalal Ghosh, sitarists Nikhil Banerjee, and Nityanand Haldipur, as well as Sharan Rani and others.",
+    "url": "https://darbar.org/ustad-allauddin-khan",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/ustad-allauddin-khan"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-miles-davis--sting",
+  "from": "miles-davis",
+  "to": "sting",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7q"
+  ],
+  "verified": [
+   {
+    "excerpt": "One of Sting's biggest musical influences is Miles Davis.",
+    "url": "https://www.bbc.com/programmes/articles/2KQPNXGy80gYmvmSxcyjdqx/sting-nine-things-we-learned-from-his-this-cultural-life-interview",
+    "outlet": "BBC",
+    "tier": "B",
+    "citedUrl": "https://www.bbc.com/programmes/articles/2KQPNXGy80gYmvmSxcyjdqx/sting-nine-things-we-learned-from-his-this-cultural-life-interview"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-buddy-holly--queen",
+  "from": "buddy-holly",
+  "to": "queen",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7t"
+  ],
+  "verified": [
+   {
+    "excerpt": "But Queen were just as influenced by tracks as early as 1964’s “This Boy,” and before that, the Beatles’ own heroes, from Buddy Holly to the Everly Brothers.",
+    "url": "https://www.rollingstone.com/music/music-features/queen-bohemian-rhapsody-50th-anniversary-1235423897",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-features/queen-bohemian-rhapsody-50th-anniversary-1235423897"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-the-everly-brothers--queen",
+  "from": "the-everly-brothers",
+  "to": "queen",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7u"
+  ],
+  "verified": [
+   {
+    "excerpt": "But Queen were just as influenced by tracks as early as 1964’s “This Boy,” and before that, the Beatles’ own heroes, from Buddy Holly to the Everly Brothers.",
+    "url": "https://www.rollingstone.com/music/music-features/queen-bohemian-rhapsody-50th-anniversary-1235423897",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-features/queen-bohemian-rhapsody-50th-anniversary-1235423897"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-jimmy-sweeney--elvis-presley",
+  "from": "jimmy-sweeney",
+  "to": "elvis-presley",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7v"
+  ],
+  "verified": [
+   {
+    "excerpt": "NPR's Scott Simon speak with Eugenia Sweeney, the daughter of Jimmy Sweeney, who was an early unacknowledged influence on Elvis Presley.",
+    "url": "https://www.npr.org/2021/02/28/972217781/jimmy-sweeneys-daughter-on-her-fathers-influence-on-elvis",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2021/02/28/972217781/jimmy-sweeneys-daughter-on-her-fathers-influence-on-elvis"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-freddie-bell-and-the-bellboys--elvis-presley",
+  "from": "freddie-bell-and-the-bellboys",
+  "to": "elvis-presley",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7w"
+  ],
+  "verified": [
+   {
+    "excerpt": "his rendition was directly inspired by yet another iteration of “Hound Dog,” by the group Freddie Bell and the Bellboys",
+    "url": "https://www.rollingstone.com/music/music-news/elvis-presley-hound-dog-big-mama-thornton-stole-1376522",
+    "outlet": "Rolling Stone",
+    "tier": "B",
+    "citedUrl": "https://www.rollingstone.com/music/music-news/elvis-presley-hound-dog-big-mama-thornton-stole-1376522"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-anjanibai-malpekar--kishori-amonkar",
+  "from": "anjanibai-malpekar",
+  "to": "kishori-amonkar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7y"
+  ],
+  "verified": [
+   {
+    "excerpt": "she trained under Anjanibai Malpekar of the Bhendi Bazar Gharana and her mother Mogubai Kurdikar",
+    "url": "https://scroll.in/latest/833621/music-legend-kishori-amonkar-dies-at-84",
+    "outlet": "Scroll.in",
+    "tier": "B",
+    "citedUrl": "https://scroll.in/latest/833621/music-legend-kishori-amonkar-dies-at-84"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-kishori-amonkar--raghunandan-panshikar",
+  "from": "kishori-amonkar",
+  "to": "raghunandan-panshikar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s7z"
+  ],
+  "verified": [
+   {
+    "excerpt": "Kishori Amonkar mentored an impressive roster of disciples who carried her emotive and exploratory approach to music—among them Raghunandan Panshikar",
+    "url": "https://darbar.org/kishori-amonkar",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/kishori-amonkar"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-kishori-amonkar--padma-talwalkar",
+  "from": "kishori-amonkar",
+  "to": "padma-talwalkar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s80"
+  ],
+  "verified": [
+   {
+    "excerpt": "Kishori Amonkar mentored an impressive roster of disciples",
+    "url": "https://darbar.org/kishori-amonkar",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/kishori-amonkar"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-spice-girls--beyonce",
+  "from": "spice-girls",
+  "to": "beyonce",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s81"
+  ],
+  "verified": [
+   {
+    "excerpt": "“And when someone like Beyoncé, who is so iconic and such a strong woman, says that she was inspired by the Spice Girls, I think that that’s quite something,”",
+    "url": "https://www.billboard.com/music/pop/victoria-beckham-spice-girls-influenced-beyonce-9568242",
+    "outlet": "Billboard",
+    "tier": "B",
+    "citedUrl": "https://www.billboard.com/music/pop/victoria-beckham-spice-girls-influenced-beyonce-9568242"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-beyonce--katseye",
+  "from": "beyonce",
+  "to": "katseye",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s82"
+  ],
+  "verified": [
+   {
+    "excerpt": "I feel like we're heavily inspired by Beyoncé at Coachella,",
+    "url": "https://www.billboard.com/music/pop/katseye-talk-sister-forever-manon-beyonce-inspiration-coachella-1236219762",
+    "outlet": "Billboard",
+    "tier": "A",
+    "citedUrl": "https://www.billboard.com/music/pop/katseye-talk-sister-forever-manon-beyonce-inspiration-coachella-1236219762"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-green-day--mariah-carey",
+  "from": "green-day",
+  "to": "mariah-carey",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s8a"
+  ],
+  "verified": [
+   {
+    "excerpt": "Carey told Rolling Stone she was inspired by bands such as Hole and Green Day at the time.",
+    "url": "https://www.npr.org/2022/09/20/1124079484/mariah-carey-secret-grunge-album",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2022/09/20/1124079484/mariah-carey-secret-grunge-album"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-whitney-houston--celine-dion",
+  "from": "whitney-houston",
+  "to": "celine-dion",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s8b"
+  ],
+  "verified": [
+   {
+    "excerpt": "Celine Dion on how Whitney Houston inspired All By Myself",
+    "url": "https://www.scmp.com/magazines/style/celebrity/article/3133356/celine-dion-how-whitney-houston-inspired-all-myself",
+    "outlet": "scmp.com",
+    "tier": "B",
+    "citedUrl": "https://www.scmp.com/magazines/style/celebrity/article/3133356/celine-dion-how-whitney-houston-inspired-all-myself"
    }
   ],
   "addedOn": "2026-11-25"

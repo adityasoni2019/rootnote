@@ -497732,6 +497732,29 @@
   }
  },
  {
+  "id": "jimmy-sweeney",
+  "name": "Jimmy Sweeney",
+  "wikiTitle": "Jimmy Sweeney",
+  "kind": "person",
+  "description": "American singer-songwriter (1922–1992)",
+  "origin": "Nashville, Tennessee, U.S.",
+  "activeFrom": 1947,
+  "genres": [
+   "Rhythm and blues",
+   "soul"
+  ],
+  "genreFamily": "R&B, soul & funk",
+  "place": null,
+  "ids": {
+   "wikidata": "Q39294501"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "jimmy-thomas",
   "name": "Jimmy Thomas",
   "wikiTitle": "Jimmy Thomas",
@@ -771957,6 +771980,31 @@
   }
  },
  {
+  "id": "padma-talwalkar",
+  "name": "Padma Talwalkar",
+  "wikiTitle": "Padma Talwalkar",
+  "kind": "person",
+  "description": "Indian singer (born 1949)",
+  "origin": "Pune, India",
+  "activeFrom": 1967,
+  "genres": [
+   "Hindustani classical music",
+   "Jaipur-Atrauli Gharana",
+   "Kirana Gharana",
+   "Gwalior Gharana"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q7123839"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "padmaja-phenany-joglekar",
   "name": "Padmaja Phenany Joglekar",
   "wikiTitle": "Padmaja Phenany Joglekar",
@@ -822250,6 +822298,31 @@
    "deezer": "117166"
   },
   "isSeed": true,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "raghunandan-panshikar",
+  "name": "Raghunandan Panshikar",
+  "wikiTitle": "Raghunandan Panshikar",
+  "kind": "person",
+  "description": null,
+  "origin": "India",
+  "activeFrom": 1991,
+  "genres": [
+   "Hindustani classical music",
+   "Jaipur Gharana",
+   "Ghazal",
+   "Natya Sangeet"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q7283007"
+  },
+  "isSeed": false,
   "research": {
    "status": "done",
    "lastResearched": "2026-11-25"
