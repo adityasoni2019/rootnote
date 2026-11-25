@@ -115,7 +115,7 @@
     for (const k in V) V[k].el.hidden = k !== v;
     RN.onPick = g ? null : i => V[v].pick(i);
     RN.lensFit = g ? null : () => V[v].fit();
-    if (g) { setHash(""); return; }
+    if (g) { setHash("/graph"); return; }
     V[v].show(opt);
   }
   RN.go = go;
@@ -796,4 +796,5 @@
     else if (v === "river") { const o = {}; [[a, b], [c, d]].forEach(([k, val]) => { if (k === "from") o.from = val; if (k === "into") o.into = val; }); go("river", o); }
     else if (v === "atlas") go("atlas", a === "country" ? { country: b } : a ? { place: a } : {});
   }
+  else if (!h) go("genres"); // Genres is the default view; "#/graph" or "#Artist Name" opens the graph
 })();
