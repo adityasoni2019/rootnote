@@ -145562,6 +145562,28 @@
   }
  },
  {
+  "id": "buddhadev-das-gupta",
+  "name": "Buddhadev Das Gupta",
+  "wikiTitle": "Buddhadev Das Gupta",
+  "kind": "person",
+  "description": "Indian classical musician (1933–2018)",
+  "origin": "Bhagalpur, Bihar and Orissa Province, British India",
+  "activeFrom": 1951,
+  "genres": [
+   "Hindustani classical"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q182605"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "buddy",
   "name": "Buddy",
   "wikiTitle": "Buddy (rapper)",
@@ -356029,6 +356051,31 @@
   "ids": {
    "wikidata": "Q5512465",
    "deezer": "1306061"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "g-v-prakash-kumar",
+  "name": "G. V. Prakash Kumar",
+  "wikiTitle": "G. V. Prakash Kumar",
+  "kind": "person",
+  "description": "Indian composer",
+  "origin": "Chennai, Tamil Nadu, India",
+  "activeFrom": 2005,
+  "genres": [
+   "Film score",
+   "world music",
+   "pop",
+   "Jazz"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q5512526"
   },
   "isSeed": false,
   "research": {
@@ -729168,6 +729215,28 @@
   }
  },
  {
+  "id": "naseebo-lal",
+  "name": "Naseebo Lal",
+  "wikiTitle": "Naseebo Lal",
+  "kind": "person",
+  "description": "Pakistani folk singer",
+  "origin": "Chishtian",
+  "activeFrom": 1980,
+  "genres": [
+   "folk"
+  ],
+  "genreFamily": "Folk & country",
+  "place": null,
+  "ids": {
+   "wikidata": "Q15983034"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "naseem-begum",
   "name": "Naseem Begum",
   "wikiTitle": "Naseem Begum",
@@ -820374,6 +820443,28 @@
   }
  },
  {
+  "id": "radhika-mohan-maitra",
+  "name": "Radhika Mohan Maitra",
+  "wikiTitle": "Radhika Mohan Maitra",
+  "kind": "person",
+  "description": null,
+  "origin": "Talando, Tanore, Rajshahi, Bangladesh; (Calcutta, Bengal Pre",
+  "activeFrom": 1935,
+  "genres": [
+   "Hindustani classical music"
+  ],
+  "genreFamily": "Classical & stage",
+  "place": null,
+  "ids": {
+   "wikidata": "Q7280242"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
   "id": "radhika-prasad-goswamy",
   "name": "Radhika Prasad Goswamy",
   "wikiTitle": "Radhika Prasad Goswamy",
@@ -834541,6 +834632,29 @@
   },
   "ids": {
    "wikidata": "Q4386328"
+  },
+  "isSeed": false,
+  "research": {
+   "status": "done",
+   "lastResearched": "2026-11-25"
+  }
+ },
+ {
+  "id": "rekha-bhardwaj",
+  "name": "Rekha Bhardwaj",
+  "wikiTitle": "Rekha Bhardwaj",
+  "kind": "person",
+  "description": "Indian singer",
+  "origin": "Delhi, India",
+  "activeFrom": 1997,
+  "genres": [
+   "Playback singing",
+   "Bollywood"
+  ],
+  "genreFamily": "World & traditional",
+  "place": null,
+  "ids": {
+   "wikidata": "Q7310608"
   },
   "isSeed": false,
   "research": {

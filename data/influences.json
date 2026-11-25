@@ -410497,12 +410497,21 @@
   "from": "mohammed-rafi",
   "to": "sonu-nigam",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-6h1"
+   "src-6h1",
+   "src-s5t"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Sonu Nigam has repeatedly credited Mohammed Rafi as one of the biggest influences on his career.",
+    "url": "https://indianexpress.com/article/entertainment/music/sonu-nigam-on-singing-mohammed-rafis-song-during-surgery-it-happened-organically-10825721",
+    "outlet": "The Indian Express",
+    "tier": "B",
+    "citedUrl": "https://indianexpress.com/article/entertainment/music/sonu-nigam-on-singing-mohammed-rafis-song-during-surgery-it-happened-organically-10825721"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -461090,14 +461099,23 @@
   "to": "nityanand-haldipur",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "self-stated",
+  "tier": "A",
   "sourceIds": [
    "src-7mb",
    "src-bpj",
-   "src-bpk"
+   "src-bpk",
+   "src-s6l"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "his gurus Pandit Pannalal Ghosh and Annapurna Devi",
+    "url": "https://timesofindia.indiatimes.com/city/kolkata/bansuri-innovator-pannalal-ghosh-ignored-in-city/articleshow/46014823.cms",
+    "outlet": "The Times of India",
+    "tier": "A",
+    "citedUrl": "https://timesofindia.indiatimes.com/city/kolkata/bansuri-innovator-pannalal-ghosh-ignored-in-city/articleshow/46014823.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -479175,12 +479193,21 @@
   "to": "pannalal-ghosh",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-811"
+   "src-811",
+   "src-s6n"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Ravi Shankars guru, Ustad Allauddin Khan, a sarod maestro, aka Baba, played many instruments and trained some of the most eminent instrumentalists in the last eighty years, including Timir Baran, daughter Annapoorna Devi and son Ali Akbar Khan, Pannalal Ghosh, nephew Bahadur Khan, Nikhil Banerjee and Sharan Rani Backliwal.",
+    "url": "https://frontline.thehindu.com/other/obituary/article30198933.ece",
+    "outlet": "frontline.thehindu.com",
+    "tier": "B",
+    "citedUrl": "https://frontline.thehindu.com/other/obituary/article30198933.ece"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -480634,13 +480661,22 @@
   "to": "kesarbai-kerkar",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-828",
-   "src-8h7"
+   "src-8h7",
+   "src-s6s"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Among his earliest and most influential disciples were Sawai Gandharva and Kesarbai Kerkar, who became stalwarts in their own right.",
+    "url": "https://darbar.org/ustad-abdul-kareem-khan",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/ustad-abdul-kareem-khan"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -498784,12 +498820,21 @@
   "to": "hirabai-barodekar",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-8h4"
+   "src-8h4",
+   "src-s6f"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Sureshbabu Mane and his sister, Hirabai Barodekar, disciples of the founders of the Kirana gharana, Ustad Abdul Karim Khan and his cousin, Ustad Abdul Wahid Khan, she found her own voice.",
+    "url": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -498812,13 +498857,22 @@
   "to": "kesarbai-kerkar",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
    "src-8h6",
-   "src-8h8"
+   "src-8h8",
+   "src-s5u"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Her guru Alladiya Khan did not give her permission to sing for nearly 17-18 years and Kesarbai never",
+    "url": "https://www.newindianexpress.com/cities/bengaluru/2014/Mar/08/gangubai%E2%80%99s-simplicity-shocked-me-says-biographer-deepa-583655.html",
+    "outlet": "The New Indian Express",
+    "tier": "B",
+    "citedUrl": "https://www.newindianexpress.com/cities/bengaluru/2014/Mar/08/gangubai%E2%80%99s-simplicity-shocked-me-says-biographer-deepa-583655.html"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -534555,12 +534609,21 @@
   "to": "mogubai-kurdikar",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-9dr"
+   "src-9dr",
+   "src-s5v"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Amonkar's mother was the well-known vocalist Mogubai Kurdikar, who trained under Alladiya Khan Saheb, the doyen of the Jaipur gharana.",
+    "url": "https://timesofindia.indiatimes.com/india/ace-hindustani-classical-vocalist-kishori-amonkar-passes-away/articleshow/57998648.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/india/ace-hindustani-classical-vocalist-kishori-amonkar-passes-away/articleshow/57998648.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -534968,12 +535031,21 @@
   "from": "asad-amanat-ali-khan",
   "to": "shafqat-amanat-ali",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "self-stated",
+  "tier": "A",
   "sourceIds": [
-   "src-9e9"
+   "src-9e9",
+   "src-s5z"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "my brother, Asad Amanat Ali Khan, is someone I looked up to.",
+    "url": "https://gulfnews.com/friday/art-people/my-fabulous-friday-shafqat-amanat-ali-1.1871856",
+    "outlet": "gulfnews.com",
+    "tier": "A",
+    "citedUrl": "https://gulfnews.com/friday/art-people/my-fabulous-friday-shafqat-amanat-ali-1.1871856"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -625698,12 +625770,21 @@
   "to": "prabhakar-karekar",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-bve"
+   "src-bve",
+   "src-s5y"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Trained under the legends Pandit Suresh Haldankar, Pandit Jitendra Abhisheki, and Pandit CR Vyas, Prabhakar Karekar has received several honours including the Tansen Samman, Sangeet Natak Akademi award, and Gomant Vibhushan award.",
+    "url": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/renowned-vocalist-prabhakar-karekar-passes-away-at-80/amp_articleshow/118200558.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/renowned-vocalist-prabhakar-karekar-passes-away-at-80/amp_articleshow/118200558.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -625712,12 +625793,21 @@
   "to": "prabhakar-karekar",
   "rel": "influence",
   "taught": true,
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-bve"
+   "src-bve",
+   "src-s5x"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Trained under the legends Pandit Suresh Haldankar, Pandit Jitendra Abhisheki, and Pandit CR Vyas, Prabhakar Karekar has received several honours including the Tansen Samman, Sangeet Natak Akademi award, and Gomant Vibhushan award.",
+    "url": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/renowned-vocalist-prabhakar-karekar-passes-away-at-80/amp_articleshow/118200558.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/renowned-vocalist-prabhakar-karekar-passes-away-at-80/amp_articleshow/118200558.cms"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -927225,12 +927315,21 @@
   "from": "taylor-swift",
   "to": "selena-gomez",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-jv3"
+   "src-jv3",
+   "src-s5s"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Selena Gomez revealed that her bestie, Taylor Swift, has served as an inspiration to her in her musical career.",
+    "url": "https://www.thenews.com.pk/latest/1006938-selena-gomez-says-taylor-swift-is-the-most-influential-artist-to-her",
+    "outlet": "thenews.com.pk",
+    "tier": "B",
+    "citedUrl": "https://www.thenews.com.pk/latest/1006938-selena-gomez-says-taylor-swift-is-the-most-influential-artist-to-her"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1031386,12 +1031485,21 @@
   "from": "ravi-shankar",
   "to": "george-harrison",
   "rel": "influence",
-  "claimType": "reference",
-  "tier": "C",
+  "claimType": "press-attributed",
+  "tier": "B",
   "sourceIds": [
-   "src-o26"
+   "src-o26",
+   "src-s69"
   ],
-  "verified": [],
+  "verified": [
+   {
+    "excerpt": "Shankar influenced musicians from George Harrison to John Coltrane, from Yehudi Menuhin to David Crosby.",
+    "url": "https://www.firstpost.com/living/norah-jones-says-her-dad-ravi-shankar-will-be-greatly-missed-555511.html/amp",
+    "outlet": "Firstpost",
+    "tier": "B",
+    "citedUrl": "https://www.firstpost.com/living/norah-jones-says-her-dad-ravi-shankar-will-be-greatly-missed-555511.html/amp"
+   }
+  ],
   "addedOn": "2026-11-25"
  },
  {
@@ -1123410,6 +1123518,741 @@
     "outlet": "Rolling Stone",
     "tier": "B",
     "citedUrl": "https://www.rollingstone.com/feature/freddie-mercury-10-things-you-didnt-know-queen-singer-did-114828"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ilaiyaraaja--g-v-prakash-kumar",
+  "from": "ilaiyaraaja",
+  "to": "g-v-prakash-kumar",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s5i"
+  ],
+  "verified": [
+   {
+    "excerpt": "I grew up being inspired by legends like Ilaiyaraaja sir and AR Rahman sir",
+    "url": "https://www.filmfare.com/news/south/exclusive-grew-up-inspired-by-ilaiyaraaja-ar-rahman-gv-prakash-kumar-on-his-3rd-national-award-86142.html",
+    "outlet": "Filmfare",
+    "tier": "A",
+    "citedUrl": "https://www.filmfare.com/news/south/exclusive-grew-up-inspired-by-ilaiyaraaja-ar-rahman-gv-prakash-kumar-on-his-3rd-national-award-86142.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-a-r-rahman--g-v-prakash-kumar",
+  "from": "a-r-rahman",
+  "to": "g-v-prakash-kumar",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s5j"
+  ],
+  "verified": [
+   {
+    "excerpt": "I grew up being inspired by legends like Ilaiyaraaja sir and AR Rahman sir",
+    "url": "https://www.filmfare.com/news/south/exclusive-grew-up-inspired-by-ilaiyaraaja-ar-rahman-gv-prakash-kumar-on-his-3rd-national-award-86142.html",
+    "outlet": "Filmfare",
+    "tier": "A",
+    "citedUrl": "https://www.filmfare.com/news/south/exclusive-grew-up-inspired-by-ilaiyaraaja-ar-rahman-gv-prakash-kumar-on-his-3rd-national-award-86142.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-mehdi-hassan--papon",
+  "from": "mehdi-hassan",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5k"
+  ],
+  "verified": [
+   {
+    "excerpt": "From Mehdi Hassan and Nusrat Fateh Ali Khan to Pink Floyd, from Frank Zappa and Irish rock band U2 to ghazal queen Farida Khanum or American trumpeter Louis Armstrong… Papon’s influences have been as eclectic as his art.",
+    "url": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html",
+    "outlet": "Filmfare",
+    "tier": "B",
+    "citedUrl": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-nusrat-fateh-ali-khan--papon",
+  "from": "nusrat-fateh-ali-khan",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5l"
+  ],
+  "verified": [
+   {
+    "excerpt": "From Mehdi Hassan and Nusrat Fateh Ali Khan to Pink Floyd, from Frank Zappa and Irish rock band U2 to ghazal queen Farida Khanum or American trumpeter Louis Armstrong… Papon’s influences have been as eclectic as his art.",
+    "url": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html",
+    "outlet": "Filmfare",
+    "tier": "B",
+    "citedUrl": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-pink-floyd--papon",
+  "from": "pink-floyd",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5m"
+  ],
+  "verified": [
+   {
+    "excerpt": "From Mehdi Hassan and Nusrat Fateh Ali Khan to Pink Floyd, from Frank Zappa and Irish rock band U2 to ghazal queen Farida Khanum or American trumpeter Louis Armstrong… Papon’s influences have been as eclectic as his art.",
+    "url": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html",
+    "outlet": "Filmfare",
+    "tier": "B",
+    "citedUrl": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-frank-zappa--papon",
+  "from": "frank-zappa",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5n"
+  ],
+  "verified": [
+   {
+    "excerpt": "From Mehdi Hassan and Nusrat Fateh Ali Khan to Pink Floyd, from Frank Zappa and Irish rock band U2 to ghazal queen Farida Khanum or American trumpeter Louis Armstrong… Papon’s influences have been as eclectic as his art.",
+    "url": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html",
+    "outlet": "Filmfare",
+    "tier": "B",
+    "citedUrl": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-u2--papon",
+  "from": "u2",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5o"
+  ],
+  "verified": [
+   {
+    "excerpt": "From Mehdi Hassan and Nusrat Fateh Ali Khan to Pink Floyd, from Frank Zappa and Irish rock band U2 to ghazal queen Farida Khanum or American trumpeter Louis Armstrong… Papon’s influences have been as eclectic as his art.",
+    "url": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html",
+    "outlet": "Filmfare",
+    "tier": "B",
+    "citedUrl": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-farida-khanum--papon",
+  "from": "farida-khanum",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5p"
+  ],
+  "verified": [
+   {
+    "excerpt": "From Mehdi Hassan and Nusrat Fateh Ali Khan to Pink Floyd, from Frank Zappa and Irish rock band U2 to ghazal queen Farida Khanum or American trumpeter Louis Armstrong… Papon’s influences have been as eclectic as his art.",
+    "url": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html",
+    "outlet": "Filmfare",
+    "tier": "B",
+    "citedUrl": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-louis-armstrong--papon",
+  "from": "louis-armstrong",
+  "to": "papon",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5q"
+  ],
+  "verified": [
+   {
+    "excerpt": "From Mehdi Hassan and Nusrat Fateh Ali Khan to Pink Floyd, from Frank Zappa and Irish rock band U2 to ghazal queen Farida Khanum or American trumpeter Louis Armstrong… Papon’s influences have been as eclectic as his art.",
+    "url": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html",
+    "outlet": "Filmfare",
+    "tier": "B",
+    "citedUrl": "https://www.filmfare.com/interviews/papon-music-is-my-identity-not-business-exclusive-72710.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bts--amaal-mallik",
+  "from": "bts",
+  "to": "amaal-mallik",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5r"
+  ],
+  "verified": [
+   {
+    "excerpt": "Amaal Mallik has admitted that he is a fan of the K-pop band BTS.",
+    "url": "https://www.indiatoday.in/movies/celebrities/story/amaal-mallik-calls-bts-freaking-brilliant-says-would-love-to-collaborate-exclusive-2340270-2023-02-27",
+    "outlet": "India Today",
+    "tier": "B",
+    "citedUrl": "https://www.indiatoday.in/movies/celebrities/story/amaal-mallik-calls-bts-freaking-brilliant-says-would-love-to-collaborate-exclusive-2340270-2023-02-27"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-mogubai-kurdikar--kishori-amonkar",
+  "from": "mogubai-kurdikar",
+  "to": "kishori-amonkar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s5w"
+  ],
+  "verified": [
+   {
+    "excerpt": "She was educated in music by her mother Mogubai Kurdikar who was the shagird of none other than Ustad Alladiya Khan.",
+    "url": "https://www.thenews.com.pk/tns/detail/563079-queen-kheyal",
+    "outlet": "thenews.com.pk",
+    "tier": "B",
+    "citedUrl": "https://www.thenews.com.pk/tns/detail/563079-queen-kheyal"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-abida-parveen--bjork",
+  "from": "abida-parveen",
+  "to": "bjork",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s60"
+  ],
+  "verified": [
+   {
+    "excerpt": "Björk counts Parveen as one of her greatest musical influences",
+    "url": "https://www.theguardian.com/music/2013/jul/08/abida-parveen-sufi-singer-passion",
+    "outlet": "The Guardian",
+    "tier": "B",
+    "citedUrl": "https://www.theguardian.com/music/2013/jul/08/abida-parveen-sufi-singer-passion"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-bade-ghulam-ali-khan--ajoy-chakraborty",
+  "from": "bade-ghulam-ali-khan",
+  "to": "ajoy-chakraborty",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s61"
+  ],
+  "verified": [
+   {
+    "excerpt": "sits beneath a portrait of Bade Ghulam Ali Khan, who heavily influenced",
+    "url": "https://timesofindia.indiatimes.com/entertainment/events/music-is-much-bigger-than-any-ocean-we-only-know-a-fraction-pt-ajoy-chakrabarty/articleshow/129730193.cms",
+    "outlet": "The Times of India",
+    "tier": "B",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/events/music-is-much-bigger-than-any-ocean-we-only-know-a-fraction-pt-ajoy-chakrabarty/articleshow/129730193.cms"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-noor-jehan--sajjad-ali",
+  "from": "noor-jehan",
+  "to": "sajjad-ali",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s62"
+  ],
+  "verified": [
+   {
+    "excerpt": "She influenced, and continues to influence, several generations of musicians and singers: today, Sajjad Ali, Ali Zafar, Sanam Marvi, Naseebo Lal and others continue to record some of her most memorable songs.",
+    "url": "https://herald.dawn.com/news/1153864",
+    "outlet": "herald.dawn.com",
+    "tier": "B",
+    "citedUrl": "https://herald.dawn.com/news/1153864"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-noor-jehan--ali-zafar",
+  "from": "noor-jehan",
+  "to": "ali-zafar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s63"
+  ],
+  "verified": [
+   {
+    "excerpt": "She influenced, and continues to influence, several generations of musicians and singers: today, Sajjad Ali, Ali Zafar, Sanam Marvi, Naseebo Lal and others continue to record some of her most memorable songs.",
+    "url": "https://herald.dawn.com/news/1153864",
+    "outlet": "herald.dawn.com",
+    "tier": "B",
+    "citedUrl": "https://herald.dawn.com/news/1153864"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-noor-jehan--sanam-marvi",
+  "from": "noor-jehan",
+  "to": "sanam-marvi",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s64"
+  ],
+  "verified": [
+   {
+    "excerpt": "She influenced, and continues to influence, several generations of musicians and singers: today, Sajjad Ali, Ali Zafar, Sanam Marvi, Naseebo Lal and others continue to record some of her most memorable songs.",
+    "url": "https://herald.dawn.com/news/1153864",
+    "outlet": "herald.dawn.com",
+    "tier": "B",
+    "citedUrl": "https://herald.dawn.com/news/1153864"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-noor-jehan--naseebo-lal",
+  "from": "noor-jehan",
+  "to": "naseebo-lal",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s65"
+  ],
+  "verified": [
+   {
+    "excerpt": "She influenced, and continues to influence, several generations of musicians and singers: today, Sajjad Ali, Ali Zafar, Sanam Marvi, Naseebo Lal and others continue to record some of her most memorable songs.",
+    "url": "https://herald.dawn.com/news/1153864",
+    "outlet": "herald.dawn.com",
+    "tier": "B",
+    "citedUrl": "https://herald.dawn.com/news/1153864"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-allauddin-khan--ali-akbar-khan",
+  "from": "allauddin-khan",
+  "to": "ali-akbar-khan",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s66"
+  ],
+  "verified": [
+   {
+    "excerpt": "Ali Akbar Khan trained under Allauddin Khan, sometimes playing for 18 hours in a day.",
+    "url": "https://frontline.thehindu.com/arts-and-culture/music/profile-ali-akbar-khan-sultan-of-strings-birth-centenary/article65591954.ece",
+    "outlet": "frontline.thehindu.com",
+    "tier": "B",
+    "citedUrl": "https://frontline.thehindu.com/arts-and-culture/music/profile-ali-akbar-khan-sultan-of-strings-birth-centenary/article65591954.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ravi-shankar--john-coltrane",
+  "from": "ravi-shankar",
+  "to": "john-coltrane",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s67"
+  ],
+  "verified": [
+   {
+    "excerpt": "In his lifetime, Ravi Shankar also influenced the work of John Coltrane, Philip Glass and many other Western musicians.",
+    "url": "https://www.npr.org/2012/12/14/167193821/ravi-shankar-remembering-a-master-of-the-sitar",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2012/12/14/167193821/ravi-shankar-remembering-a-master-of-the-sitar"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ravi-shankar--philip-glass",
+  "from": "ravi-shankar",
+  "to": "philip-glass",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s68"
+  ],
+  "verified": [
+   {
+    "excerpt": "In his lifetime, Ravi Shankar also influenced the work of John Coltrane, Philip Glass and many other Western musicians.",
+    "url": "https://www.npr.org/2012/12/14/167193821/ravi-shankar-remembering-a-master-of-the-sitar",
+    "outlet": "NPR",
+    "tier": "B",
+    "citedUrl": "https://www.npr.org/2012/12/14/167193821/ravi-shankar-remembering-a-master-of-the-sitar"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ravi-shankar--yehudi-menuhin",
+  "from": "ravi-shankar",
+  "to": "yehudi-menuhin",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6a"
+  ],
+  "verified": [
+   {
+    "excerpt": "Shankar influenced musicians from George Harrison to John Coltrane, from Yehudi Menuhin to David Crosby.",
+    "url": "https://www.firstpost.com/living/norah-jones-says-her-dad-ravi-shankar-will-be-greatly-missed-555511.html/amp",
+    "outlet": "Firstpost",
+    "tier": "B",
+    "citedUrl": "https://www.firstpost.com/living/norah-jones-says-her-dad-ravi-shankar-will-be-greatly-missed-555511.html/amp"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-ravi-shankar--david-crosby",
+  "from": "ravi-shankar",
+  "to": "david-crosby",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6b"
+  ],
+  "verified": [
+   {
+    "excerpt": "Shankar influenced musicians from George Harrison to John Coltrane, from Yehudi Menuhin to David Crosby.",
+    "url": "https://www.firstpost.com/living/norah-jones-says-her-dad-ravi-shankar-will-be-greatly-missed-555511.html/amp",
+    "outlet": "Firstpost",
+    "tier": "B",
+    "citedUrl": "https://www.firstpost.com/living/norah-jones-says-her-dad-ravi-shankar-will-be-greatly-missed-555511.html/amp"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-abdul-karim-khan--sureshbabu-mane",
+  "from": "abdul-karim-khan",
+  "to": "sureshbabu-mane",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6c"
+  ],
+  "verified": [
+   {
+    "excerpt": "Sureshbabu Mane and his sister, Hirabai Barodekar, disciples of the founders of the Kirana gharana, Ustad Abdul Karim Khan and his cousin, Ustad Abdul Wahid Khan, she found her own voice.",
+    "url": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-abdul-karim-khan--hirabai-barodekar",
+  "from": "abdul-karim-khan",
+  "to": "hirabai-barodekar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6d"
+  ],
+  "verified": [
+   {
+    "excerpt": "Sureshbabu Mane and his sister, Hirabai Barodekar, disciples of the founders of the Kirana gharana, Ustad Abdul Karim Khan and his cousin, Ustad Abdul Wahid Khan, she found her own voice.",
+    "url": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-abdul-wahid-khan--sureshbabu-mane",
+  "from": "abdul-wahid-khan",
+  "to": "sureshbabu-mane",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6e"
+  ],
+  "verified": [
+   {
+    "excerpt": "Sureshbabu Mane and his sister, Hirabai Barodekar, disciples of the founders of the Kirana gharana, Ustad Abdul Karim Khan and his cousin, Ustad Abdul Wahid Khan, she found her own voice.",
+    "url": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece",
+    "outlet": "The Hindu",
+    "tier": "B",
+    "citedUrl": "https://www.thehindu.com/entertainment/music/prabha-atre-the-rebel-with-a-cause/article65055686.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-sureshbabu-mane--hirabai-barodekar",
+  "from": "sureshbabu-mane",
+  "to": "hirabai-barodekar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6g"
+  ],
+  "verified": [
+   {
+    "excerpt": "After his death, Atre was tutored by Mane’s sister and disciple Vidushi Hirabai Barodekar.",
+    "url": "https://www.hindustantimes.com/books/interviewprabha-atre-i-have-never-imitated-anyone-101695310863123.html",
+    "outlet": "Hindustan Times",
+    "tier": "B",
+    "citedUrl": "https://www.hindustantimes.com/books/interviewprabha-atre-i-have-never-imitated-anyone-101695310863123.html"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-sawai-gandharva--bhimsen-joshi",
+  "from": "sawai-gandharva",
+  "to": "bhimsen-joshi",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6h"
+  ],
+  "verified": [
+   {
+    "excerpt": "Sawai Gandharva’s accomplished disciples late Bhimsen Joshi and Dr Gangubai Hangal regularly performed here.",
+    "url": "https://indianexpress.com/article/lifestyle/art-and-culture/kairana-kirana-gharana-2879004",
+    "outlet": "The Indian Express",
+    "tier": "B",
+    "citedUrl": "https://indianexpress.com/article/lifestyle/art-and-culture/kairana-kirana-gharana-2879004"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-sawai-gandharva--gangubai-hangal",
+  "from": "sawai-gandharva",
+  "to": "gangubai-hangal",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6i"
+  ],
+  "verified": [
+   {
+    "excerpt": "Sawai Gandharva’s accomplished disciples late Bhimsen Joshi and Dr Gangubai Hangal regularly performed here.",
+    "url": "https://indianexpress.com/article/lifestyle/art-and-culture/kairana-kirana-gharana-2879004",
+    "outlet": "The Indian Express",
+    "tier": "B",
+    "citedUrl": "https://indianexpress.com/article/lifestyle/art-and-culture/kairana-kirana-gharana-2879004"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-hridaynath-mangeshkar--a-r-rahman",
+  "from": "hridaynath-mangeshkar",
+  "to": "a-r-rahman",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s6j"
+  ],
+  "verified": [
+   {
+    "excerpt": "is an inspiration,\" said Rahman.",
+    "url": "https://www.ndtv.com/entertainment/a-r-rahman-receives-hridaynath-mangeshkar-award-1236769",
+    "outlet": "NDTV",
+    "tier": "A",
+    "citedUrl": "https://www.ndtv.com/entertainment/a-r-rahman-receives-hridaynath-mangeshkar-award-1236769"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-pannalal-ghosh--nityanand-haldipur",
+  "from": "pannalal-ghosh",
+  "to": "nityanand-haldipur",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s6k"
+  ],
+  "verified": [
+   {
+    "excerpt": "his gurus Pandit Pannalal Ghosh and Annapurna Devi",
+    "url": "https://timesofindia.indiatimes.com/city/kolkata/bansuri-innovator-pannalal-ghosh-ignored-in-city/articleshow/46014823.cms",
+    "outlet": "The Times of India",
+    "tier": "A",
+    "citedUrl": "https://timesofindia.indiatimes.com/city/kolkata/bansuri-innovator-pannalal-ghosh-ignored-in-city/articleshow/46014823.cms"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-allauddin-khan--annapurna-devi",
+  "from": "allauddin-khan",
+  "to": "annapurna-devi",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6m"
+  ],
+  "verified": [
+   {
+    "excerpt": "Ravi Shankars guru, Ustad Allauddin Khan, a sarod maestro, aka Baba, played many instruments and trained some of the most eminent instrumentalists in the last eighty years, including Timir Baran, daughter Annapoorna Devi and son Ali Akbar Khan, Pannalal Ghosh, nephew Bahadur Khan, Nikhil Banerjee and Sharan Rani Backliwal.",
+    "url": "https://frontline.thehindu.com/other/obituary/article30198933.ece",
+    "outlet": "frontline.thehindu.com",
+    "tier": "B",
+    "citedUrl": "https://frontline.thehindu.com/other/obituary/article30198933.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-allauddin-khan--ravi-shankar",
+  "from": "allauddin-khan",
+  "to": "ravi-shankar",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6o"
+  ],
+  "verified": [
+   {
+    "excerpt": "Ravi Shankars guru, Ustad Allauddin Khan, a sarod maestro, aka Baba, played many instruments and trained some of the most eminent instrumentalists in the last eighty years, including Timir Baran, daughter Annapoorna Devi and son Ali Akbar Khan, Pannalal Ghosh, nephew Bahadur Khan, Nikhil Banerjee and Sharan Rani Backliwal.",
+    "url": "https://frontline.thehindu.com/other/obituary/article30198933.ece",
+    "outlet": "frontline.thehindu.com",
+    "tier": "B",
+    "citedUrl": "https://frontline.thehindu.com/other/obituary/article30198933.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-radhika-mohan-maitra--buddhadev-das-gupta",
+  "from": "radhika-mohan-maitra",
+  "to": "buddhadev-das-gupta",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6p"
+  ],
+  "verified": [
+   {
+    "excerpt": "Radhika Mohan Moitra or his disciple Buddhadev Dasgupta",
+    "url": "https://frontline.thehindu.com/other/obituary/article30187607.ece",
+    "outlet": "frontline.thehindu.com",
+    "tier": "B",
+    "citedUrl": "https://frontline.thehindu.com/other/obituary/article30187607.ece"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-amar-nath--rekha-bhardwaj",
+  "from": "amar-nath",
+  "to": "rekha-bhardwaj",
+  "rel": "influence",
+  "claimType": "self-stated",
+  "tier": "A",
+  "sourceIds": [
+   "src-s6q"
+  ],
+  "verified": [
+   {
+    "excerpt": "I'm a disciple of Pandit Amarnath",
+    "url": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/i-dont-sing-for-awards-rekha-bhardwaj/articleshow/19695923.cms",
+    "outlet": "The Times of India",
+    "tier": "A",
+    "citedUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/music/news/i-dont-sing-for-awards-rekha-bhardwaj/articleshow/19695923.cms"
+   }
+  ],
+  "addedOn": "2026-11-25"
+ },
+ {
+  "id": "inf-abdul-karim-khan--sawai-gandharva",
+  "from": "abdul-karim-khan",
+  "to": "sawai-gandharva",
+  "rel": "influence",
+  "claimType": "press-attributed",
+  "tier": "B",
+  "sourceIds": [
+   "src-s6r"
+  ],
+  "verified": [
+   {
+    "excerpt": "Among his earliest and most influential disciples were Sawai Gandharva and Kesarbai Kerkar, who became stalwarts in their own right.",
+    "url": "https://darbar.org/ustad-abdul-kareem-khan",
+    "outlet": "Darbar",
+    "tier": "B",
+    "citedUrl": "https://darbar.org/ustad-abdul-kareem-khan"
    }
   ],
   "addedOn": "2026-11-25"
