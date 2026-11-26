@@ -26,6 +26,7 @@ Working name: **Rootnote** (a music term, plus *roots*/ancestry, plus *note* as 
 node scripts/crawl.mjs 2 1400   # BFS from data/seeds.json: expand pages up to depth 2, max 1400 pages (resumable, cached)
 node scripts/build.mjs          # crawl output + data/curation.json -> data/{artists,influences,sources}.json + app/data/ (lazy: core.js + d/<bucket>.json)
 node scripts/validate.mjs       # schema + integrity checks (exit 1 on error)
+node scripts/recall-audit.mjs 400 7   # random cached musician pages: cited influence sentences the rules still MISS (hand-review the list, then add rules + tests)
 node scripts/test-extract.mjs   # direction-rule regression tests. Run after ANY change to extract.mjs; add a case for every bug found in an audit
 node scripts/serve.mjs          # THE APP: http://localhost:5173 (no-cache; reload to see new builds)
 node scripts/autobuild.mjs 3    # rebuild every 3 min while crawlers run, so the local app grows live
