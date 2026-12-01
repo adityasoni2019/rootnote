@@ -10,6 +10,12 @@ _Update this at the end of every session: what was done, current counts, what's 
 - **Data:** built by the Wikipedia pipeline (see SOURCING_POLICY, "The v1 pipeline"). All edges are currently **Tier C** (a cited reference sentence). Counts are in "Session history".
 - **Design:** the user picked **01 Liner Notes + 02 Signal + 04 Observatory (minus the space theme)**. The app merges them: Liner Notes type, paper and footnotes; Signal's chrome and inspector; Observatory's click-to-reveal.
 
+## Address (2026-12-02): music.adityasoni.me
+- The app is live at **https://music.adityasoni.me** (Netlify custom domain; GoDaddy CNAME `music` -> `rootnote-music.netlify.app`; Let's Encrypt certificate, renewed by Netlify). The Netlify site name is still `rootnote-music` and https://rootnote-music.netlify.app still works, so old links are safe. Don't rename the site: the CNAME points at that name.
+- The user first asked for rootnote.netlify.app. Someone else owns it (Netlify refused the rename).
+- The scripts' User-Agent keeps the netlify.app address on purpose: it still resolves, and it keeps the user's name out of requests to other sites.
+- No favicon of our own: Netlify's default shows on the netlify.app address and nothing shows on the new one.
+
 ## "Open in" from the player (2026-12-02): shipped
 - The user asked to open the song playing in the bar in Spotify, YouTube Music or Apple Music, whichever the listener picks, and to remove the + button and Spotify login (Spotify allows only 5 users).
 - `app/links.js` (pure; `node scripts/test-links.mjs`), `app/open.js` + `open.css`. player.js only gained `RN.onTrack` and `RN.player.pause`. The first press asks which service; the choice is remembered (localStorage `rn-open-in`), then one press or **O** opens. Opening pauses the preview.
