@@ -29,6 +29,7 @@ node scripts/validate.mjs       # schema + integrity checks (exit 1 on error)
 node scripts/recall-audit.mjs 400 7   # random cached musician pages: cited influence sentences the rules still MISS (hand-review the list, then add rules + tests)
 node scripts/test-extract.mjs   # direction-rule regression tests. Run after ANY change to extract.mjs; add a case for every bug found in an audit
 node scripts/serve.mjs          # THE APP: http://localhost:5173 (no-cache; reload to see new builds)
+node scripts/test-links.mjs     # tests for the player's "Open in" links. Run after any change to app/links.js
 node scripts/autobuild.mjs 3    # rebuild every 3 min while crawlers run, so the local app grows live
 node scripts/wikidata.mjs       # Wikidata "influenced by" (P737) statements that carry a real reference
 node scripts/verify.mjs         # open every cited article on the web (archive fallback); confirm claims verbatim -> tier A/B
@@ -57,6 +58,7 @@ data/                     ← the dataset (JSON). Source of truth.
   cache/                  ← wikitext cache + crawl state (not committed; regenerable)
 scripts/                  ← wiki.mjs (API + cache), extract.mjs (rules), crawl.mjs, build.mjs, validate.mjs
 app/                      ← THE APP: index.html, styles.css, app.js (graph), lens.js + lens.css (Genres / River / Atlas views), player.js + player.css (music player),
+                            links.js + open.js + open.css ("Open in" Spotify / YouTube Music / Apple Music),
                             vendor/ (Natural Earth country shapes), data/ (generated, lazy: core.js on first paint, d/<bucket>.json on click,
                             genre.json + geo.json when a lens view opens)
 design/concepts/          ← 15 look-and-feel concepts (index.html is the gallery); the picks were 01, 02 and 04

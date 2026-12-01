@@ -1,0 +1,22 @@
+// Tests for app/links.js (the player's "Open in" links). Run after any change to it.
+import "../app/links.js";
+const { SERVICES, query } = globalThis.RNLinks, [sp, yt, am] = SERVICES;
+let bad = 0, n = 0; const ok = (name, got, want) => { n++; if (got !== want) { bad++; console.error(`FAIL ${name}\n  got  ${got}\n  want ${want}`); } };
+const creep = { title: "Creep", artist: "Radiohead", node: "Radiohead", apple: "https://music.apple.com/us/album/creep/1097862062?i=1097862231&uo=4" };
+ok("plain", query(creep), "Creep Radiohead");
+ok("featured names go", query({ title: "Crazy In Love (feat. JAY-Z)", artist: "Beyoncé", node: "Beyoncé" }), "Crazy In Love Beyoncé");
+ok("version words stay", query({ title: "Creep (Live) [feat. X]", artist: "Radiohead", node: "Radiohead" }), "Creep (Live) Radiohead");
+ok("film titles stay, quotes go", query({ title: 'Tum Hi Ho (From "Aashiqui 2")', artist: "Mithoon & Arijit Singh", node: "Arijit Singh" }), "Tum Hi Ho (From Aashiqui 2 ) Mithoon Arijit Singh");
+ok("long credits shortened", query({ title: "Gerua", artist: "Pritam, Arijit Singh & Antara Mitra", node: "Arijit Singh" }), "Gerua Pritam Arijit Singh");
+ok("a band's own commas stay", query({ title: "September", artist: "Earth, Wind & Fire", node: "Earth, Wind & Fire" }), "September Earth, Wind & Fire");
+ok("a title that starts with With is not a credit", query({ title: "With or Without You", artist: "U2", node: "U2" }), "With or Without You U2");
+ok("spotify on a computer", sp.url(creep), "https://open.spotify.com/search/Creep%20Radiohead/tracks");
+ok("spotify on a phone", sp.url(creep, true), "https://open.spotify.com/search/Creep%20Radiohead");
+ok("slashes cannot break the path", sp.url({ title: "AC/DC?#", artist: "x", node: "x" }), "https://open.spotify.com/search/AC%2FDC%3F%23%20x/tracks");
+ok("youtube music", yt.url({ title: "Don't & Won't", artist: "x", node: "x" }), "https://music.youtube.com/search?q=Don%27t%20%26%20Won%27t%20x");
+ok("apple is the exact song", am.url(creep), creep.apple);
+ok("apple exact flag", am.exact(creep), true);
+ok("only Apple links count as Apple", am.exact({ ...creep, apple: "javascript:alert(1)" }), false);
+ok("without an Apple link, a search", am.url({ ...creep, apple: "" }), "https://music.apple.com/us/search?term=Creep%20Radiohead");
+ok("the others never claim to be exact", String(sp.exact(creep) || yt.exact(creep)), "false");
+console.log(bad ? `${bad} of ${n} failed` : `test-links: ${n} cases pass`); process.exit(bad ? 1 : 0);

@@ -96,6 +96,8 @@
     })();
     pend.set(i, p); p.finally(() => pend.delete(i)).catch(() => {}); return p;
   }
+  RN.onTrack = RN.onTrack || []; // called with the song in the bar (null when there is none) and whether the next one is loading: open.js
+  const track = (song, loading = false) => RN.onTrack.forEach(f => f(song, loading));
   const artUrl = (t, s) => t && t.art ? t.art.replace(/\{s\}/g, s) : "";
   const ytUrl = i => "https://www.youtube.com/results?search_query=" + encodeURIComponent(A[i].name);
 
@@ -109,6 +111,7 @@
     <div class="pl-ctl"><button id="plPrev" aria-label="Previous">${ICON.prev}</button><button class="pl-pp" id="plPP" aria-label="Play">${ICON.play}</button><button id="plNext" aria-label="Next">${ICON.next}</button></div>
     <div class="pl-seek"><span id="plCur">0:00</span><input id="plSeek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Seek"><span id="plDur">0:30</span></div>
     <div class="pl-src" id="plSrc"></div>
+    <div class="pl-open" id="plOpen" hidden></div>
     <button class="pl-qb" id="plQB" aria-expanded="false" aria-controls="plQ" title="Queue"><span>Queue</span><b id="plQN"></b></button>
     <button class="pl-x" id="plX" aria-label="Stop and close the player">✕</button>
     <div class="pl-q" id="plQ" hidden></div>`;
@@ -142,7 +145,7 @@
     const step = t => { const p = Math.min(1, (t - t0) / 700); audio.volume = from + (to - from) * p; if (p < 1) fadeRaf = requestAnimationFrame(step); }; fadeRaf = requestAnimationFrame(step); }
   function toggle() { if (!cur) return; if (audio.paused) { audio.play().catch(() => {}); fade(1); } else audio.pause(); }
   function stopAt() { audio.pause(); syncLists(); paintPP(); }
-  function closeBar() { token++; audio.pause(); audio.removeAttribute("src"); cur = null; Q = []; qi = -1; RN.playing = null; RN.repaint(); bar.hidden = true; document.body.classList.remove("has-player"); syncLists(); }
+  function closeBar() { token++; audio.pause(); audio.removeAttribute("src"); cur = null; Q = []; qi = -1; RN.playing = null; RN.repaint(); bar.hidden = true; document.body.classList.remove("has-player"); track(null); syncLists(); }
   function showBar() { if (bar.hidden) { bar.hidden = false; document.body.classList.add("has-player"); } }
   function paintPP() { const on = cur && !audio.paused; $("plPP").innerHTML = on ? ICON.pause : ICON.play; $("plPP").setAttribute("aria-label", on ? "Pause" : "Play"); bar.classList.toggle("on", !!on); }
   function paintBar({ it, loading, none, error }) {
@@ -152,7 +155,8 @@
     $("plWhy").textContent = it.why ? " · " + it.why : ctx ? " · " + ctx : "";
     const img = $("plArt").querySelector("img"); if (tr && tr.art) { img.src = artUrl(tr, 120); img.hidden = false; } else if (loading || !tr) { img.removeAttribute("src"); img.hidden = true; }
     const r = cur && cur.i === i ? cur.r : null;
-    $("plSrc").innerHTML = tr ? `${r.how === "name" ? '<span class="pl-warn" title="No Apple Music ID on Wikidata for this artist; matched by exact name">matched by name</span> · ' : ""}30-sec preview · <a href="${esc(tr.link || r.page)}" target="_blank" rel="noopener">Apple Music ↗</a>`
+    track(tr && !loading ? { title: tr.title, artist: tr.artist, node: A[i].name, apple: tr.link } : null, !!loading);
+    $("plSrc").innerHTML = tr ? `${r.how === "name" ? '<span class="pl-warn" title="No Apple Music ID on Wikidata for this artist; matched by exact name">matched by name</span> · ' : ""}30-sec preview from <a href="${esc(tr.link || r.page)}" target="_blank" rel="noopener">Apple Music</a>`
       : none ? `<a href="${esc(ytUrl(i))}" target="_blank" rel="noopener">Search YouTube ↗</a>` : "";
     $("plQN").textContent = Q.length > 1 ? `${qi + 1}/${Q.length}` : "";
     $("plQB").hidden = Q.length < 2;
@@ -280,5 +284,5 @@
     else lineage(+b.dataset.lineage);
   }, true);
   RN.onMode.push(() => { document.querySelectorAll(".listen").forEach(box => { const i = +box.dataset.i; if (done.has(i)) fill(box, i, done.get(i)); }); });
-  RN.player = { playArtist, lineage, radio, toggle, resolve, get playing() { return cur ? cur.i : null; } };
+  RN.player = { playArtist, lineage, radio, toggle, pause: () => audio.pause(), resolve, get playing() { return cur ? cur.i : null; } };
 })();

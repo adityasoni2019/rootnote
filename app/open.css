@@ -1,0 +1,43 @@
+/* "Open in" (app/open.js): the player's way out to Spotify, YouTube Music or Apple Music. */
+.player{grid-template-columns:auto minmax(120px,1.1fr) auto minmax(140px,1.3fr) auto auto auto auto}
+.pl-open{display:flex;align-items:stretch;height:34px;border-radius:999px;background:var(--ink);color:var(--panel);transition:opacity .2s}
+.pl-open[hidden]{display:none}
+.pl-open.off{opacity:.35;pointer-events:none}
+.op-go,.op-more{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;transition:background .18s}
+.op-go{gap:8px;padding:0 10px 0 9px;border-radius:999px 0 0 999px;font:500 12.5px var(--t);white-space:nowrap}
+.op-go.solo{border-radius:999px;padding:0 14px 0 11px}
+.op-go em{font-style:normal;opacity:.72}
+.op-more{padding:0 9px 0 6px;border-radius:0 999px 999px 0;position:relative}
+.op-more::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:currentColor;opacity:.25}
+.op-go:hover,.op-more:hover,.op-more[aria-expanded="true"],.op-go[aria-expanded="true"]{background:color-mix(in srgb,var(--panel) 16%,transparent)}
+.op-go:focus-visible,.op-more:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.player .oplogo,.op-menu .oplogo{width:18px;height:18px;fill:currentColor;display:block;flex:none}
+.player .opline,.op-menu .opline{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.op-more .opline{transition:transform .2s}.op-more[aria-expanded="true"] .opline{transform:rotate(180deg)}
+
+.op-menu{position:fixed;z-index:80;box-sizing:border-box;width:min(300px,calc(100vw - 24px));padding:6px;background:var(--panel);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .16s,transform .16s}
+.op-menu.in{opacity:1;transform:none}
+.op-h{padding:12px 12px 10px}
+.op-h small{display:block;font:500 10.5px var(--m);text-transform:uppercase;letter-spacing:.09em;color:var(--mu);margin-bottom:3px}
+.op-h b{display:block;font:italic 400 21px/1.15 var(--d);letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.op-menu a{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:9px 12px;border-radius:11px;color:var(--ink);text-decoration:none;font:500 14px/1.25 var(--t);outline:none}
+.op-menu a .oplogo{width:24px;height:24px}
+.op-menu a small{display:block;font:400 11.5px var(--t);color:var(--mu);margin-top:1px}
+.op-menu a:hover,.op-menu a:focus{background:var(--panel2)}
+.op-menu a:focus-visible{background:var(--acc-soft)}
+.op-menu a i{color:var(--acc)}.op-menu a i.go{color:var(--mu);opacity:0;transition:opacity .15s}
+.op-menu a:hover i.go,.op-menu a:focus i.go{opacity:1}
+.op-menu p{margin:4px 0 0;padding:9px 12px 8px;border-top:1px dashed var(--rule);font-size:11.5px;color:var(--mu)}
+
+@media (max-width:1280px){.op-go em{display:none}}
+@media (max-width:1100px){.player{grid-template-columns:auto minmax(0,1fr) auto minmax(100px,1fr) auto auto auto}}
+@media (max-width:760px){
+  .player{grid-template-columns:auto minmax(0,1fr) auto auto auto auto}
+  .pl-open{height:38px}
+  .op-go:not(.solo) span,.op-go.solo span{display:none}
+  .op-go{padding:0 8px 0 10px}.op-go.solo{padding:0 11px}
+  .op-more{padding:0 8px 0 5px}
+  .op-menu{left:12px!important;right:12px;width:auto}
+  .op-menu a{padding:13px 12px}
+}
+@media (max-width:430px){.player{gap:6px}.pl-qb{padding:6px 8px}}

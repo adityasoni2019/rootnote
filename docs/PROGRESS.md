@@ -10,6 +10,13 @@ _Update this at the end of every session: what was done, current counts, what's 
 - **Data:** built by the Wikipedia pipeline (see SOURCING_POLICY, "The v1 pipeline"). All edges are currently **Tier C** (a cited reference sentence). Counts are in "Session history".
 - **Design:** the user picked **01 Liner Notes + 02 Signal + 04 Observatory (minus the space theme)**. The app merges them: Liner Notes type, paper and footnotes; Signal's chrome and inspector; Observatory's click-to-reveal.
 
+## "Open in" from the player (2026-12-02): shipped
+- The user asked to open the song playing in the bar in Spotify, YouTube Music or Apple Music, whichever the listener picks, and to remove the + button and Spotify login (Spotify allows only 5 users).
+- `app/links.js` (pure; `node scripts/test-links.mjs`), `app/open.js` + `open.css`. player.js only gained `RN.onTrack` and `RN.player.pause`. The first press asks which service; the choice is remembered (localStorage `rn-open-in`), then one press or **O** opens. Opening pauses the preview.
+- **Apple Music is the exact song** (the previews come from there). **Spotify and YouTube Music are filled-in searches**, and the menu says so. There is no open lookup a web page can use; Odesli's free API is closed (401, checked 2026-12-02). Measured: Spotify's first result was the right song and artist for 21 of 22 sampled songs (a few were another recording); YouTube Music's top result was clean for 4 of 7. Exact Spotify links would need a small Netlify function holding a client secret.
+- Not checked: the handover to installed phone apps, and Apple links outside the US store (previews use country=US).
+- **Parked:** Spotify login and one-press Liked Songs, working against the local stand-in, in `parked/spotify-login/` (files plus `hooks.patch`; setup in its `docs/SPOTIFY.md`). Local only: not committed, and outside `app/`, so it never ships.
+
 ## Teachers are influencers (2026-11-25, user decision)
 - "Treat the teachers as influencers. If a person is taught by a certain teacher, that person is influenced by that teacher." Before this, 10,756 artists had only teacher links, which the app kept apart: they were missing from the influence counts, the Genres, River and Atlas views, and lineage radio, so they looked disconnected.
 - build.mjs now makes **one influence edge per pair**. Teacher evidence merges into it, and `taught: true` records that the source is a teaching statement (64 pairs that had both kinds of link were merged). The app counts every edge as an influence everywhere. Rows say "teacher" or "student", and the evidence card says "taught", so the wording stays faithful to the source.
