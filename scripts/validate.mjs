@@ -63,7 +63,8 @@ if (warn.length) console.log("warnings:\n  " + warn.slice(0, 20).join("\n  ") + 
       for (const i of set) if (A[i]?.audience?.verdict !== "underrated") errs.push(`genre.json lists ${A[i]?.id ?? i} as underrated, data/artists.json doesn't`);
       for (const [i, a] of A.entries()) if (a.audience?.verdict === "underrated" && G.und.fam.includes(G.pf[i]) && !set.has(i)) errs.push(`${a.id} is underrated but missing from genre.json`);
       // every artist in a scanned family must have been scanned: no node left out
-      if (G.und.n.scanned < G.und.n.family) errs.push(`audience: ${G.und.n.family - G.und.n.scanned} artists in ${G.fam[G.und.fam[0]][0]} have no audience record: run node scripts/audience.mjs targets, then every stage`); } }
+      const N = "underrated" in G.und.n ? { [G.und.fam[0]]: G.und.n } : G.und.n; // per family index (older files: one family, flat)
+      for (const [fi, n] of Object.entries(N)) if (n.scanned < n.family) errs.push(`audience: ${n.family - n.scanned} artists in ${G.fam[fi][0]} have no audience record: run node scripts/audience.mjs targets --family=${G.fam[fi][1]}, then every stage`); } }
   if (under) console.log("underrated artists:", under);
 }
 if (errs.length) { console.log("ERRORS:\n  " + errs.slice(0, 40).join("\n  ")); process.exit(1); }

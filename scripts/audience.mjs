@@ -157,21 +157,25 @@ const own = s => s == null ? s : JSON.parse(JSON.stringify(String(s)));
 function decode(s) { return own(s).replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">"); }
 
 // ---------- targets ----------
-function familyIdx() { const tok = args.family || "rock"; const i = FAMILIES.findIndex(f => f[1] === tok); if (i < 0) throw new Error("unknown family " + tok); return i; }
-function rockOf(genre, artists, fi) {
-  const out = []; for (let i = 0; i < artists.length; i++) if (genre.pf[i] === fi) out.push(artists[i]); return out;
+// --family=rock | punk,metal | all   (--skip=rock leaves a family out, e.g. one that is frozen)
+function familyIdxs() {
+  const toks = String(args.family || "rock") === "all" ? FAMILIES.map(f => f[1]) : String(args.family || "rock").split(","), skip = new Set(String(args.skip || "").split(",").filter(Boolean));
+  return toks.filter(t => !skip.has(t)).map(t => { const i = FAMILIES.findIndex(f => f[1] === t); if (i < 0) throw new Error("unknown family " + t); return i; });
 }
+function membersOf(genre, artists, fis) { const out = []; for (let i = 0; i < artists.length; i++) if (fis.has(genre.pf[i])) out.push([artists[i], genre.pf[i]]); return out; }
 function stageTargets() {
-  const fi = familyIdx(), T = {};
-  const add = (a, src) => { const q = a.ids?.wikidata || "name:" + a.name; const t = (T[q] ||= { q, name: a.name, kind: a.kind, desc: a.description || null, origin: a.origin || null, from: a.activeFrom || null, wikiTitle: a.wikiTitle || null, in: [] }); t.in.push(src); };
+  const fis = new Set(familyIdxs()), T = {};
+  // an artist keeps the family it has in the first dataset that lists it (local, then live)
+  const add = ([a, fi], src) => { const q = a.ids?.wikidata || "name:" + a.name; const t = (T[q] ||= { q, name: a.name, kind: a.kind, desc: a.description || null, origin: a.origin || null, from: a.activeFrom || null, wikiTitle: a.wikiTitle || null, fam: FAMILIES[fi][1], in: [] }); t.in.push(src); };
   const local = [JSON.parse(fs.readFileSync(path.join(ROOT, "app/data/genre.json"), "utf8")), JSON.parse(fs.readFileSync(path.join(ROOT, "data/artists.json"), "utf8"))];
-  rockOf(...local, fi).forEach(a => add(a, "local"));
+  membersOf(...local, fis).forEach(x => add(x, "local"));
   try {
     const git = f => JSON.parse(execFileSync("git", ["-C", ROOT, "show", "HEAD:" + f], { maxBuffer: 1 << 30 }).toString());
-    rockOf(git("app/data/genre.json"), git("data/artists.json"), fi).forEach(a => add(a, "live"));
+    membersOf(git("app/data/genre.json"), git("data/artists.json"), fis).forEach(x => add(x, "live"));
   } catch (e) { console.log("couldn't read the committed data:", e.message); }
-  save("targets.json", { family: FAMILIES[fi], at: today(), t: Object.values(T) });
-  const v = Object.values(T); console.log({ family: FAMILIES[fi][0], targets: v.length, local: v.filter(t => t.in.includes("local")).length, live: v.filter(t => t.in.includes("live")).length, noQid: v.filter(t => t.q.startsWith("name:")).length });
+  save("targets.json", { families: [...fis].map(i => FAMILIES[i][1]), at: today(), t: Object.values(T) });
+  const v = Object.values(T), by = {}; for (const t of v) by[t.fam] = (by[t.fam] || 0) + 1;
+  console.log({ targets: v.length, byFamily: by, local: v.filter(t => t.in.includes("local")).length, live: v.filter(t => t.in.includes("live")).length, noQid: v.filter(t => t.q.startsWith("name:")).length });
 }
 
 // ---------- Wikidata ----------
@@ -256,7 +260,7 @@ async function stageSp() {
   const todo = [...want].filter(id => !SP[id] || SP[id].status !== 200 && SP[id].status !== 404 && (SP[id].tries || 0) < 4);
   console.log("spotify ids:", want.size, "to fetch:", todo.length);
   let n = 0;
-  await paced(todo, 700, 2, async id => {
+  await paced(todo, 700, +args.par || 2, async id => {
     const url = "https://open.spotify.com/artist/" + id;
     const r = await get(url, { stopAt: />Followers?<\/p>/ });
     const p = r.status === 200 ? parseSpotify(r.text) : {};
@@ -282,7 +286,7 @@ async function stageYt() {
   const todo = [...want].filter(needs);
   console.log("youtube channels:", want.size, "to fetch:", todo.length);
   let n = 0;
-  await paced(todo, 900, 2, async k => {
+  await paced(todo, 900, +args.par || 2, async k => {
     const url = "https://www.youtube.com/" + k;
     const r = await get(url); // the whole page: the header count can come after featured channels' counts
     const p = r.status === 200 ? parseYouTube(r.text) : {};
@@ -310,7 +314,8 @@ async function stageMb() {
   const cur = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache/audience.json"), "utf8")).byQid; } catch { return {}; } })();
   const noLinks = x => { const p = profiles(x.q, W, WT, {}, {}); return !p.sp.size && !p.yt.size; };
   const prio = x => cur[x.q]?.v === "underrated" ? 0 : noLinks(x) ? 1 : 2;
-  const todo = t.filter(x => !settled.has(x.q) && !(MB[x.q]?.done) && (!args.noids || noLinks(x))).sort((a, b) => prio(a) - prio(b));
+  // --only=underrated: just the artists that look underrated right now (the check that keeps big names out of the circle)
+  const todo = t.filter(x => !settled.has(x.q) && !(MB[x.q]?.done) && (!args.noids || noLinks(x)) && (args.only !== "underrated" || prio(x) === 0)).sort((a, b) => prio(a) - prio(b));
   console.log("order: underrated now", todo.filter(x => prio(x) === 0).length, "· no links", todo.filter(x => prio(x) === 1).length, "· the rest", todo.filter(x => prio(x) === 2).length);
   console.log("musicbrainz: targets", t.length, "settled already by a big number:", settled.size, "to look up:", todo.length);
   let n = 0;
@@ -374,8 +379,9 @@ async function stageSite() {
 // Underrated is about performing artists. A person whose description names no performing role ("British record producer",
 // "music executive") sits on the map because they influenced people, but "hardly anyone follows them" would mislead.
 // Groups always perform; a person with no description is kept.
-const PERFORMS = /musician|singer|vocalist|guitar|bass|drum|percussion|keyboard|pian|organist|rapper|songwriter|composer|instrumentalist|violin|cell(o|ist)|sax|trumpet|trombon|harmonica|banjo|mandolin|fiddl|frontm[ae]n|frontwoman|band|\bdj\b|artist|performer|entertainer|crooner|duo|project|act\b|rock|punk|folk|blues|jazz|poet/i;
-export const performer = x => x.kind === "group" || !x.desc || PERFORMS.test(x.desc);
+const PERFORMS = /musician|singer|vocalist|guitar|bass|drum|percussion|keyboard|pian|organ|rapper|songwriter|composer|instrumentalist|violin|viol|cell(o|ist)|sax|trumpet|trombon|horn|flaut|flute|clarinet|oboe|bassoon|harmonica|banjo|mandolin|fiddl|harp|lute|accordion|sitar|tabla|oud|kora|griot|shamisen|koto|frontm[ae]n|frontwoman|band|\bdj\b|\bmc\b|artist|performer|entertainer|crooner|duo|trio|quartet|project|act\b|rock|punk|folk|blues|jazz|poet|conductor|orchestra|ensemble|choir|chorus|soprano|mezzo|alto|contralto|tenor|baritone|countertenor|opera|cantor|qawwal|yodel|beatbox|turntabl/i;
+// in hip hop and electronic music the producer is the artist ("American hip hop producer", "electronic music producer")
+export const performer = x => x.kind === "group" || !x.desc || PERFORMS.test(x.desc) || (["hip", "elec"].includes(x.fam) && /producer|beatmaker/i.test(x.desc));
 // What one entity (artist or band) measures on each platform. Only pages that carry the entity's name count.
 function measure(q, name, W, WT, MB, SITE, SP, YT) {
   const aliases = [...(W[q]?.names || []), ...((MB[q]?.mbids || []).map(z => z.name))];
@@ -384,6 +390,9 @@ function measure(q, name, W, WT, MB, SITE, SP, YT) {
   for (const [id, src] of P.sp) { const s = SP[id]; if (!s) { m.tried.push("spotify:" + id + " (not fetched)"); m.unread++; continue; }
     if (s.status !== 200 || s.followers == null) { const gone = s.status === 404; m.tried.push(`spotify:${id} (${gone ? "page gone" : "no count"})`); if (!gone) m.unread++; continue; }
     if (!sameName(name, s.name, aliases)) { m.mismatch.push({ p: "spotify", id, name: s.name, url: s.url, n: s.followers }); continue; }
+    // found in review (2026-12-03): pages with no monthly listeners and a handful of followers are empty or duplicate pages
+    // (Ebony Bones 24/0, Brave Combo 50/0) while the real profile isn't linked. They measure nothing.
+    if (s.monthly === 0 && s.followers < 100) { m.tried.push(`spotify:${id} (empty page: ${s.followers} followers, no monthly listeners)`); continue; }
     m.spotify.push({ id, n: s.followers, monthly: s.monthly, url: s.url, at: s.at, via: [...src] }); }
   for (const [k, src] of P.yt) { const y = YT[k]; if (!y) { m.tried.push("youtube:" + k + " (not fetched)"); m.unread++; continue; }
     if (y.status !== 200) { const gone = y.status === 404; m.tried.push(`youtube:${k} (${gone ? "page gone" : "error"})`); if (!gone) m.unread++; continue; }
@@ -435,13 +444,18 @@ function bandMeasures(x, W, WT, MB, SITE, SP, YT) {
     return { q: b, name, unread: m.unread, all: [...m.spotify.map(s => ["Spotify followers", s.n]), ...m.youtube.map(y => [y.topic ? "YouTube Topic-channel subscribers" : "YouTube subscribers", y.n]), ...m.wikidata.map(w => [w.platform + " followers (Wikidata)", w.n])] };
   }).filter(b => b.all.length || b.unread);
 }
+// hand verdicts: { "Q…": { name, verdict: "known"|"unmeasured"|"excluded", why, date } }. Every entry needs a reason a reader can check.
+const REVIEW = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/audience-review.json"), "utf8")).byQid || {}; } catch { return {}; } })();
 function stageDecide() {
-  const T = load("targets.json"); const W = load("wd.json", {}), WT = load("wt.json", {}), MB = load("mb.json", {}), SITE = load("site.json", {}), SP = load("sp.json", {}), YT = load("yt.json", {});
-  const out = {}, rows = [["wikidata", "name", "kind", "verdict", "reason", "spotify_followers", "spotify_monthly_listeners", "spotify_url", "youtube_subscribers", "youtube_topic", "youtube_url", "wikidata_counts", "via_band", "name_mismatches", "also_tried", "sources_checked"]];
+  const T = load("targets.json");
+  // a hand verdict must name the artist it is about: the QID's target must carry that name
+  for (const [q, r] of Object.entries(REVIEW)) { const t = T.t.find(z => z.q === q); if (t && !sameName(t.name, r.name)) throw new Error(`data/audience-review.json: ${q} is ${t.name}, not ${r.name}`); } const W = load("wd.json", {}), WT = load("wt.json", {}), MB = load("mb.json", {}), SITE = load("site.json", {}), SP = load("sp.json", {}), YT = load("yt.json", {});
+  const out = {}, rows = [["wikidata", "name", "kind", "family", "verdict", "reason", "spotify_followers", "spotify_monthly_listeners", "spotify_url", "youtube_subscribers", "youtube_topic", "youtube_url", "wikidata_counts", "via_band", "name_mismatches", "also_tried", "sources_checked"]];
   const tally = {};
   for (const x of T.t) {
     const m = measure(x.q, x.name, W, WT, MB, SITE, SP, YT), bands = bandMeasures(x, W, WT, MB, SITE, SP, YT), d = verdictOf(m, bands);
     if (d.v === "underrated" && !performer(x)) Object.assign(d, { v: "excluded", why: `not a performing artist ("${x.desc}"): left out of the circle; ${d.why}` });
+    if (REVIEW[x.q]) Object.assign(d, { v: REVIEW[x.q].verdict, why: `hand review ${REVIEW[x.q].date}: ${REVIEW[x.q].why}` });
     tally[d.v] = (tally[d.v] || 0) + 1;
     const checked = ["Wikidata" + (W[x.q] ? "" : " (no item)"), "Wikipedia external links", MB[x.q] ? "MusicBrainz" : d.v === "known" ? "MusicBrainz not needed (settled by a count)" : "MusicBrainz NOT YET", SITE[x.q] ? "official website" : ""].filter(Boolean);
     const viaBand = d.v === "known" && / of (.+?):/.test(d.why) ? d.why.match(/ of (.+?):/)[1] : null; // the band (or member) whose audience settled it
@@ -449,13 +463,22 @@ function stageDecide() {
     out[x.q] = { v: d.v, why: d.why, sp: m.spotify, yt: m.youtube, wd: m.wikidata, band: viaBand, top: big ? { n: big[1], what: big[0] } : null, unread: d.unread || 0, at: T.at };
     if (d.unread) tally.unreadProfiles = (tally.unreadProfiles || 0) + 1;
     const sp = m.spotify.sort((a, b) => b.n - a.n)[0], yt = m.youtube.sort((a, b) => b.n - a.n)[0];
-    rows.push([x.q, x.name, x.kind, d.v, d.why, sp?.n ?? "", sp?.monthly ?? "", sp?.url ?? "", yt?.n ?? "", yt ? (yt.topic ? "yes" : "no") : "", yt?.url ?? "",
+    rows.push([x.q, x.name, x.kind, x.fam, d.v, d.why, sp?.n ?? "", sp?.monthly ?? "", sp?.url ?? "", yt?.n ?? "", yt ? (yt.topic ? "yes" : "no") : "", yt?.url ?? "",
       m.wikidata.map(w => `${w.platform}:${w.n}${w.date ? "@" + w.date : ""}`).join(" "), bands.map(b => b.name).join(" | "), m.mismatch.map(z => `${z.p}:${z.name}`).join(" | "), m.tried.join(" | "), checked.join(", ")]);
   }
-  fs.writeFileSync(path.join(ROOT, "data/cache/audience.json"), JSON.stringify({ family: T.family, threshold: THRESHOLD, at: today(), byQid: out }));
+  for (const x of T.t) out[x.q].fam = x.fam || (T.family && T.family[1]);
+  const families = {}; for (const tok of T.families || [T.family[1]]) families[tok] = { name: FAMILIES.find(f => f[1] === tok)[0], at: today() };
+  // --merge=<audience.json>: keep another result as it is (a frozen family) for every artist this run didn't decide
+  for (const mf of String(args.merge || "").split(",").filter(Boolean)) { const M = JSON.parse(fs.readFileSync(mf, "utf8")), old = !M.families;
+    const fams = M.families || { [M.family[1]]: { name: M.family[0], at: M.at } };
+    for (const [tok, f] of Object.entries(fams)) if (!families[tok]) families[tok] = { ...f, frozen: true };
+    let merged = 0; for (const [q, v] of Object.entries(M.byQid)) if (!out[q]) { out[q] = { ...v, fam: v.fam || (old ? M.family[1] : null) }; merged++; }
+    console.log("merged", merged, "verdicts from", path.basename(mf), "for", Object.keys(fams).join(", ")); }
+  fs.writeFileSync(path.join(ROOT, "data/cache/audience.json"), JSON.stringify({ threshold: THRESHOLD, at: today(), families, byQid: out }));
   const csv = rows.map(r => r.map(c => /[",\n]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : c).join(",")).join("\n");
   fs.writeFileSync(F("report.csv"), csv);
-  console.log({ family: T.family[0], targets: T.t.length, ...tally, report: "data/cache/audience/report.csv" });
+  const byFam = {}; for (const x of T.t) { const o = (byFam[x.fam] ||= {}); o[out[x.q].v] = (o[out[x.q].v] || 0) + 1; }
+  console.log({ targets: T.t.length, ...tally, report: "data/cache/audience/report.csv" }); console.table(byFam);
 }
 
 const STAGES = { targets: stageTargets, wd: stageWd, wt: stageWt, sp: stageSp, yt: stageYt, mb: stageMb, site: stageSite, decide: stageDecide };
@@ -470,7 +493,8 @@ export function artistAudience(u, AUD) {
   if (!u) return null;
   const top = (L, k = "n") => L.slice().sort((x, y) => y[k] - x[k])[0];
   const sp = top(u.sp || []), yt = top((u.yt || []).filter(y => !y.topic)) || top(u.yt || []);
-  return { verdict: u.v, reason: u.why, family: AUD.family[0], threshold: AUD.threshold, checked: u.at, ...(u.top ? { largest: { count: u.top.n, what: u.top.what } } : {}),
+  const family = AUD.families ? AUD.families[u.fam]?.name : AUD.family[0];
+  return { verdict: u.v, reason: u.why, family, threshold: AUD.threshold, checked: u.at, ...(u.top ? { largest: { count: u.top.n, what: u.top.what } } : {}),
     ...(sp ? { spotify: { followers: sp.n, monthlyListeners: sp.monthly ?? null, id: sp.id, url: sp.url, checked: sp.at, foundVia: sp.via } } : {}),
     ...(yt ? { youtube: { subscribers: yt.n, channelId: yt.id, topicChannel: yt.topic, url: yt.url, checked: yt.at, foundVia: yt.via } } : {}),
     ...((u.wd || []).length ? { wikidata: u.wd.map(w => ({ followers: w.n, platform: w.platform, date: w.date, url: w.url })) } : {}),
@@ -480,12 +504,15 @@ export function artistAudience(u, AUD) {
 export function shardAudience(au) {
   return au ? [({ underrated: "u", known: "k", unmeasured: "m", excluded: "x" })[au.verdict], au.spotify?.followers ?? -1, au.spotify?.monthlyListeners ?? -1, au.spotify?.id || "",
     au.youtube?.subscribers ?? -1, au.youtube?.channelId || "", au.youtube?.topicChannel ? 1 : 0, au.checked, au.viaBand || "",
-    (au.wikidata || []).map(w => [w.followers, w.platform, w.date || ""])] : 0;
+    (au.wikidata || []).map(w => [w.followers, w.platform, w.date || ""]), au.family || ""] : 0;
 }
 // genre.json "und": who sits in the Underrated circle of the scanned family, with headline numbers, and how the family was scanned
 export function underratedIndex(artists, pf, FAMILIES, AUD) {
-  const fi = FAMILIES.findIndex(f => f[0] === AUD.family[0]), n = { underrated: 0, known: 0, unmeasured: 0, excluded: 0, scanned: 0, family: 0 }, a = [];
-  artists.forEach((x, i) => { if (pf[i] !== fi) return; n.family++; const au = x.audience; if (!au) return; n.scanned++; n[au.verdict]++;
+  // n and at are per family index: { [fi]: {underrated, known, unmeasured, excluded, scanned, family} }, { [fi]: "date" }
+  const toks = AUD.families ? Object.keys(AUD.families) : [AUD.family[1]], fis = toks.map(t => FAMILIES.findIndex(f => f[1] === t)).filter(i => i >= 0);
+  const n = {}, at = {}, a = [];
+  for (const fi of fis) { n[fi] = { underrated: 0, known: 0, unmeasured: 0, excluded: 0, scanned: 0, family: 0 }; at[fi] = AUD.families?.[FAMILIES[fi][1]]?.at || AUD.at; }
+  artists.forEach((x, i) => { const fi = pf[i]; if (!n[fi]) return; const N = n[fi]; N.family++; const au = x.audience; if (!au) return; N.scanned++; N[au.verdict]++;
     if (au.verdict === "underrated") a.push([i, au.spotify?.followers ?? -1, au.youtube && !au.youtube.topicChannel ? au.youtube.subscribers : -1, au.largest?.count ?? -1, au.largest?.what || ""]); });
-  return { fam: [fi], threshold: AUD.threshold, at: AUD.at, n, a };
+  return { fam: fis, threshold: AUD.threshold, at, n, a };
 }

@@ -245,7 +245,7 @@
     insp.querySelectorAll("[role=tab]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
     insp.querySelectorAll("[data-genre]").forEach(b => b.onclick = () => RN.go && RN.go("genres", { genre: b.dataset.genre, artist: i }));
     insp.querySelectorAll("[data-atlas]").forEach(b => b.onclick = () => RN.go && RN.go("atlas", { artist: i }));
-    insp.querySelectorAll("[data-und]").forEach(b => b.onclick = () => RN.go && RN.go("genres", { underrated: "Rock & indie", artist: i }));
+    insp.querySelectorAll("[data-und]").forEach(b => b.onclick = () => RN.go && RN.go("genres", { underrated: b.dataset.und, artist: i }));
     if ($("flip")) $("flip").onclick = () => setMode(mode === "by" ? "on" : "by");
     RN.onInspect.forEach(f => f(i, insp));
     insp.querySelectorAll("[data-go]").forEach(b => {
@@ -263,12 +263,12 @@
   const PLAT = { x: "X (Twitter)", youtube: "YouTube", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", mastodon: "Mastodon", spotify: "Spotify", soundcloud: "SoundCloud", threads: "Threads", bluesky: "Bluesky", unspecified: "social media", other: "social media" };
   function audHTML(a) {
     const u = a.aud; if (!u) return "";
-    const [v, sf, sm, sid, ys, ych, ytop, at, band, wd] = u, bits = [];
+    const [v, sf, sm, sid, ys, ych, ytop, at, band, wd, fam] = u, bits = [];
     if (sf >= 0) bits.push(`<a href="https://open.spotify.com/artist/${esc(sid)}" target="_blank" rel="noopener" title="${fmt(sf)} followers${sm >= 0 ? ` · ${fmt(sm)} monthly listeners` : ""}"><b>${kfmt(sf)}</b> Spotify followers</a>`);
     if (ys >= 0) bits.push(`<a href="https://www.youtube.com/channel/${esc(ych)}" target="_blank" rel="noopener" title="${ytop ? "YouTube's auto-generated Topic channel" : "YouTube channel"}"><b>${kfmt(ys)}</b> YouTube${ytop ? " (Topic)" : ""} subscribers</a>`);
     if (!bits.length && wd.length) { const w = wd.slice().sort((x, y) => y[0] - x[0])[0]; bits.push(`<a href="https://www.wikidata.org/wiki/${esc(a.qid)}#P8687" target="_blank" rel="noopener"><b>${kfmt(w[0])}</b> ${esc(PLAT[w[1]] || w[1])} followers${w[2] ? ` (${esc(w[2].slice(0, 4))})` : ""}</a>`); }
     const when = at ? new Date(at + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
-    const tag = v === "u" ? `<button class="undtag" data-und="1" title="Fewer than 15,000 followers or subscribers on every platform we found. Open the Underrated circle">Underrated</button>` : "";
+    const tag = v === "u" ? `<button class="undtag" data-und="${esc(fam || "Rock & indie")}" title="Fewer than 15,000 followers or subscribers on every platform we found. Open the Underrated circle of ${esc(fam || "Rock & indie")}">Underrated</button>` : "";
     const note = v === "m" && !bits.length ? `<span class="audm">No Spotify or YouTube audience we could confirm</span>` : band ? `<span class="audm">Known through ${esc(band)}</span>` : "";
     if (!bits.length && !tag && !note) return "";
     return `<div class="aud">${tag}${bits.join('<span class="dot">·</span>')}${note ? (bits.length ? '<span class="dot">·</span>' : "") + note : ""}${when && bits.length ? `<span class="audt">checked ${esc(when)}</span>` : ""}</div>`;

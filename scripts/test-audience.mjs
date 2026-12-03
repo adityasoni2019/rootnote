@@ -79,4 +79,6 @@ eq("a songwriter is", performer({ kind: "person", desc: "American songwriter and
 eq("no description: kept", performer({ kind: "person", desc: null }), true);
 eq("a group always performs", performer({ kind: "group", desc: "record label" }), true);
 
+eq("spotify: an empty page is parsed as it is (the measure step skips it)", parseSpotify(`<meta property="og:title" content="X"/><span data-testid="monthly-listeners-label">0 monthly listeners</span><p>24</p><p class="y">Followers</p>`).monthly, 0);
+
 console.log(`${pass} passed, ${fail} failed`); if (fail) process.exit(1);

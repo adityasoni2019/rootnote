@@ -32,7 +32,8 @@
       let mem = null;
       const members = g => { if (!mem) { mem = G.map(() => []); ag.forEach((ids, i) => ids.forEach(k => mem[k].push(i))); mem.forEach(L => L.sort((a, b) => deg[b] - deg[a])); } return mem[g]; };
       // the Underrated circle (scripts/audience.mjs): which families were scanned, and each underrated artist's headline numbers
-      const und = d.und ? { fam: new Set(d.und.fam), th: d.und.threshold, at: d.und.at, n: d.und.n } : null, U = new Map();
+      const flat = d.und && d.und.n && "underrated" in d.und.n; // older single-family file: n and at not keyed by family
+      const und = d.und ? { fam: new Set(d.und.fam), th: d.und.threshold, at: flat ? { [d.und.fam[0]]: d.und.at } : d.und.at, n: flat ? { [d.und.fam[0]]: d.und.n } : d.und.n } : null, U = new Map();
       if (und) for (const [i, sp, yt, top, what] of d.und.a) if (und.fam.has(pf[i])) U.set(i, [sp, yt, top, what]);
       const uMem = new Map(); const uMembers = f => { if (!uMem.has(f)) uMem.set(f, [...U.keys()].filter(i => pf[i] === f).sort((a, b) => deg[b] - deg[a])); return uMem.get(f); };
       return (GEN = { FAM, G, ag, pf, ps, famN, byName, members, tagged: pf.filter(f => f >= 0).length, und, U, uMembers });
@@ -320,6 +321,11 @@
     // a card that opens a family's Underrated circle
     const uCard = f => !GEN.und?.fam.has(f) ? "" : (() => { const mem = GEN.uMembers(f), top = mem.filter(i => infOut(i) > 0).sort((a, b) => infOut(b) - infOut(a)).slice(0, 3);
       return `<button class="ucard" data-u="${f}" style="--fc:${famVar(f)}"><span class="ucard-k">Underrated · ${esc(GEN.FAM[f].name)}</span><b>${fmt(mem.length)} artists hardly anyone follows</b><small>Under ${fmt(GEN.und.th)} followers on Spotify and YouTube.${top.length ? ` Start with ${top.map(i => esc(A[i].name)).join(", ")}.` : ""}</small><i aria-hidden="true">→</i></button>`; })();
+    const uHome = () => { if (!GEN.und) return ""; const fs = [...GEN.und.fam].filter(f => GEN.uMembers(f).length).sort((a, b) => GEN.uMembers(b).length - GEN.uMembers(a).length);
+      if (fs.length <= 1) return fs.map(uCard).join("");
+      const tot = fs.reduce((t, f) => t + GEN.uMembers(f).length, 0), mx = GEN.uMembers(fs[0]).length;
+      return `<div class="usec"><span class="ucard-k">Underrated</span><b>${fmt(tot)} artists hardly anyone follows</b><small>Under ${fmt(GEN.und.th)} followers on Spotify and YouTube. Every family has its own circle, at its heart.</small>
+        ${fs.map(f => `<button class="gr2 undr" data-u="${f}"><span class="gdot ring" style="border-color:${famVar(f)}"></span><span class="nm2">${esc(GEN.FAM[f].name)}</span><em>${fmt(GEN.uMembers(f).length)}</em><span class="bar3"><i style="width:${Math.max(2, GEN.uMembers(f).length / mx * 100)}%;background:${famVar(f)}"></i></span></button>`).join("")}</div>`; };
     const FINDER = `<div class="find"><input type="search" placeholder="Find a genre: shoegaze, bebop, grime…" aria-label="Find a genre" autocomplete="off"><div class="fl2" role="listbox" hidden></div></div>`;
     const NOTE = `<div class="note2">Genres come from each artist's Wikipedia infobox, or from Wikidata when the infobox lists none. An artist sits in the family its first-listed genres point to, and a compound genre belongs to its head noun: blues rock is rock, jazz rap is hip hop, folk metal is metal. Bridges and lists count sourced influence links.</div>`;
 
@@ -365,7 +371,7 @@
         panel.innerHTML = `<div class="eyebrow"><span class="s">Genres</span>· clusters of sound</div>
           <h2>Every artist, <em>grouped by sound</em></h2>
           <div class="sub">${fmt(GEN.tagged)} artists in ${FAM.length} families and ${fmt(G.length)} genres. Each dot is an artist, sized by its sourced links. Click a cluster to open it.</div>
-          ${GEN.und ? [...GEN.und.fam].map(uCard).join("") : ""}
+          ${uHome()}
           ${FINDER}
           <h3><span>Families</span><span>artists</span></h3>
           ${ord.map(f => `<button class="gr2" data-f="${f}"><span class="gdot" style="background:${famVar(f)}"></span><span class="nm2">${esc(FAM[f].name)}</span><em>${fmt(famN[f])}</em><span class="bar3"><i style="width:${Math.max(2, famN[f] / mx * 100)}%;background:${famVar(f)}"></i></span></button>`).join("")}
@@ -377,8 +383,8 @@
     }
     // the Underrated circle of family f: who is in it, the ones that shaped others, and how it was measured
     function renderUnderrated(f) {
-      const { FAM, und } = GEN, mem = GEN.uMembers(f), n = und.n, th = und.th, fam = FAM[f].name;
-      const when = new Date(und.at + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      const { FAM, und } = GEN, mem = GEN.uMembers(f), n = und.n[f], th = und.th, fam = FAM[f].name;
+      const when = new Date(und.at[f] + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       const shaped = mem.filter(i => infOut(i) > 0).sort((a, b) => infOut(b) - infOut(a) || uTop(a) - uTop(b));
       const smallest = mem.slice().sort((a, b) => uTop(a) - uTop(b)).slice(0, 8);
       const gc = new Map(); for (const i of mem) { const g = GEN.ps[i]; if (g >= 0) gc.set(g, (gc.get(g) || 0) + 1); }

@@ -1,0 +1,7 @@
+{
+  "about": "Hand-reviewed verdicts for the Underrated circles (scripts/audience.mjs decide applies them over the computed verdict). Every entry needs a reason a reader can check. Add one when a review finds a verdict the rules got wrong, and add a rule or test when a pattern repeats.",
+  "byQid": {
+    "Q449239": { "name": "Big Bill Broonzy", "verdict": "unmeasured", "date": "2026-12-03",
+      "why": "the only linked Spotify page (12 followers, 154 monthly listeners) is a stub; his main Spotify profile, with a large following, isn't linked in Wikidata, MusicBrainz or Wikipedia, so his audience isn't measured" }
+  }
+}

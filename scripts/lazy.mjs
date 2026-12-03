@@ -8,11 +8,11 @@
 //   evidence card need for those artists: { a: {i: [genres, wikiTitle, qid, listen?]}, e: {k: [srcIdx[], verified[]]}, s: {srcIdx: source} }
 //   listen (only when known, from Wikidata) = { am: [Apple Music artist IDs], sp: Spotify artist ID }: what the player uses (0 = none, when aud follows).
 //   aud (only for artists scripts/audience.mjs scanned) = [verdict "u"nderrated/"k"nown/"m" unmeasured, spotifyFollowers, spotifyMonthlyListeners, spotifyId,
-//        youtubeSubscribers, youtubeChannelId, youtubeIsTopicChannel(0/1), checkedDate, viaBand, wikidataCounts [[n, platform, date]]]  (-1 / "" = none)
+//        youtubeSubscribers, youtubeChannelId, youtubeIsTopicChannel(0/1), checkedDate, viaBand, wikidataCounts [[n, platform, date]], familyName]  (-1 / "" = none)
 //   Every edge appears in the shard of BOTH its endpoints, so one fetch covers a whole inspector panel.
 // app/data/genre.json    fetched when the Genres or River view opens (or "Colour: genre" is switched on):
 //   { fam: [[name, token]], g: [[displayName, familyIdx, nArtists]] (most used first), a: [[genreIdx...] per artist], pf: [primary family per artist, -1 = untagged], wd: [1 = genres from Wikidata],
-//     und: { fam: [scanned family idx], threshold, at, n: {family, scanned, underrated, known, unmeasured}, a: [[artistIdx, spotifyFollowers|-1, youtubeSubscribers|-1, largestCount, whatThatCountIs]] } }  (the Underrated circle)
+//     und: { fam: [scanned family idx], threshold, at: {famIdx: date}, n: {famIdx: {family, scanned, underrated, known, unmeasured, excluded}}, a: [[artistIdx, spotifyFollowers|-1, youtubeSubscribers|-1, largestCount, whatThatCountIs]] } }  (the Underrated circles)
 // app/data/geo.json      fetched when the Atlas view opens:
 //   { c: [[country, qid]], p: [[place, lon, lat, countryIdx, countryLevel(0/1), placeQid]], a: [placeIdx per artist, -1 = unknown], basis: [0 none, 1 formed, 2 born, 3 country only] }
 import fs from "node:fs";

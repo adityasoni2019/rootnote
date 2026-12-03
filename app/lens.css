@@ -169,4 +169,6 @@ button.chip:hover{border-color:var(--acc);color:var(--acc)}button.chip:focus-vis
 .gr2.undr .nm2{font-style:italic}
 .gr2.undr .gdot.ring{border-width:1.5px}
 .ltip i.tu{font:500 11px var(--m);font-style:normal;color:var(--g-rock);margin-top:4px}
+.usec{display:grid;gap:2px;margin:14px 0 6px;padding:12px 14px 8px;border-radius:12px;border:1px dashed var(--rule);background:var(--panel2)}
+.usec .ucard-k{color:var(--acc)}.usec b{font:400 18px/1.2 var(--d);color:var(--ink);margin-bottom:2px}.usec small{font:12px/1.45 var(--t);color:var(--mu);margin-bottom:6px}
 .lp .aud{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font:12px var(--t);color:var(--ink2)}
