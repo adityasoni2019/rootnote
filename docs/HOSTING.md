@@ -1,6 +1,6 @@
 # Hosting: where Rootnote lives, and the move to Cloudflare
 
-_Updated 2026-12-02, 23:50 IST. **The move is done.** `music.adityasoni.me` is served by **Cloudflare Pages**, with no badge. Netlify is the fallback. Only the tidy-up in step 7 is left, and it needs the user's say-so._
+_Updated 2026-12-02, 23:50 IST. **The move is done.** `music.adityasoni.me` is served by **Cloudflare Pages**, with no badge. Netlify is the fallback. The user decided to keep Netlify as it is (2026-12-03)._
 
 ## Where things stand (2026-12-02, 23:50 IST)
 
@@ -12,7 +12,7 @@ _Updated 2026-12-02, 23:50 IST. **The move is done.** `music.adityasoni.me` is s
 | 4. Check the Cloudflare copy at `https://rootnote-music.pages.dev` | **Done**: every check passed |
 | 5. Add `music.adityasoni.me` in Cloudflare; edit the GoDaddy record | **Done 23:41**, by Claude in the user's Brave |
 | 6. Check the certificate and the live site on Cloudflare | **Done**: active from 23:44:47, all checks passed |
-| 7. Tidy up Netlify | **Open: the user's call** (see step 7 below) |
+| 7. Tidy up Netlify | **Decided 2026-12-03: keep Netlify as it is** (see step 7 below) |
 
 ## How it is set up now
 
@@ -43,10 +43,12 @@ On `https://rootnote-music.pages.dev`, then again on `https://music.adityasoni.m
 4. Project → **Custom domains** → **Set up a custom domain** → `music.adityasoni.me` → **My DNS provider** ("Begin CNAME setup") → edit the GoDaddy CNAME `music` to `rootnote-music.pages.dev` → **Check DNS records**. Cloudflare issued the certificate about 3 minutes later.
 - The browser tool: Brave is the browser to use (the user's instruction, 2026-12-02). Turn on remote debugging at `brave://inspect/#remote-debugging`; then `export CHROME_DEVTOOLS_AXI_SESSION=brave CHROME_DEVTOOLS_AXI_BROWSER_URL="ws://127.0.0.1:9222<path from ~/Library/Application Support/BraveSoftware/Brave-Browser/DevToolsActivePort>"`, then `pages`, `selectpage <id>`, and `newpage <url>`. In zsh, don't keep the command in a variable (`$A` isn't word-split); use a function.
 
-## Step 7: what's left (ask the user first)
+## Step 7: Netlify (decided 2026-12-03: keep it as is)
 
-- **Netlify's builds:** a push to `main` deploys to both Cloudflare (the real site) and Netlify (the fallback). Whether to stop Netlify's builds or delete the site is the user's call. Don't delete anything without asking.
-- **Netlify's custom domain:** Netlify still lists `music.adityasoni.me`. Removing it there is harmless now that DNS points at Cloudflare. If it stays, Netlify's certificate renewal for that name will simply fail in March 2027.
+- **The user's decision: leave Netlify exactly as it is.** Its builds stay on and the site stays, including the `music.adityasoni.me` entry in its custom domains. Don't change any of it unless the user asks.
+- **Push = deploy, confirmed:** pushing `2bf749f1` on 2026-12-03 made Cloudflare build and deploy it on its own (GitHub check "Cloudflare Pages": success; deployment `514aef81`).
+- So a push to `main` deploys to both Cloudflare (the real site) and Netlify (the fallback).
+- Netlify still lists `music.adityasoni.me` as a custom domain. That's harmless; its certificate renewal for that name will simply fail in March 2027.
 - **Don't rename the Netlify site** while it is the fallback: the rollback depends on the name `rootnote-music.netlify.app`.
 - The old `adityasoni.me` site (Netlify, created 2023, `www` CNAME and the `A` record) does **not** show the badge, so it can stay where it is.
 
