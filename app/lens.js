@@ -6,7 +6,7 @@
    Data: app/data/genre.json and app/data/geo.json (lazy, fetched when a view first opens; see scripts/lazy.mjs). */
 (function () {
   const RN = window.RN; if (!RN) return;
-  const { A, E, inn, out, deg, fmt, esc } = RN;
+  const { A, E, inn, out, deg, fmt, kfmt, esc } = RN;
   const $ = id => document.getElementById(id);
   const lensEl = $("lens"), stage = $("stage");
   const fetchJSON = f => fetch(`${f}${f.includes("?") ? "&" : "?"}v=${encodeURIComponent(RN.built)}`).then(r => { if (!r.ok) throw new Error(f + ": " + r.status); return r.json(); });
@@ -31,7 +31,11 @@
       const byName = new Map(); G.forEach(g => { const k = nrm(g.name); if (!byName.has(k)) byName.set(k, g.id); });
       let mem = null;
       const members = g => { if (!mem) { mem = G.map(() => []); ag.forEach((ids, i) => ids.forEach(k => mem[k].push(i))); mem.forEach(L => L.sort((a, b) => deg[b] - deg[a])); } return mem[g]; };
-      return (GEN = { FAM, G, ag, pf, ps, famN, byName, members, tagged: pf.filter(f => f >= 0).length });
+      // the Underrated circle (scripts/audience.mjs): which families were scanned, and each underrated artist's headline numbers
+      const und = d.und ? { fam: new Set(d.und.fam), th: d.und.threshold, at: d.und.at, n: d.und.n } : null, U = new Map();
+      if (und) for (const [i, sp, yt, top, what] of d.und.a) if (und.fam.has(pf[i])) U.set(i, [sp, yt, top, what]);
+      const uMem = new Map(); const uMembers = f => { if (!uMem.has(f)) uMem.set(f, [...U.keys()].filter(i => pf[i] === f).sort((a, b) => deg[b] - deg[a])); return uMem.get(f); };
+      return (GEN = { FAM, G, ag, pf, ps, famN, byName, members, tagged: pf.filter(f => f >= 0).length, und, U, uMembers });
     }).catch(e => { genP = null; throw e; });
   }
   function loadGeo() {
@@ -99,6 +103,12 @@
   function openArtist(i) { RN.select(i, { pan: false }); }
   // play buttons: app/player.js handles every [data-radio] / [data-play] / [data-lineage] click
   const byDeg = ids => [...ids].sort((a, b) => deg[b] - deg[a]);
+  // underrated: the biggest audience we found (Spotify followers or YouTube subscribers), and a short "3.1K Spotify · 820 YouTube"
+  const uTop = i => { const [sp, yt, top] = GEN.U.get(i); return Math.max(sp, yt, top ?? -1, 0); };
+  const uAud = i => { const [sp, yt, top, what] = GEN.U.get(i), b = []; if (sp >= 0) b.push(`${kfmt(sp)} on Spotify`); if (yt >= 0) b.push(`${kfmt(yt)} on YouTube`);
+    if (!b.length && top >= 0) b.push(`${kfmt(top)} ${String(what || "followers").replace(/^youtube followers/i, "YouTube subscribers").replace(/^spotify followers/i, "Spotify followers")}`); return b.join(" · "); };
+  const uRow = (i, extra = "") => `<button class="arow" data-art="${i}"><b>${esc(A[i].name)}</b><small>${esc(extra || [A[i].origin, A[i].from].filter(Boolean).join(" · "))}</small><em title="${esc(uAud(i))}">${kfmt(uTop(i))}</em></button>`;
+  const infOut = i => out[i].filter(e => !e.teach).length;
   const radioBtn = (ids, label, txt = "Play the scene") => ids.length ? `<div class="radio-row"><button class="radio-btn" data-radio="${[...new Set(ids)].slice(0, 30).join(",")}" data-rlabel="${esc(label)}" title="One song from each of up to 30 artists, most cited first (Apple Music previews)">${txt}</button></div>` : "";
   const artistPlay = i => `<div class="radio-row"><button class="radio-btn" data-play="${i}" title="Their top songs (Apple Music previews)">Play ${esc(A[i].name)}</button>${(RN.mode === "by" ? inn[i] : out[i]).some(e => !e.teach) ? `<button class="radio-btn ghost" data-lineage="${i}" title="${RN.mode === "by" ? "One song from each artist that influenced them" : "One song from each artist they influenced"}">Lineage radio</button>` : ""}</div>`;
   function loading(el, msg) { let n = el.querySelector(".lload"); if (!n) { n = document.createElement("div"); n.className = "lload"; el.append(n); } n.innerHTML = msg; n.hidden = false; return n; }
@@ -131,25 +141,30 @@
     el.innerHTML = `<div class="lp" id="gp" aria-label="Genres"></div><div class="lpill" role="group" aria-label="Genre display"><b>Show</b><button data-gb="0" aria-pressed="false">Clusters</button><button data-gb="1" aria-pressed="true">Bridges between families</button></div>`;
     const panel = el.querySelector("#gp"), tip = mkTip(el);
     let cv = null, L = null, qt = null, T = d3.zoomIdentity, zoom = null, maxR = 1;
-    let focus = { f: -1, g: -1 }, selA = -1, hov = -1, bridges = true, hl = null, ready = false, pendingOpt = null;
+    let focus = { f: -1, g: -1, u: -1 }, selA = -1, hov = -1, bridges = true, hl = null, ready = false, pendingOpt = null;
     el.querySelectorAll("[data-gb]").forEach(b => b.onclick = () => { bridges = b.dataset.gb === "1"; el.querySelectorAll("[data-gb]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
 
+    const UG = f => -1000 - f; // sub-circle key of a family's Underrated circle
     function layout() {
       const { G, pf, ps } = GEN, MIN = 6;
       const fams = GEN.FAM.map(F => ({ f: F.f, subs: new Map() }));
       for (let i = 0; i < A.length; i++) {
-        const f = pf[i]; if (f < 0) continue; let g = ps[i]; if (g < 0 || G[g].prim < MIN) g = -1 - f;
+        const f = pf[i]; if (f < 0) continue; let g;
+        if (GEN.U.has(i)) g = UG(f); // moved, not copied: an underrated artist sits only in the Underrated circle
+        else { g = ps[i]; if (g < 0 || G[g].prim < MIN) g = -1 - f; }
         let s = fams[f].subs.get(g); if (!s) fams[f].subs.set(g, s = { g, f, children: [] });
         s.children.push({ i, value: 1 + Math.sqrt(deg[i]) * 0.6 });
       }
       const root = { children: ORDER.map(f => fams[f]).filter(F => F.subs.size).map(F => ({ f: F.f, children: [...F.subs.values()] })) };
-      const h = d3.hierarchy(root).sum(d => d.value || 0).sort((a, b) => a.depth === 1 ? 0 : a.depth === 2 ? ((a.data.g < 0) - (b.data.g < 0)) || b.value - a.value : b.value - a.value);
+      const h = d3.hierarchy(root).sum(d => d.value || 0).sort((a, b) => a.depth === 1 ? 0 : a.depth === 2 ? ((a.data.g < 0 && a.data.g > -1000) - (b.data.g < 0 && b.data.g > -1000)) || b.value - a.value : b.value - a.value);
+      // d3.pack grows outward from its first two circles: put the Underrated circle second, beside the biggest genre, so it sits at the heart of its family
+      for (const fn of h.children) { const ch = fn.children, k = ch.findIndex(c => c.data.g <= -1000); if (k > 1) ch.splice(1, 0, ch.splice(k, 1)[0]); }
       d3.pack().size([3000, 3000]).padding(d => d.depth === 0 ? 46 : d.depth === 1 ? 9 : 0.5)(h);
       const pos = new Float32Array(A.length * 3).fill(NaN), famC = [], subC = [], byFam = GEN.FAM.map(() => []);
       for (const fn of h.children) {
         famC[fn.data.f] = { f: fn.data.f, x: fn.x, y: fn.y, r: fn.r };
         for (const sn of fn.children) {
-          subC.push({ g: sn.data.g, f: sn.data.f, x: sn.x, y: sn.y, r: sn.r, n: sn.children.length });
+          subC.push({ g: sn.data.g, f: sn.data.f, x: sn.x, y: sn.y, r: sn.r, n: sn.children.length, u: sn.data.g <= -1000 });
           for (const l of sn.children) { const i = l.data.i; pos[i * 3] = l.x; pos[i * 3 + 1] = l.y; pos[i * 3 + 2] = l.r * 0.86; byFam[fn.data.f].push(i); maxR = Math.max(maxR, l.r); }
         }
       }
@@ -181,6 +196,7 @@
       hl = null;
       if (selA >= 0) { hl = new Uint8Array(A.length); hl[selA] = 1; for (const e of [...inn[selA], ...out[selA]]) if (infl(e)) hl[e.from] = hl[e.to] = 1; }
       else if (focus.g >= 0) { hl = new Uint8Array(A.length); for (const i of GEN.members(focus.g)) hl[i] = 1; }
+      else if (focus.u >= 0) { hl = new Uint8Array(A.length); for (const i of GEN.uMembers(focus.u)) hl[i] = 1; }
       else if (focus.f >= 0) { hl = new Uint8Array(A.length); GEN.pf.forEach((f, i) => { if (f === focus.f) hl[i] = 1; }); }
     }
 
@@ -192,16 +208,23 @@
       const x0 = -T.x / k - 20, y0 = -T.y / k - 20, x1 = (cv.w - T.x) / k + 20, y1 = (cv.h - T.y) / k + 20;
       const vis = (x, y, r) => x + r > x0 && x - r < x1 && y + r > y0 && y - r < y1;
       // family halos
-      for (const fc of L.famC) { if (!fc) continue; const on = focus.f < 0 || focus.f === fc.f;
+      const ff = focus.f >= 0 ? focus.f : focus.u;
+      for (const fc of L.famC) { if (!fc) continue; const on = ff < 0 || ff === fc.f;
         ctx.beginPath(); ctx.arc(fc.x, fc.y, fc.r, 0, Math.PI * 2); ctx.fillStyle = COL.fam[fc.f]; ctx.globalAlpha = on ? 0.06 : 0.025; ctx.fill();
         ctx.globalAlpha = on ? 0.35 : 0.12; ctx.strokeStyle = COL.fam[fc.f]; ctx.lineWidth = 1 / k; ctx.stroke(); }
       // genre rings, once there is room for them
       ctx.lineWidth = 0.8 / k;
-      for (const s of L.subC) { const sr = s.r * k; if (sr < 16 || !vis(s.x, s.y, s.r)) continue;
+      for (const s of L.subC) { const sr = s.r * k; if (s.u || sr < 16 || !vis(s.x, s.y, s.r)) continue;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.strokeStyle = COL.fam[s.f]; ctx.globalAlpha = s.g === focus.g ? 0.9 : clamp((sr - 16) / 60, 0, 0.28); ctx.stroke(); }
+      // the Underrated circle: always drawn, a tinted disc with a dashed rim, so it reads at every zoom
+      for (const s of L.subC) { if (!s.u || !vis(s.x, s.y, s.r)) continue; const open = focus.u === s.f, dim = ff >= 0 && ff !== s.f;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = COL.fam[s.f]; ctx.globalAlpha = dim ? 0.03 : open ? 0.16 : 0.1; ctx.fill();
+        ctx.setLineDash([5 / k, 4 / k]); ctx.lineWidth = (open ? 2 : 1.4) / k; ctx.strokeStyle = COL.fam[s.f]; ctx.globalAlpha = dim ? 0.25 : open ? 1 : 0.8; ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r + 5 / k, 0, Math.PI * 2); ctx.lineWidth = 0.8 / k; ctx.globalAlpha = dim ? 0.08 : 0.3; ctx.stroke(); }
+      ctx.lineWidth = 0.8 / k;
       // bridges between families
-      if (bridges && selA < 0) {
-        const list = focus.f >= 0 ? L.br.filter(b => b.a === focus.f || b.b === focus.f).slice(0, 14) : L.br.slice(0, 16), mx = L.br[0]?.n || 1;
+      if (bridges && selA < 0 && focus.u < 0) { // hidden while an Underrated circle is open: the ribbons meet at the family centre, which is that circle
+        const list = ff >= 0 ? L.br.filter(b => b.a === ff || b.b === ff).slice(0, 14) : L.br.slice(0, 16), mx = L.br[0]?.n || 1;
         for (const b of list) { const p = L.famC[b.a], q = L.famC[b.b]; if (!p || !q) continue;
           const mx2 = (p.x + q.x) / 2 + (q.y - p.y) * 0.18, my2 = (p.y + q.y) / 2 - (q.x - p.x) * 0.18;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(mx2, my2, q.x, q.y);
@@ -235,10 +258,17 @@
         let y = top + fs + 6; if (y < fs + 8) { if (T.applyY(fc.y + fc.r) < 120) continue; y = fs + 8; }
         const name = GEN.FAM[fc.f].name; ctx.font = `italic 300 ${fs}px Newsreader, Georgia, serif`; const w = ctx.measureText(name).width;
         if (!free(sx - w / 2, y - fs, w, fs + 18)) continue;
-        ctx.globalAlpha = focus.f < 0 || focus.f === fc.f ? 1 : 0.45; ctx.fillStyle = COL.fam[fc.f]; halo(name, sx, y);
+        ctx.globalAlpha = ff < 0 || ff === fc.f ? 1 : 0.45; ctx.fillStyle = COL.fam[fc.f]; halo(name, sx, y);
         ctx.font = `500 ${clamp(fs * 0.34, 10, 12)}px "JetBrains Mono", monospace`; ctx.fillStyle = COL.mu; halo(`${fmt(GEN.famN[fc.f])} artists`, sx, y + clamp(fs * 0.5, 13, 18)); }
       ctx.globalAlpha = 1;
-      for (const s of [...L.subC].sort((a, b) => b.r - a.r)) { const sr = s.r * k; if (sr < 34) continue; const sx = T.applyX(s.x), sy = T.applyY(s.y); if (sx < -50 || sx > cv.w + 50 || sy < -20 || sy > cv.h + 20) continue;
+      for (const s of [...L.subC].sort((a, b) => b.u - a.u || b.r - a.r)) { const sr = s.r * k; if (sr < (s.u ? 7 : 34)) continue; const sx = T.applyX(s.x), sy = T.applyY(s.y); if (sx < -50 || sx > cv.w + 50 || sy < -20 || sy > cv.h + 20) continue;
+        if (s.u) { // above the circle when it is small on screen, inside when there's room
+          const fs = clamp(sr / 5, 11.5, 24), y = sr > 70 ? T.applyY(s.y - s.r) + fs + 10 : T.applyY(s.y - s.r) - (sr < 20 ? 18 : 9);
+          ctx.font = `italic 400 ${fs}px Newsreader, Georgia, serif`; const w = ctx.measureText("Underrated").width; if (!free(sx - w / 2, y - fs, w, fs + 16)) continue;
+          ctx.globalAlpha = ff >= 0 && ff !== s.f ? 0.45 : 1; ctx.fillStyle = COL.fam[s.f]; halo("Underrated", sx, y);
+          ctx.font = `500 10px "JetBrains Mono", monospace`; ctx.fillStyle = COL.mu; halo(`${fmt(s.n)} · under ${kfmt(GEN.und.th)}`, sx, y + 13); ctx.globalAlpha = 1;
+          if (sr < 20) { ctx.beginPath(); ctx.moveTo(sx, y + 17); ctx.lineTo(sx, T.applyY(s.y - s.r) - 1); ctx.strokeStyle = COL.fam[s.f]; ctx.lineWidth = 1; ctx.stroke(); } // a short leader to the small circle
+          continue; }
         const name = s.g >= 0 ? GEN.G[s.g].name : "Other " + GEN.FAM[s.f].name.toLowerCase(), fs = clamp(sr / 6.5, 11, 22);
         ctx.font = `400 ${fs}px Newsreader, Georgia, serif`; const w = ctx.measureText(name).width; if (!free(sx - w / 2, sy - fs, w, fs + 14)) continue;
         ctx.fillStyle = COL.ink; ctx.globalAlpha = hl && focus.g >= 0 && s.g !== focus.g ? 0.5 : 1; halo(name, sx, sy);
@@ -261,8 +291,8 @@
     }
     function regionAt(mx, my) {
       const wx = (mx - T.x) / T.k, wy = (my - T.y) / T.k;
-      let best = null; for (const s of L.subC) if (s.g >= 0 && s.r * T.k > 26 && Math.hypot(s.x - wx, s.y - wy) < s.r && (!best || s.r < best.r)) best = s;
-      if (best) return { g: best.g };
+      let best = null; for (const s of L.subC) if ((s.g >= 0 && s.r * T.k > 26 || s.u && s.r * T.k > 8) && Math.hypot(s.x - wx, s.y - wy) < s.r && (!best || s.r < best.r)) best = s;
+      if (best) return best.u ? { u: best.f } : { g: best.g };
       for (const fc of L.famC) if (fc && Math.hypot(fc.x - wx, fc.y - wy) < fc.r) return { f: fc.f };
       return null;
     }
@@ -287,12 +317,16 @@
     }
     const gchip = (g, n) => `<button class="chip2" data-g="${g}"><i class="gdot" style="background:${famVar(GEN.G[g].fam)}"></i>${esc(GEN.G[g].name)}<em>${fmt(n)}</em></button>`;
     const fchip = (f, n, t) => `<button class="chip2" data-f="${f}"><i class="gdot" style="background:${famVar(f)}"></i>${esc(GEN.FAM[f].name)}<em>${pct(n, t)}%</em></button>`;
+    // a card that opens a family's Underrated circle
+    const uCard = f => !GEN.und?.fam.has(f) ? "" : (() => { const mem = GEN.uMembers(f), top = mem.filter(i => infOut(i) > 0).sort((a, b) => infOut(b) - infOut(a)).slice(0, 3);
+      return `<button class="ucard" data-u="${f}" style="--fc:${famVar(f)}"><span class="ucard-k">Underrated · ${esc(GEN.FAM[f].name)}</span><b>${fmt(mem.length)} artists hardly anyone follows</b><small>Under ${fmt(GEN.und.th)} followers on Spotify and YouTube.${top.length ? ` Start with ${top.map(i => esc(A[i].name)).join(", ")}.` : ""}</small><i aria-hidden="true">→</i></button>`; })();
     const FINDER = `<div class="find"><input type="search" placeholder="Find a genre: shoegaze, bebop, grime…" aria-label="Find a genre" autocomplete="off"><div class="fl2" role="listbox" hidden></div></div>`;
     const NOTE = `<div class="note2">Genres come from each artist's Wikipedia infobox, or from Wikidata when the infobox lists none. An artist sits in the family its first-listed genres point to, and a compound genre belongs to its head noun: blues rock is rock, jazz rap is hip hop, folk metal is metal. Bridges and lists count sourced influence links.</div>`;
 
     function renderPanel() {
       const { FAM, G, famN } = GEN;
-      if (selA >= 0 && focus.g < 0 && focus.f < 0) return renderArtist();
+      if (selA >= 0 && focus.g < 0 && focus.f < 0 && focus.u < 0) return renderArtist();
+      if (focus.u >= 0) return renderUnderrated(focus.u);
       if (focus.g >= 0) {
         const g = focus.g, f = G[g].fam, s = genreStats(g), prim = G[g].prim;
         panel.innerHTML = `<div class="crumb"><button data-home>All genres</button>›${f >= 0 ? `<button data-f="${f}">${esc(FAM[f].name)}</button>›` : ""}<span>${esc(G[g].name)}</span></div>
@@ -316,11 +350,13 @@
         panel.innerHTML = `<div class="crumb"><button data-home>All genres</button>›<span>${esc(FAM[f].name)}</span></div>
           <h2 style="color:${famVar(f)}">${esc(FAM[f].name)}</h2>
           <div class="big2">${fmt(famN[f])}<small>artists · ${fmt(subs.length + rest.length)} genres</small></div>
+          ${uCard(f)}
           ${radioBtn([...s.top.map(x => x[0]), ...byDeg(fam)], `${FAM[f].name}: the essentials`, "Play the family")}
           ${decades(fam)}
           <h3><span>Draws from</span><span>${fmt(s.inT)} links in</span></h3><div class="chips2">${ord(s.inC, s.inT)}</div>
           <h3><span>Feeds into</span><span>${fmt(s.outT)} links out</span></h3><div class="chips2">${ord(s.outC, s.outT)}</div>
           <h3><span>Genres inside</span><span>main genre of</span></h3>
+          ${GEN.und?.fam.has(f) ? `<button class="gr2 undr" data-u="${f}"><span class="gdot ring" style="border-color:${famVar(f)}"></span><span class="nm2">Underrated</span><em>${fmt(GEN.uMembers(f).length)}</em><span class="bar3"><i style="width:${Math.max(2, GEN.uMembers(f).length / mx * 100)}%;background:${famVar(f)}"></i></span></button>` : ""}
           ${subs.map(g => `<button class="gr2" data-g="${g.id}"><span class="gdot" style="background:${famVar(f)}"></span><span class="nm2">${esc(g.name)}</span><em>${fmt(g.prim)}</em><span class="bar3"><i style="width:${Math.max(2, g.prim / mx * 100)}%;background:${famVar(f)}"></i></span></button>`).join("")}
           ${rest.length ? `<div class="gr2 dim" style="cursor:default"><span class="gdot ring"></span><span class="nm2">${rest.length} smaller genres</span><em>${fmt(rest.reduce((t, g) => t + g.prim, 0))}</em></div>` : ""}
           ${s.top.length ? `<h3><span>Most cited inside the family</span></h3>${s.top.map(([i, n]) => artRow(i, `cited by ${n} ${esc(FAM[f].name.toLowerCase())} artist${n > 1 ? "s" : ""}`)).join("")}` : ""}${NOTE}`;
@@ -329,6 +365,7 @@
         panel.innerHTML = `<div class="eyebrow"><span class="s">Genres</span>· clusters of sound</div>
           <h2>Every artist, <em>grouped by sound</em></h2>
           <div class="sub">${fmt(GEN.tagged)} artists in ${FAM.length} families and ${fmt(G.length)} genres. Each dot is an artist, sized by its sourced links. Click a cluster to open it.</div>
+          ${GEN.und ? [...GEN.und.fam].map(uCard).join("") : ""}
           ${FINDER}
           <h3><span>Families</span><span>artists</span></h3>
           ${ord.map(f => `<button class="gr2" data-f="${f}"><span class="gdot" style="background:${famVar(f)}"></span><span class="nm2">${esc(FAM[f].name)}</span><em>${fmt(famN[f])}</em><span class="bar3"><i style="width:${Math.max(2, famN[f] / mx * 100)}%;background:${famVar(f)}"></i></span></button>`).join("")}
@@ -338,10 +375,34 @@
       }
       wire();
     }
+    // the Underrated circle of family f: who is in it, the ones that shaped others, and how it was measured
+    function renderUnderrated(f) {
+      const { FAM, und } = GEN, mem = GEN.uMembers(f), n = und.n, th = und.th, fam = FAM[f].name;
+      const when = new Date(und.at + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      const shaped = mem.filter(i => infOut(i) > 0).sort((a, b) => infOut(b) - infOut(a) || uTop(a) - uTop(b));
+      const smallest = mem.slice().sort((a, b) => uTop(a) - uTop(b)).slice(0, 8);
+      const gc = new Map(); for (const i of mem) { const g = GEN.ps[i]; if (g >= 0) gc.set(g, (gc.get(g) || 0) + 1); }
+      const SHOW = 40;
+      panel.innerHTML = `<div class="crumb"><button data-home>All genres</button>›<button data-f="${f}">${esc(fam)}</button>›<span>Underrated</span></div>
+        <div class="eyebrow"><span class="s">Underrated</span>· ${esc(fam)}</div>
+        <h2>Hardly anyone <em>follows them</em></h2>
+        <div class="big2" style="color:${famVar(f)}">${fmt(mem.length)}<small>${esc(fam)} artists with fewer than ${fmt(th)} followers on Spotify and subscribers on YouTube</small></div>
+        ${radioBtn([...shaped, ...byDeg(mem)], `Underrated ${fam}`, "Play the underrated")}
+        ${shaped.length ? `<h3><span>They shaped others</span><span>audience</span></h3><div class="sub" style="margin:-2px 0 4px">Cited as an influence by other artists on the map, yet barely followed.</div>${shaped.slice(0, 12).map(i => uRow(i, `influenced ${infOut(i)} artist${infOut(i) > 1 ? "s" : ""} · ${[A[i].origin, A[i].from].filter(Boolean).join(" · ")}`)).join("")}` : ""}
+        ${gc.size ? `<h3><span>Where they come from</span><span>main genre</span></h3><div class="chips2">${[...gc].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([g, c]) => gchip(g, c)).join("")}</div>` : ""}
+        ${decades(mem)}
+        <h3><span>The smallest audiences</span><span>audience</span></h3>${smallest.map(i => uRow(i)).join("")}
+        <h3><span>All ${fmt(mem.length)}</span><span>audience</span></h3>${mem.slice(0, SHOW).map(i => uRow(i)).join("")}
+        ${mem.length > SHOW ? `<div class="sub" style="margin-top:6px">…and ${fmt(mem.length - SHOW)} more inside the circle. Zoom in to see every name.</div>` : ""}
+        <div class="note2"><b>How we measure it.</b> On ${esc(when)} we checked ${n.scanned === n.family ? `all ${fmt(n.family)}` : `${fmt(n.scanned)} of the ${fmt(n.family)}`} ${esc(fam)} artists. ${fmt(n.underrated)} are under ${fmt(th)} on every platform we found, and they moved here from their genre circles. ${fmt(n.known)} are above the line, on their own profiles or through a band they belong to. ${fmt(n.unmeasured)} have no Spotify or YouTube profile linked in Wikidata, MusicBrainz, their Wikipedia article or their own website, so we left them out rather than guess.
+          Profiles come only from those links. Every page we read had to carry the artist's name, and an auto-generated YouTube “Topic” channel never counts on its own. Follower counts recorded on Wikidata count too. The number on the right of each name is the bigger of its Spotify followers and YouTube subscribers.</div>`;
+      wire();
+    }
     function renderArtist() {
       const i = selA, ids = GEN.ag[i], f = GEN.pf[i], dir = RN.mode, list = (dir === "by" ? inn[i] : out[i]).filter(infl).map(e => dir === "by" ? e.from : e.to);
       panel.innerHTML = `<div class="crumb"><button data-home>All genres</button>›${f >= 0 ? `<button data-f="${f}">${esc(GEN.FAM[f].name)}</button>›` : ""}<span>${esc(A[i].name)}</span></div>
-        <h2>${esc(A[i].name)}</h2><div class="sub">${esc(A[i].desc || "")}</div>${artistPlay(i)}
+        <h2>${esc(A[i].name)}</h2><div class="sub">${esc(A[i].desc || "")}</div>
+        ${GEN.U.has(i) ? `<div class="aud"><button class="undtag" data-u="${f}">Underrated</button><span>${esc(uAud(i))}</span></div>` : ""}${artistPlay(i)}
         ${ids.length ? `<div class="chips2" style="margin-top:8px">${ids.slice(0, 8).map(g => gchip(g, GEN.G[g].n)).join("")}</div>` : `<div class="sub" style="margin-top:8px">No genre tags yet.</div>`}
         <h3><span>${dir === "by" ? "Its influences, by genre" : "Who it influenced, by genre"}</span><span>${list.length}</span></h3>${mixHTML(list, 6)}
         <div class="sub" style="margin-top:8px">The lines on the map run to every ${dir === "by" ? "influence" : "artist it influenced"}. Switch direction with the toggle at the top.</div>
@@ -352,6 +413,7 @@
       panel.querySelectorAll("[data-home]").forEach(b => b.onclick = () => setFocus({}));
       panel.querySelectorAll("[data-f]").forEach(b => b.onclick = () => setFocus({ f: +b.dataset.f }));
       panel.querySelectorAll("[data-g]").forEach(b => b.onclick = () => setFocus({ g: +b.dataset.g }));
+      panel.querySelectorAll("[data-u]").forEach(b => b.onclick = () => setFocus({ u: +b.dataset.u }));
       wireArtists(panel, i => { selA = i; setHL(); openArtist(i); flyToArtist(i); draw(); });
       const inp = panel.querySelector(".find input"); if (!inp) return;
       const box = panel.querySelector(".fl2"); let hits = [], cur = 0;
@@ -366,13 +428,14 @@
     }
     function flyToArtist(i) { if (isNaN(L.pos[i * 3])) return; const [x, y] = P(i); zoomTo(x, y, 220); }
     function setFocus(o, fly = true) {
-      focus = { f: o.f ?? -1, g: o.g ?? -1 }; if (!o.keepArtist) selA = -1; setHL();
+      focus = { f: o.f ?? -1, g: o.g ?? -1, u: o.u ?? -1 }; if (!o.keepArtist) selA = -1; setHL();
       if (fly) {
         if (focus.g >= 0) { const s = L.subC.find(s => s.g === focus.g); if (s) zoomTo(s.x, s.y, Math.max(s.r, 200)); else { const ms = GEN.members(focus.g).filter(i => !isNaN(L.pos[i * 3])); if (ms.length) { const xs = ms.map(i => L.pos[i * 3]), ys = ms.map(i => L.pos[i * 3 + 1]); const cx = d3.mean(xs), cy = d3.mean(ys); zoomTo(cx, cy, Math.max(200, d3.max(ms, i => Math.hypot(L.pos[i * 3] - cx, L.pos[i * 3 + 1] - cy)))); } } }
+        else if (focus.u >= 0) { const s = L.subC.find(s => s.u && s.f === focus.u); if (s) zoomTo(s.x, s.y, Math.max(s.r * 1.08, 90)); }
         else if (focus.f >= 0 && L.famC[focus.f]) { const c = L.famC[focus.f]; zoomTo(c.x, c.y, c.r); }
         else if (selA < 0) fit();
       }
-      setHash("/genres" + (focus.g >= 0 ? "/" + encodeURIComponent(GEN.G[focus.g].name) : focus.f >= 0 ? "/family/" + encodeURIComponent(GEN.FAM[focus.f].name) : ""));
+      setHash("/genres" + (focus.g >= 0 ? "/" + encodeURIComponent(GEN.G[focus.g].name) : focus.u >= 0 ? "/underrated/" + encodeURIComponent(GEN.FAM[focus.u].name) : focus.f >= 0 ? "/family/" + encodeURIComponent(GEN.FAM[focus.f].name) : ""));
       renderPanel(); draw(); panel.scrollTop = 0;
     }
 
@@ -384,11 +447,12 @@
       cv.c.addEventListener("mousemove", ev => { const b = cv.c.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top, i = artistAt(mx, my);
         if (i !== hov) { hov = i; draw(); }
         cv.c.className = i >= 0 ? "pt" : "grab";
-        if (i >= 0) { const ids = GEN.ag[i].slice(0, 3).map(g => GEN.G[g].name).join(" · "); tip.show(`<b>${esc(A[i].name)}</b><i>${esc(ids)}</i><small>${deg[i]} links · click to open</small>`, mx, my); }
-        else { const r = regionAt(mx, my); if (r?.g != null) tip.show(`<b>${esc(GEN.G[r.g].name)}</b><small>${fmt(GEN.G[r.g].prim)} artists with it as their main genre · click to open</small>`, mx, my); else tip.hide(); } });
+        if (i >= 0) { const ids = GEN.ag[i].slice(0, 3).map(g => GEN.G[g].name).join(" · "); tip.show(`<b>${esc(A[i].name)}</b><i>${esc(ids)}</i>${GEN.U.has(i) ? `<i class="tu">Underrated · ${esc(uAud(i))}</i>` : ""}<small>${deg[i]} links · click to open</small>`, mx, my); }
+        else { const r = regionAt(mx, my); if (r?.g != null) tip.show(`<b>${esc(GEN.G[r.g].name)}</b><small>${fmt(GEN.G[r.g].prim)} artists with it as their main genre · click to open</small>`, mx, my);
+          else if (r?.u != null) tip.show(`<b>Underrated ${esc(GEN.FAM[r.u].name)}</b><small>${fmt(GEN.uMembers(r.u).length)} artists with fewer than ${fmt(GEN.und.th)} followers on Spotify and YouTube · click to open</small>`, mx, my); else tip.hide(); } });
       cv.c.addEventListener("mouseleave", () => { hov = -1; tip.hide(); draw(); });
       cv.c.addEventListener("click", ev => { const b = cv.c.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top, i = artistAt(mx, my);
-        if (i >= 0) { selA = i; focus = { f: -1, g: -1 }; setHL(); renderPanel(); draw(); openArtist(i); return; }
+        if (i >= 0) { selA = i; focus = { f: -1, g: -1, u: -1 }; setHL(); renderPanel(); draw(); openArtist(i); return; }
         const r = regionAt(mx, my); if (r) setFocus(r); else setFocus({}); });
       ready = true;
     }
@@ -399,12 +463,13 @@
           loadGenre().then(() => { init(); ld.hidden = true; this.show(opt); }).catch(err => { console.error(err); ld.hidden = false; ld.innerHTML = `Couldn’t load the genre data.<small>${esc(err.message)} · try again</small>`; }); return; }
         cv.size(); colors();
         if (opt.genre != null) { const g = GEN.byName.get(nrm(opt.genre)); if (g != null) { setFocus({ g }); return; } }
+        if (opt.underrated != null) { const f = GEN.FAM.findIndex(F => nrm(F.name) === nrm(opt.underrated)); if (f >= 0 && GEN.und?.fam.has(f)) { setFocus({ u: f }); return; } }
         if (opt.family != null) { const f = GEN.FAM.findIndex(F => nrm(F.name) === nrm(opt.family)); if (f >= 0) { setFocus({ f }); return; } }
         if (opt.artist != null) { this.pick(opt.artist); return; }
-        setHash("/genres" + (focus.g >= 0 ? "/" + encodeURIComponent(GEN.G[focus.g].name) : ""));
+        setHash("/genres" + (focus.g >= 0 ? "/" + encodeURIComponent(GEN.G[focus.g].name) : focus.u >= 0 ? "/underrated/" + encodeURIComponent(GEN.FAM[focus.u].name) : ""));
         renderPanel(); draw();
       },
-      pick(i) { if (!ready) return; selA = i; focus = { f: -1, g: -1 }; setHL(); renderPanel(); openArtist(i); if (!isNaN(L.pos[i * 3])) flyToArtist(i); draw(); },
+      pick(i) { if (!ready) return; selA = i; focus = { f: -1, g: -1, u: -1 }; setHL(); renderPanel(); openArtist(i); if (!isNaN(L.pos[i * 3])) flyToArtist(i); draw(); },
       fit() { if (ready) setFocus({}); },
       resize() { if (!ready) return; cv.size(); draw(); },
       redraw: () => draw(),
@@ -788,11 +853,11 @@
   }
   if (gcol) { gcol.onclick = () => setGenreColour(gcol.getAttribute("aria-pressed") !== "true"); try { if (localStorage.getItem("rootnote-gcol") === "1") setGenreColour(true); } catch (e) {} }
 
-  // ---------- deep links: #/genres[/Name | /family/Name], #/river[/from/F][/into/F], #/atlas[/Place | /country/Name]
+  // ---------- deep links: #/genres[/Name | /family/Name | /underrated/Family], #/river[/from/F][/into/F], #/atlas[/Place | /country/Name]
   const h = decodeURIComponent(location.hash.slice(1));
   if (h[0] === "/") {
     const [, v, a, b, c, d] = h.split("/");
-    if (v === "genres") go("genres", a === "family" ? { family: b } : a ? { genre: a } : {});
+    if (v === "genres") go("genres", a === "family" ? { family: b } : a === "underrated" ? { underrated: b } : a ? { genre: a } : {});
     else if (v === "river") { const o = {}; [[a, b], [c, d]].forEach(([k, val]) => { if (k === "from") o.from = val; if (k === "into") o.into = val; }); go("river", o); }
     else if (v === "atlas") go("atlas", a === "country" ? { country: b } : a ? { place: a } : {});
   }

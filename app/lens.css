@@ -154,3 +154,19 @@ button.chip:hover{border-color:var(--acc);color:var(--acc)}button.chip:focus-vis
   .lpill{display:none}
 }
 @media (max-width:540px){ .views{order:4} }
+
+/* ---- Underrated circle (Genres view). The family colour carries it: a tinted disc with a dashed rim on the canvas,
+   a card and a row in the panels. Data: genre.json "und", from scripts/audience.mjs */
+.ucard{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;gap:3px;width:100%;margin:14px 0 4px;padding:12px 34px 12px 14px;border-radius:12px;
+  border:1px dashed var(--fc);background:color-mix(in srgb,var(--fc) 8%,transparent);transition:background .2s,transform .2s}
+.ucard:hover{background:color-mix(in srgb,var(--fc) 14%,transparent)}
+.ucard:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ucard-k{font:600 10px var(--t);letter-spacing:.16em;text-transform:uppercase;color:var(--fc)}
+.ucard b{font:400 18px/1.2 var(--d);color:var(--ink)}
+.ucard small{font:12px/1.45 var(--t);color:var(--mu)}
+.ucard i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:400 18px var(--t);font-style:normal;color:var(--fc);transition:transform .2s}
+.ucard:hover i{transform:translate(3px,-50%)}
+.gr2.undr .nm2{font-style:italic}
+.gr2.undr .gdot.ring{border-width:1.5px}
+.ltip i.tu{font:500 11px var(--m);font-style:normal;color:var(--g-rock);margin-top:4px}
+.lp .aud{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font:12px var(--t);color:var(--ink2)}

@@ -4,14 +4,14 @@
   // Lazy data (scripts/lazy.mjs): data/core.js has what the canvas, search and lists need. Genres, links out, source
   // excerpts and verified passages live in data/d/<bucket>.json and load when an artist or a link is opened.
   const R = window.ROOTNOTE, BK = R.bucket || 16;
-  const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, seed: !!x[4], desc: x[5], genres: "", wiki: "", qid: "", listen: null, det: false }));
+  const A = R.a.map((x, i) => ({ i, name: x[0], group: !!x[1], origin: x[2], from: x[3] || null, seed: !!x[4], desc: x[5], genres: "", wiki: "", qid: "", listen: null, aud: null, det: false }));
   const E = R.e.map((x, k) => ({ k, from: x[0], to: x[1], n: x[2], t: x[3] || "", teach: false, taught: x[4] === 1, src: null, ver: null })); // teachers count as influences (user decision 2026-11-25); taught: the evidence is a teaching statement, kept for wording only. teach is always false. Teacher -> student, shown apart from influences
   const S = []; // filled from shards as they load
   const toS = x => ({ page: x[0], section: x[1], excerpt: x[2], cites: x[3].map(c => ({ outlet: c[0], title: c[1], date: c[2], url: c[3], archive: c[4], author: c[5], note: c[6] })), para: !!x[4], kind: x[5] || "wp", url: x[6], ver: x[7] || null });
   const shardP = new Map();
   function loadShard(b) {
     if (!shardP.has(b)) shardP.set(b, fetch(`data/d/${b}.json?v=${encodeURIComponent(R.built)}`).then(r => { if (!r.ok) throw new Error("shard " + b + ": " + r.status); return r.json(); }).then(d => {
-      for (const [i, x] of Object.entries(d.a)) Object.assign(A[i], { genres: x[0] || "", wiki: x[1] || "", qid: x[2] || "", listen: x[3] || null, det: true });
+      for (const [i, x] of Object.entries(d.a)) Object.assign(A[i], { genres: x[0] || "", wiki: x[1] || "", qid: x[2] || "", listen: x[3] || null, aud: x[4] || null, det: true });
       for (const [si, x] of Object.entries(d.s)) if (!S[si]) S[si] = toS(x);
       for (const [k, x] of Object.entries(d.e)) if (!E[k].src) { E[k].src = x[0]; E[k].ver = x[1] || []; }
     }).catch(err => { shardP.delete(b); throw err; }));
@@ -227,6 +227,7 @@
     insp.innerHTML = `<button class="x" id="close" aria-label="Close panel">✕</button>
       <div class="ih"><div class="eyebrow">${meta}</div><h1>${esc(a.name)}</h1>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ""}
         ${a.genres ? `<div class="chips">${a.genres.split(", ").map(g => `<button class="chip" data-genre="${esc(g)}" title="Open ${esc(g.toLowerCase())} in Genres">${esc(g.toLowerCase())}</button>`).join("")}</div>` : ""}
+        ${audHTML(a)}
         <div class="acts"><button class="btn pri" id="rev">${more ? `Reveal all ${list.length}` : expanded[mode].has(i) ? "Revealed on canvas" : "Reveal on canvas"}</button><button class="btn" id="hide">Hide what it revealed</button>${a.wiki ? `<a class="btn" href="${wikiUrl(a.wiki)}" target="_blank" rel="noopener">Wikipedia${/^[a-z]{2,3}:/.test(a.wiki) ? " (" + a.wiki.slice(0, a.wiki.indexOf(":")) + ")" : ""} ↗</a>` : a.qid ? `<a class="btn" href="https://www.wikidata.org/wiki/${a.qid}" target="_blank" rel="noopener">Wikidata ↗</a>` : ""}</div></div>
       <div class="tabs" role="tablist"><button role="tab" data-mode="by" aria-selected="${mode === "by"}">Influenced by<span>${nInf("by")}</span></button><button role="tab" data-mode="on" aria-selected="${mode === "on"}">Influenced<span>${nInf("on")}</span></button></div>
       <div class="ib">${list.length ? inf.slice(0, SHOW).map(rowHTML).join("") + (inf.length > SHOW ? `<div class="empty">…and ${inf.length - SHOW} more. Use search to jump to any of them.</div>` : "") + (!inf.length ? `<div class="empty">No sourced ${mode === "by" ? "influences" : "descendants"} recorded yet.</div>` : "") + tchHTML
@@ -244,6 +245,7 @@
     insp.querySelectorAll("[role=tab]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
     insp.querySelectorAll("[data-genre]").forEach(b => b.onclick = () => RN.go && RN.go("genres", { genre: b.dataset.genre, artist: i }));
     insp.querySelectorAll("[data-atlas]").forEach(b => b.onclick = () => RN.go && RN.go("atlas", { artist: i }));
+    insp.querySelectorAll("[data-und]").forEach(b => b.onclick = () => RN.go && RN.go("genres", { underrated: "Rock & indie", artist: i }));
     if ($("flip")) $("flip").onclick = () => setMode(mode === "by" ? "on" : "by");
     RN.onInspect.forEach(f => f(i, insp));
     insp.querySelectorAll("[data-go]").forEach(b => {
@@ -254,6 +256,23 @@
     });
   }
   // "fr:Noir Désir" -> French Wikipedia; plain titles are English
+  // audience (scripts/audience.mjs): what Spotify and YouTube showed when we checked, linked, with the underrated verdict
+  // compact counts, cut off rather than rounded: 14,960 reads 14.9K, never "15K" (which would look like it breaks the 15,000 line)
+  const cut = (x, d) => (Math.floor(x * 10 ** d) / 10 ** d).toFixed(d).replace(/\.0$/, "");
+  const kfmt = n => n < 1000 ? String(n) : n < 1e5 ? cut(n / 1e3, 1) + "K" : n < 1e6 ? cut(n / 1e3, 0) + "K" : n < 1e8 ? cut(n / 1e6, 1) + "M" : cut(n / 1e6, 0) + "M";
+  const PLAT = { x: "X (Twitter)", youtube: "YouTube", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", mastodon: "Mastodon", spotify: "Spotify", soundcloud: "SoundCloud", threads: "Threads", bluesky: "Bluesky", unspecified: "social media", other: "social media" };
+  function audHTML(a) {
+    const u = a.aud; if (!u) return "";
+    const [v, sf, sm, sid, ys, ych, ytop, at, band, wd] = u, bits = [];
+    if (sf >= 0) bits.push(`<a href="https://open.spotify.com/artist/${esc(sid)}" target="_blank" rel="noopener" title="${fmt(sf)} followers${sm >= 0 ? ` · ${fmt(sm)} monthly listeners` : ""}"><b>${kfmt(sf)}</b> Spotify followers</a>`);
+    if (ys >= 0) bits.push(`<a href="https://www.youtube.com/channel/${esc(ych)}" target="_blank" rel="noopener" title="${ytop ? "YouTube's auto-generated Topic channel" : "YouTube channel"}"><b>${kfmt(ys)}</b> YouTube${ytop ? " (Topic)" : ""} subscribers</a>`);
+    if (!bits.length && wd.length) { const w = wd.slice().sort((x, y) => y[0] - x[0])[0]; bits.push(`<a href="https://www.wikidata.org/wiki/${esc(a.qid)}#P8687" target="_blank" rel="noopener"><b>${kfmt(w[0])}</b> ${esc(PLAT[w[1]] || w[1])} followers${w[2] ? ` (${esc(w[2].slice(0, 4))})` : ""}</a>`); }
+    const when = at ? new Date(at + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
+    const tag = v === "u" ? `<button class="undtag" data-und="1" title="Fewer than 15,000 followers or subscribers on every platform we found. Open the Underrated circle">Underrated</button>` : "";
+    const note = v === "m" && !bits.length ? `<span class="audm">No Spotify or YouTube audience we could confirm</span>` : band ? `<span class="audm">Known through ${esc(band)}</span>` : "";
+    if (!bits.length && !tag && !note) return "";
+    return `<div class="aud">${tag}${bits.join('<span class="dot">·</span>')}${note ? (bits.length ? '<span class="dot">·</span>' : "") + note : ""}${when && bits.length ? `<span class="audt">checked ${esc(when)}</span>` : ""}</div>`;
+  }
   const wikiUrl = t => { const m = /^([a-z]{2,3}):(.+)$/.exec(t); return `https://${m ? m[1] : "en"}.wikipedia.org/wiki/${encodeURIComponent((m ? m[2] : t).replace(/ /g, "_"))}`; };
   const LANG = { fr: "French", it: "Italian", es: "Spanish", pt: "Portuguese", de: "German", ne: "Nepali" };
   function srcHTML(src) {
@@ -337,7 +356,7 @@
   syncF();
 
   // ---------- shared with lens.js (Genres, River and Atlas views). The graph never depends on it.
-  const RN = window.RN = { A, E, inn, out, deg, fmt, esc, norm, built: R.built, view: "graph", onMode: [], onInspect: [], playing: null, onPick: null, lensFit: null, nodeColor: null, go: null,
+  const RN = window.RN = { A, E, inn, out, deg, fmt, kfmt, esc, norm, built: R.built, view: "graph", onMode: [], onInspect: [], playing: null, onPick: null, lensFit: null, nodeColor: null, go: null,
     get mode() { return mode; }, setMode, select, loadArtist, repaint: () => paint(), showEdge, isOnCanvas: i => vis.has(i) };
 
   // ---------- boot

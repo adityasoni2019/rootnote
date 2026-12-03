@@ -6,10 +6,12 @@ const st = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cache/crawl.json"), 
 import { conceptDesc } from "./extract.mjs";
 import { writeLazy } from "./lazy.mjs";
 import { FAMILIES, canon, familyOf, primaryFamily } from "./genres.mjs";
+import { artistAudience, shardAudience, underratedIndex } from "./audience.mjs";
 const readCache = f => { const p = path.join(ROOT, "data/cache", f); try { return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; } catch (e) { console.log(f, "unreadable, skipped"); return null; } };
 const PLACES = readCache("places.json")?.byQid || {};   // scripts/places.mjs (Wikidata P740 / P19, coordinates, current country)
 const WDGEN = readCache("wdgenres.json")?.byQid || {};
-const LISTEN = readCache("listen.json")?.byQid || {};   // scripts/listen.mjs (Wikidata P2850 Apple Music, P1902 Spotify, P2722 Deezer artist IDs)  // scripts/wdgenres.mjs (Wikidata P136), used only when the infobox gave no genres
+const LISTEN = readCache("listen.json")?.byQid || {};
+const AUD = readCache("audience.json"); // scripts/audience.mjs: Spotify followers / YouTube subscribers / Wikidata counts per artist, and the underrated verdict   // scripts/listen.mjs (Wikidata P2850 Apple Music, P1902 Spotify, P2722 Deezer artist IDs)  // scripts/wdgenres.mjs (Wikidata P136), used only when the infobox gave no genres
 // album articles (scripts/albums.mjs): same claim shape and the same reference rule as the artist crawl
 { const af = path.join(ROOT, "data/cache/albums.json"); if (fs.existsSync(af)) { try { const al = JSON.parse(fs.readFileSync(af, "utf8")); for (const [t, a] of Object.entries(al.artists || {})) if (!st.artists[t]) st.artists[t] = a; st.claims.push(...(al.claims || [])); } catch (e) { console.log("albums.json unreadable, skipped"); } } }
 for (const [t, a] of Object.entries(st.artists)) if (a.isArtist && conceptDesc(a.shortDesc || "")) delete st.artists[t]; // concept pages caught after the fact
@@ -175,7 +177,8 @@ const artists = [...used].map(t => { const a = st.artists[t], q = a.wikidata, pl
   ...(!infobox && genres.length ? { genresFrom: "wikidata" } : {}),
   genreFamily: (() => { const f = primaryFamily(genres); return f >= 0 ? FAMILIES[f][0] : null; })(),
   place: pl ? { name: pl.name, lat: +pl.lat.toFixed(3), lon: +pl.lon.toFixed(3), country: COUNTRY[pl.country] || pl.country, countryId: pl.cq, wikidata: pl.p, basis: pl.prec === "country" || pl.p === pl.cq ? "country" : pl.prop === "P740" ? "formed" : "born" } : null,
-  ids: { wikidata: a.wikidata || null, ...(() => { const L = q && LISTEN[q]; if (!L) return {}; const o = {}; if (L.am) o.appleMusic = [L.am, ...(L["am+"] || [])]; if (L.sp) o.spotify = L.sp; if (L.dz) o.deezer = L.dz; return o; })() }, isSeed: !!a.seed, research: { status: st.done[t] ? "done" : "leaf", lastResearched: st.done[t] ? today : null } }; })
+  ids: { wikidata: a.wikidata || null, ...(() => { const L = q && LISTEN[q]; if (!L) return {}; const o = {}; if (L.am) o.appleMusic = [L.am, ...(L["am+"] || [])]; if (L.sp) o.spotify = L.sp; if (L.dz) o.deezer = L.dz; return o; })() }, isSeed: !!a.seed, research: { status: st.done[t] ? "done" : "leaf", lastResearched: st.done[t] ? today : null },
+  ...(() => { const au = AUD && artistAudience(AUD.byQid[q || "name:" + (a.noWiki ? a.label : display(t))], AUD); return au ? { audience: au } : {}; })() }; }) // artists without a Wikidata item are keyed by name
   .sort((a, b) => a.name.localeCompare(b.name));
 const verFile = path.join(ROOT, "data/cache/verify.json");
 const VER = fs.existsSync(verFile) ? JSON.parse(fs.readFileSync(verFile, "utf8")).hits : {};
@@ -199,7 +202,8 @@ const si = {}; srcList.forEach((s, i) => si[s.id] = i);
 const bundle = {
   built: today,
   a: artists.map(a => [a.name, a.kind === "group" ? 1 : 0, a.origin || "", a.activeFrom || 0, (a.genres || []).join(", "), a.isSeed && HOME.has(a.wikiTitle) ? 1 : 0, a.description || "", a.wikiTitle || "", a.ids.wikidata || "",
-    a.ids.appleMusic || a.ids.spotify ? { ...(a.ids.appleMusic ? { am: a.ids.appleMusic } : {}), ...(a.ids.spotify ? { sp: a.ids.spotify } : {}) } : 0]),
+    a.ids.appleMusic || a.ids.spotify ? { ...(a.ids.appleMusic ? { am: a.ids.appleMusic } : {}), ...(a.ids.spotify ? { sp: a.ids.spotify } : {}) } : 0,
+    shardAudience(a.audience)]),
   e: influences.map(e => [ai[e.from], ai[e.to], e.sourceIds.map(s => si[s]), e.verified.map(v => [v.excerpt, v.url, v.outlet, v.tier]), e.taught ? 1 : 0]), // [5th] 1 = the evidence includes a teaching statement (still an influence)
   s: srcList.map(s => [s.title, s.section || "", s.excerpt, s.cites.map(c => [c.outlet || "", c.title || "", c.date || "", c.url || "", c.archiveUrl || "", c.author || "", c.note || ""]), s.citeAttached === "paragraph" ? 1 : 0, s.kind === "wikidata" ? "wd" : s.kind === "yt" ? "yt" : s.kind === "web" ? "web" : "wp", s.url, s.verified || null])
 };
@@ -212,6 +216,7 @@ const bundle = {
   const nice = g => { const f = Object.entries(g.forms).sort((x, y) => y[1] - x[1])[0][0]; return f.charAt(0).toUpperCase() + f.slice(1); };
   bundle.genre = { fam: FAMILIES, g: order.map(k => [nice(G[k]), G[k].fam, G[k].n]), a: aG.map(ids => ids.map(k => remap[k])), pf: artists.map(a => a.genreFamily ? FAMILIES.findIndex(f => f[0] === a.genreFamily) : -1),
     wd: artists.map(a => a.genresFrom === "wikidata" ? 1 : 0) };
+  if (AUD) { bundle.genre.und = underratedIndex(artists, bundle.genre.pf, FAMILIES, AUD); console.log("underrated:", { family: AUD.family[0], ...bundle.genre.und.n }); }
   const pIdx = new Map(), P = [], cIdx = new Map(), C = [];
   const aP = artists.map(a => { const p = a.place; if (!p) return -1; let c = cIdx.get(p.countryId); if (c == null) { c = C.length; cIdx.set(p.countryId, c); C.push([p.country, p.countryId]); }
     const key = p.basis === "country" ? "c:" + p.countryId : p.wikidata; let k = pIdx.get(key);

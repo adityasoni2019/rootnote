@@ -37,6 +37,16 @@ IDs are **kebab-case slugs** of the canonical name (`cigarettes-after-sex`, `the
       "status": "done",                  // queued | in-progress | done | leaf
       "lastResearched": "2026-11-19",
       "notes": ""                        // what was searched, dead ends, so the next session doesn't repeat it
+    },
+    "audience": {                        // only for artists in a family scripts/audience.mjs has scanned (Rock & indie since 2026-12-03)
+      "verdict": "underrated",           // underrated | known | unmeasured | excluded (not a performer)   (rules: docs/SOURCING_POLICY.md, "Audience counts")
+      "reason": "largest audience found: Spotify followers 5,245",
+      "family": "Rock & indie", "threshold": 15000, "checked": "2026-12-03",
+      "largest": { "count": 5245, "what": "Spotify followers" },
+      "spotify": { "followers": 5245, "monthlyListeners": 3120, "id": "…", "url": "https://open.spotify.com/artist/…", "checked": "2026-12-03", "foundVia": ["wikidata", "musicbrainz"] },
+      "youtube": { "subscribers": 2820, "channelId": "UC…", "topicChannel": false, "url": "https://www.youtube.com/channel/UC…", "checked": "2026-12-03", "foundVia": ["musicbrainz"] },
+      "wikidata": [{ "followers": 7720, "platform": "youtube", "date": "2025-03-15", "url": "https://www.wikidata.org/wiki/Q…#P8687" }],
+      "viaBand": "The Jam"               // set when the verdict is "known" because of a band the artist belongs to
     }
   }
 ]
@@ -139,3 +149,4 @@ One sentence often supports many edges (lists of influences), so a source is sha
 `scripts/genres.mjs` folds the 2,500+ raw genre spellings into canonical genres and 15 families. A compound genre belongs to its head noun ("blues rock" is rock, "jazz rap" is hip hop), with explicit overrides where lineage says otherwise (dream pop and jangle pop are indie-rock lineage). An artist's family is a vote over its genres, where earlier tags weigh more.
 `scripts/places.mjs` (Wikidata coordinates, cached in `data/cache/places.json`) and `scripts/wdgenres.mjs` (`data/cache/wdgenres.json`) are resumable. `build.mjs` reads both caches. Places and genres are facts about an artist, not influence claims, so they need no edge source. They are still never invented: each comes from a Wikidata statement.
 The app gets them as two lazy files, `app/data/genre.json` and `app/data/geo.json` (format in `scripts/lazy.mjs`), fetched only when a lens view opens. They never go in `core.js`.
+**The Underrated circle** (2026-12-03): `scripts/audience.mjs` scans every artist of a family on Spotify and YouTube and caches the result in `data/cache/audience.json`; `build.mjs` copies it onto each artist (`audience`, above), into `genre.json` → `und` (who sits in the circle, with their headline numbers) and into each artist's shard (the inspector's audience line). Underrated artists are **moved** into the circle, not copied: they leave their genre circle in the Genres view. Their genre tags don't change.

@@ -40,6 +40,9 @@ node scripts/wdgenres.mjs       # Wikidata genres for artists whose infobox list
 node scripts/listen.mjs         # Wikidata Apple Music / Spotify / Deezer artist IDs for the music player (resumable)
 node scripts/xwiki.mjs fr|it|es|pt [list|fetch|extract]   # influence claims from other-language Wikipedias, same rules (cited sentence, musician link); build.mjs merges data/cache/xwiki-*.json by Wikidata QID
 node scripts/coverage.mjs       # where the graph is thin
+node scripts/audience.mjs targets|wd|wt|sp|yt|mb|site|decide [--family=rock]   # the Underrated circle: Spotify/YouTube audience for EVERY artist in a family (rules: SOURCING_POLICY "Audience counts"). PAUSED at 598 (PROGRESS.md)
+node scripts/audience-apply.mjs [audience.json]   # put an audience result into the existing build without rebuilding
+node scripts/test-audience.mjs  # audience parsing / name matching / verdict tests. Run after ANY change to audience.mjs
 node scripts/discover.mjs       # EXPERIMENTAL, not merged: new links from opened articles (audit was ~45% wrong; needs work)
 ```
 To re-run extraction after changing rules in `scripts/extract.mjs`: delete `data/cache/crawl.json` and run crawl again. Wikitext stays cached, so only new titles hit the network.

@@ -43,5 +43,28 @@ if (warn.length) console.log("warnings:\n  " + warn.slice(0, 20).join("\n  ") + 
     for (let b = 0; b < need; b++) if (!fs.existsSync(appData + "d/" + b + ".json")) { errs.push(`app/data/d/${b}.json missing: rebuild`); break; }
   }
 }
+{ // the Underrated circle (scripts/audience.mjs): every verdict must rest on numbers we read, from pages we can link to
+  const ok = (n, th) => Number.isFinite(n) && n >= 0 && n < th;
+  let under = 0;
+  for (const a of A) { const u = a.audience; if (!u) continue;
+    if (!["underrated", "known", "unmeasured", "excluded"].includes(u.verdict)) { errs.push(`${a.id}: audience verdict "${u.verdict}"`); continue; }
+    if (!/^\d{4}-\d\d-\d\d$/.test(u.checked || "")) errs.push(`${a.id}: audience has no checked date`);
+    for (const [k, n] of [["spotify", u.spotify?.followers], ["youtube", u.youtube?.subscribers]]) if (u[k] && !/^https:\/\/(open\.spotify\.com\/artist\/|www\.youtube\.com\/)/.test(u[k].url || "")) errs.push(`${a.id}: ${k} audience without a link`);
+    if (u.verdict !== "underrated") continue; under++;
+    const firstParty = u.spotify || (u.youtube && !u.youtube.topicChannel) || (u.wikidata || []).some(w => w.platform === "youtube" || w.platform === "spotify");
+    if (!firstParty) errs.push(`${a.id}: underrated without a Spotify or YouTube count`);
+    if (u.spotify && !ok(u.spotify.followers, u.threshold)) errs.push(`${a.id}: underrated but ${u.spotify.followers} Spotify followers`);
+    if (u.youtube && !ok(u.youtube.subscribers, u.threshold)) errs.push(`${a.id}: underrated but ${u.youtube.subscribers} YouTube subscribers`);
+    for (const w of u.wikidata || []) if (!ok(w.followers, u.threshold)) errs.push(`${a.id}: underrated but Wikidata records ${w.followers} ${w.platform} followers`);
+  }
+  const gf = new URL("../app/data/genre.json", import.meta.url).pathname;
+  if (fs.existsSync(gf)) { const G = JSON.parse(fs.readFileSync(gf, "utf8"));
+    if (G.und) { const set = new Set(G.und.a.map(x => x[0]));
+      for (const i of set) if (A[i]?.audience?.verdict !== "underrated") errs.push(`genre.json lists ${A[i]?.id ?? i} as underrated, data/artists.json doesn't`);
+      for (const [i, a] of A.entries()) if (a.audience?.verdict === "underrated" && G.und.fam.includes(G.pf[i]) && !set.has(i)) errs.push(`${a.id} is underrated but missing from genre.json`);
+      // every artist in a scanned family must have been scanned: no node left out
+      if (G.und.n.scanned < G.und.n.family) errs.push(`audience: ${G.und.n.family - G.und.n.scanned} artists in ${G.fam[G.und.fam[0]][0]} have no audience record: run node scripts/audience.mjs targets, then every stage`); } }
+  if (under) console.log("underrated artists:", under);
+}
 if (errs.length) { console.log("ERRORS:\n  " + errs.slice(0, 40).join("\n  ")); process.exit(1); }
 console.log("OK");
